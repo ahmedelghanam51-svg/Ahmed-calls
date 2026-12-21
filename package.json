@@ -1,1 +1,1 @@
-{"dependencies":{"express":"^4.18.2","socket.io":"^4.7.2"},"engines":{"node":">=18"},"main":"server.js","name":"ahmed-calls","scripts":{"start":"node server.js"},"version":"2.0.0"}
+{"name":"ahmed-calls","version":"4.0.0","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=18"},"dependencies":{"express":"^4.18.2","socket.io":"^4.7.2"}}
