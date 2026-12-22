@@ -1,4 +1,4 @@
-// العائلة السعيدة v14 — ثبات الاتصال (إعادة اتصال + إيقاظ الخادم + انتظار بدل الفشل) + منشورات زي فيسبوك + دخول محفوظ v13 — دخول محفوظ برقمك من غير إعادة تسجيل (localStorage + كوكي احتياطي) + أداء أسرع (websocket أولاً، ضغط gzip، كاش) + كل مميزات v12: دردشة + صوت + فيديو بملء الشاشة، سمات وإيموشن وصور متحركة، أيقونة وتثبيت PWA وتطبيق أندرويد
+// العائلة السعيدة v15 — إضافة الأصدقاء (طلب/قبول/رفض) + كل v14: — ثبات الاتصال (إعادة اتصال + إيقاظ الخادم + انتظار بدل الفشل) + منشورات زي فيسبوك + دخول محفوظ v13 — دخول محفوظ برقمك من غير إعادة تسجيل (localStorage + كوكي احتياطي) + أداء أسرع (websocket أولاً، ضغط gzip، كاش) + كل مميزات v12: دردشة + صوت + فيديو بملء الشاشة، سمات وإيموشن وصور متحركة، أيقونة وتثبيت PWA وتطبيق أندرويد
 const express=require('express'),http=require('http'),{Server}=require('socket.io');
 const fs=require('fs'),zlib=require('zlib'),crypto=require('crypto');
 const app=express(),server=http.createServer(app);
@@ -108,11 +108,15 @@ textarea{display:block;width:92%;margin:10px auto;padding:14px;font-size:18px;bo
 .cmtRow{display:flex;gap:6px;align-items:center}.cmtRow input{flex:1;width:auto;margin:6px 0;padding:11px;font-size:16px;text-align:right}
 .cmtRow button{padding:11px 16px;font-size:16px;margin:0}
 #postPreview{max-width:92%;border-radius:14px;display:none;margin:8px auto}
+.secLbl{font-size:19px;font-weight:700;color:#fff;margin:16px 4px 8px}
+.friendBtns{display:flex;gap:8px;padding:0 12px 12px}
+.friendBtns button{flex:1;padding:11px 4px;font-size:16px;margin:0}
+.badge{background:#dc2626;color:#fff;border-radius:999px;padding:0 7px;font-size:13px;font-weight:700}
 </style></head><body>
 <div id="connBanner" class="hidden">جارٍ إعادة الاتصال بالخادم تلقائياً...</div>
 <div id="bootBox" class="card hidden"><h1>📞 العائلة السعيدة</h1>
 <div style="font-size:20px;margin:14px">جاري الدخول برقمك المحفوظ...</div>
-<div style="color:#a9bedd">النسخة 14</div></div>
+<div style="color:#a9bedd">النسخة 15</div></div>
 <div id="registerBox" class="card"><h1>📞 العائلة السعيدة</h1>
 <input id="name" placeholder="اسمك"><input id="phone" inputmode="tel" placeholder="رقم جوالك">
 <button class="green" onclick="login()">تسجيل</button></div>
@@ -155,23 +159,30 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </div>
 
 <div id="tabContacts" class="hidden">
-<div class="card"><input id="cName" placeholder="اسم جهة الاتصال">
-<input id="cPhone" inputmode="tel" placeholder="رقم الجوال">
-<button class="green" onclick="addContact()">➕ إضافة جهة اتصال</button></div>
+<div class="card"><div class="setLbl">👥 إضافة الأصدقاء</div>
+<div style="color:#a9bedd;margin:6px">اكتب رقم جوال صديقك وابعت له طلب صداقة، وهو يقبل أو يرفض. برنامج آمن للعائلة والطلاب: مفيش غرباء من غير قبولك.</div>
+<input id="cName" placeholder="اسم الصديق (اختياري)">
+<input id="cPhone" inputmode="tel" placeholder="رقم جوال الصديق">
+<button class="green" onclick="sendFriendRequest()">➕ إرسال طلب صداقة</button></div>
+<div class="secLbl">📩 طلبات الصداقة الواردة</div>
+<div id="friendRequests"></div>
+<div class="secLbl">⏳ طلبات أرسلتها — بانتظار القبول</div>
+<div id="sentRequests"></div>
+<div class="secLbl">👥 أصدقائي</div>
 <div id="contactsList"></div>
 </div>
 
 <div id="tabSettings" class="hidden">
 <div class="card"><div id="me" style="font-size:20px"></div>
 <div class="setLbl">🎨 سمة الدردشة</div><div class="themes" id="themeRow"></div>
-<div style="margin:12px;color:#a9bedd">النسخة 14</div>
+<div style="margin:12px;color:#a9bedd">النسخة 15</div>
 <button class="gray" onclick="logout()">تسجيل برقم تاني</button></div>
 </div>
 
 <nav id="tabbar">
 <button id="tabBtnChats" class="active" onclick="switchTab('Chats')"><span class="ic">💬</span>المحادثات</button>
 <button id="tabBtnFeed" onclick="switchTab('Feed')"><span class="ic">📰</span>المنشورات</button>
-<button id="tabBtnContacts" onclick="switchTab('Contacts')"><span class="ic">👥</span>جهات الاتصال</button>
+<button id="tabBtnContacts" onclick="switchTab('Contacts')"><span class="ic">👥</span>إضافة الأصدقاء <span id="friendBadge" class="badge hidden"></span></button>
 <button id="tabBtnSettings" onclick="switchTab('Settings')"><span class="ic">⚙️</span>الإعدادات</button>
 </nav>
 </div>
@@ -197,7 +208,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </div></div>
 
 <div id="status">سجّل اسمك ورقم جوالك</div>
-<div id="ver">النسخة 14</div>
+<div id="ver">النسخة 15</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 <script src="__SIO_SRC__"></script><script>
 const ICE_SERVERS=__ICE_SERVERS__;
@@ -242,7 +253,7 @@ function doLogin(name,phone,auto){persistId(name,phone);myPhone=phone;
   if(!err&&r&&r.ok){loggedIn=true;myPhone=r.phone;
    if(loginRetry){clearTimeout(loginRetry);loginRetry=null}
    $('me').textContent='مسجل برقم: '+myPhone+' ('+name+')';
-   setConn('🟢 متصل',false);notifyReady();loadFeed();
+   setConn('🟢 متصل',false);notifyReady();loadFeed();if(r.friends)applyFriendState(r.friends);loadFriends();
    if(!inCallUi()){show('mainBox');status('جاهز ✅')}}
   else if(r&&r.ok===false&&!auto){status(r.error||'حصلت مشكلة في التسجيل');show('registerBox')}
   else{if(!inCallUi())status('لسه بيحاول يدخل برقمك المحفوظ...');scheduleLoginRetry()}})}
@@ -271,7 +282,8 @@ function peer(){const v=norm($('peer').value);if(v)peerPhone=v;return peerPhone}
 // ---- contacts, conversation list, tabs (saved on this device) ----
 function contacts(){try{return JSON.parse(localStorage.getItem('ac_contacts')||'[]')}catch(e){return[]}}
 function saveContacts(a){localStorage.setItem('ac_contacts',JSON.stringify(a))}
-function contactName(ph){const c=contacts().find(x=>x.phone===ph);return c?c.name:''}
+function contactName(ph){const f=(window.__friends||[]).find(x=>x.phone===ph);if(f&&f.name)return f.name;
+ const c=contacts().find(x=>x.phone===ph);return c?c.name:''}
 function chatHist(ph){try{return JSON.parse(localStorage.getItem('ac_chat_'+ph)||'[]')}catch(e){return[]}}
 function fmtTime(ts){if(!ts)return'';const d=new Date(ts),n=new Date();
  return d.toDateString()===n.toDateString()?d.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'})
@@ -304,12 +316,47 @@ function renderConvs(){
  if(!rows.length){const e=document.createElement('div');e.className='empty';
   e.textContent=q?'لا توجد نتائج':'لا توجد محادثات بعد: اكتب رقم جوال تحت وافتح محادثة';box.appendChild(e);return}
  rows.forEach(r=>box.appendChild(rowEl(r.name,r.phone,r.preview,r.ts,false)))}
+function friendRow(name,phone,sub,btns){
+ const wrap=document.createElement('div');
+ wrap.appendChild(rowEl(name,phone,sub||phone,0,false));
+ if(btns&&btns.length){const bar=document.createElement('div');bar.className='friendBtns';
+  btns.forEach(b=>{const btn=document.createElement('button');btn.className=b.cls||'gray';
+   btn.textContent=b.label;btn.onclick=()=>b.fn();bar.appendChild(btn)});
+  wrap.appendChild(bar)}
+ return wrap}
 function renderContacts(){
- const q=($('search').value||'').trim();const box=$('contactsList');box.innerHTML='';
- let a=contacts();if(q)a=a.filter(c=>(c.name+' '+c.phone).includes(q));
- if(!a.length){const e=document.createElement('div');e.className='empty';
-  e.textContent='لا توجد جهات اتصال بعد: أضف الاسم والرقم فوق';box.appendChild(e);return}
- a.forEach(c=>box.appendChild(rowEl(c.name,c.phone,c.phone,0,true)))}
+ const q=($('search').value||'').trim();
+ const fr=(window.__friends||[]).filter(c=>!q||(c.name+' '+c.phone).includes(q));
+ const box=$('contactsList');box.innerHTML='';
+ const friendPhones=new Set((window.__friends||[]).map(f=>f.phone));
+ const saved=contacts().filter(c=>!friendPhones.has(c.phone)&&(!q||(c.name+' '+c.phone).includes(q)));
+ if(!fr.length&&!saved.length){const e=document.createElement('div');e.className='empty';
+  e.textContent='لسه مفيش أصدقاء: ابعت طلب صداقة برقم الجوال فوق 👆';box.appendChild(e)}
+ fr.forEach(c=>box.appendChild(friendRow(c.name,c.phone,'صديق ✅ '+c.phone,[
+  {label:'💬 محادثة',cls:'green',fn:()=>openChat(c.phone)},
+  {label:'📞 صوت',cls:'blue',fn:()=>callFriend(c.phone,false)},
+  {label:'🎥 فيديو',cls:'blue',fn:()=>callFriend(c.phone,true)}])));
+ saved.forEach(c=>box.appendChild(friendRow(c.name,c.phone,'محفوظ على جهازك — ابعت له طلب صداقة',[
+  {label:'➕ طلب صداقة',cls:'green',fn:()=>{$('cName').value=c.name;$('cPhone').value=c.phone;sendFriendRequest()}},
+  {label:'💬 محادثة',cls:'gray',fn:()=>openChat(c.phone)}])));
+ // طلبات واردة: قبول / رفض
+ const rb=$('friendRequests');rb.innerHTML='';
+ const inc=window.__incomingReqs||[];
+ if(!inc.length){const e=document.createElement('div');e.className='empty';
+  e.textContent='مفيش طلبات واردة دلوقتي';rb.appendChild(e)}
+ inc.forEach(r=>rb.appendChild(friendRow(r.name,r.phone,'عايز يضيفك صديق 🤝 '+r.phone,[
+  {label:'✅ قبول',cls:'green',fn:()=>respondFriend(r.phone,true)},
+  {label:'❌ رفض',cls:'red',fn:()=>respondFriend(r.phone,false)}])));
+ // طلبات مرسلة: بانتظار القبول + إلغاء
+ const sb=$('sentRequests');sb.innerHTML='';
+ const sent=window.__sentReqs||[];
+ if(!sent.length){const e=document.createElement('div');e.className='empty';
+  e.textContent='مفيش طلبات مستنية القبول';sb.appendChild(e)}
+ sent.forEach(r=>sb.appendChild(friendRow(r.name,r.phone,'⏳ بانتظار القبول '+r.phone,[
+  {label:'إلغاء الطلب',cls:'gray',fn:()=>cancelFriend(r.phone)}])));
+ const badge=$('friendBadge');
+ if(badge){badge.textContent=inc.length?String(inc.length):'';
+  badge.classList.toggle('hidden',!inc.length)}}
 function addContact(){
  const name=$('cName').value.trim(),phone=norm($('cPhone').value);
  if(!name||phone.length<9){status('اكتب اسم ورقم جهة الاتصال صح');return}
@@ -321,7 +368,7 @@ function switchTab(t){
   $('tab'+x).classList.toggle('hidden',x!==t);
   $('tabBtn'+x).classList.toggle('active',x===t)});
  $('chatView').classList.add('hidden');$('tabbar').classList.remove('hidden');
- if(t==='Chats')renderConvs();if(t==='Contacts')renderContacts();if(t==='Feed')loadFeed()}
+ if(t==='Chats')renderConvs();if(t==='Contacts'){renderContacts();loadFriends()}if(t==='Feed')loadFeed()}
 function openChat(ph){
  ph=norm(ph);if(ph.length<9){status('اكتب رقم الجوال صح');return}
  peerPhone=ph;$('peer').value=ph;peerName=contactName(ph);
@@ -570,6 +617,53 @@ setInterval(()=>{if(document.hidden)return;
  if(s.connected)s.emit('ping-app',{},()=>{});
  else wakeServer()},25000);
 setInterval(()=>{if(!document.hidden)fetch('/health?t='+Date.now(),{cache:'no-store'}).catch(()=>{})},240000);
+
+// ---- إضافة الأصدقاء: طلب صداقة برقم الجوال + قبول/رفض (آمن: مفيش غرباء من غير قبول) ----
+window.__friends=[];window.__incomingReqs=[];window.__sentReqs=[];
+try{const fc=JSON.parse(localStorage.getItem('ac_friends_cache')||'null');
+ if(fc){window.__friends=fc.friends||[];window.__incomingReqs=fc.incoming||[];window.__sentReqs=fc.sent||[]}}catch(e){}
+function applyFriendState(st){if(!st)return;
+ window.__friends=st.friends||[];window.__incomingReqs=st.incoming||[];window.__sentReqs=st.sent||[];
+ try{localStorage.setItem('ac_friends_cache',JSON.stringify(st))}catch(e){}
+ // الأصدقاء يتحفظوا كمان في جهات الجهاز عشان المحادثات والأسماء تشتغل على طول
+ const a=contacts();let changed=false;
+ window.__friends.forEach(f=>{const ex=a.find(x=>x.phone===f.phone);
+  if(!ex){a.push({name:f.name||f.phone,phone:f.phone});changed=true}
+  else if(f.name&&ex.name!==f.name){ex.name=f.name;changed=true}});
+ if(changed)saveContacts(a);
+ renderContacts();renderConvs()}
+function loadFriends(){if(!s.connected||!loggedIn){renderContacts();return}
+ s.timeout(10000).emit('friend-list',{},(err,r)=>{if(!err&&r&&r.ok)applyFriendState(r.state)})}
+async function sendFriendRequest(){
+ const name=$('cName').value.trim(),phone=norm($('cPhone').value);
+ if(phone.length<9){status('اكتب رقم جوال الصديق صح');return}
+ if(phone===myPhone){status('ده رقمك إنت يا بطل 😄');return}
+ status('جارٍ إرسال طلب الصداقة...');
+ if(!await ensureReady(60000)){status('الخادم لسه بيصحى، استنى شوية وجرّب تاني');return}
+ s.timeout(15000).emit('friend-request',{to:phone,name},(err,r)=>{
+  if(!err&&r&&r.ok){applyFriendState(r.state);$('cName').value='';$('cPhone').value='';
+   status(r.message||'اتبعت طلب الصداقة ✅ بانتظار القبول')}
+  else status((r&&r.error)||'ما اتبعتش الطلب، جرّب تاني')})}
+async function respondFriend(phone,accept){
+ status(accept?'جارٍ قبول الصداقة...':'جارٍ رفض الطلب...');
+ if(!await ensureReady(60000)){status('الخادم لسه بيصحى، استنى شوية وجرّب تاني');return}
+ s.timeout(15000).emit('friend-respond',{from:phone,accept:!!accept},(err,r)=>{
+  if(!err&&r&&r.ok){applyFriendState(r.state);
+   status(accept?'بقيتوا أصدقاء 🎉 تقدر تكلمه وتتصل بيه':'اترفض الطلب بهدوء')}
+  else status((r&&r.error)||'حصلت مشكلة، جرّب تاني')})}
+async function cancelFriend(phone){
+ if(!await ensureReady(60000)){status('الخادم لسه بيصحى، استنى شوية وجرّب تاني');return}
+ s.timeout(15000).emit('friend-cancel',{to:phone},(err,r)=>{
+  if(!err&&r&&r.ok){applyFriendState(r.state);status('اتلغى طلب الصداقة')}
+  else status((r&&r.error)||'حصلت مشكلة، جرّب تاني')})}
+function callFriend(phone,video){openChat(phone);startCall(video)}
+s.on('friend-update',st=>applyFriendState(st));
+s.on('friend-request',d=>{loadFriends();
+ status('📩 طلب صداقة جديد من '+((d&&d.name)||(d&&d.from)||'')+' — افتح إضافة الأصدقاء للقبول أو الرفض')});
+s.on('friend-accepted',d=>{loadFriends();
+ status('🎉 '+((d&&d.name)||'صديقك')+' قبل طلب الصداقة، بقيتوا أصدقاء')});
+s.on('friend-rejected',d=>{loadFriends();
+ status('طلب الصداقة ما اتقبلش المرة دي، عادي يا بطل')});
 
 // ---- المنشورات (زي فيسبوك): نشر + صورة + إعجاب + تعليق، لحظي ----
 let feedPosts=[],postPhotoData='';
@@ -2126,9 +2220,9 @@ const APK_B64=
 app.get('/al-aila-alsaida.apk',(req,res)=>{const buf=Buffer.from(APK_B64,'base64');res.set('Cache-Control','no-store');res.set('Content-Type','application/vnd.android.package-archive');res.set('Content-Disposition','attachment; filename="al-aila-alsaida.apk"');res.set('Content-Length',buf.length);res.send(buf)});
 app.get('/.well-known/assetlinks.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/json').send(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.ahmedcalls.alsaida", "sha256_cert_fingerprints": ["47:84:30:86:6E:35:BF:04:81:8F:EC:6B:FC:45:83:B8:78:FB:61:1A:58:3B:FC:FF:AE:6E:62:0E:43:16:4A:DD"]}}]))});
 app.get('/manifest.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/manifest+json').send(JSON.stringify({name:'العائلة السعيدة',short_name:'العائلة السعيدة',id:'/',start_url:'/',scope:'/',display:'standalone',orientation:'portrait',lang:'ar',dir:'rtl',background_color:'#081426',theme_color:'#081426',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))});
-const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v14').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v14').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v14').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
+const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v15').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v15').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v15').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
 `;
 app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-store');res.set('Service-Worker-Allowed','/');res.type('application/javascript').send(SW_JS)});
 function norm(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00966'))d=d.slice(5);else if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d}
@@ -2141,14 +2235,39 @@ const posts=[];let postSeq=0;
 const cleanPost=p=>({id:p.id,phone:p.phone,name:p.name,text:p.text,photo:p.photo,ts:p.ts,
  likes:p.likes.slice(),comments:p.comments.map(c=>({phone:c.phone,name:c.name,text:c.text,ts:c.ts}))});
 app.get('/health',(req,res)=>{res.set('Cache-Control','no-store');
- res.json({ok:true,app:'al-aila-alsaida',version:14,users:users.size,posts:posts.length,
+ res.json({ok:true,app:'al-aila-alsaida',version:15,users:users.size,friendRequests:friendReqs.size,posts:posts.length,
   uptime:Math.round(process.uptime())})});
+
+// ---- الأصدقاء: طلب/قبول/رفض، محفوظة في ذاكرة الخادم زي المنشورات ----
+// الطلب بيتحفظ حتى لو الطرف التاني مش فاتح، وبيوصله أول ما يسجل دخوله،
+// طول ما الخادم شغال. لو الخادم نام وصحي أو اتنشرت نسخة جديدة ممكن تروح:
+// الحفظ الدائم محتاج قاعدة بيانات لاحقاً. المحادثة والمكالمة بالرقم مباشرة
+// لسه شغالة للعائلة، والأصدقاء هم الطريق الأساسي الآمن.
+const knownNames=new Map(); // phone -> name (آخر اسم سجل بيه)
+const friendMap=new Map();  // phone -> Map(friendPhone -> {name,ts})
+const friendReqs=new Map(); // from>to -> {from,fromName,to,toName,ts}
+const reqKey=(a,b)=>a+'>'+b;
+function friendState(phone){
+ const fr=friendMap.get(phone)||new Map();
+ return {friends:[...fr.entries()].map(([ph,v])=>({phone:ph,name:v.name||knownNames.get(ph)||ph,ts:v.ts})),
+  incoming:[...friendReqs.values()].filter(r=>r.to===phone)
+   .map(r=>({phone:r.from,name:r.fromName||knownNames.get(r.from)||r.from,ts:r.ts})),
+  sent:[...friendReqs.values()].filter(r=>r.from===phone)
+   .map(r=>({phone:r.to,name:r.toName||knownNames.get(r.to)||r.to,ts:r.ts}))}}
+function pushFriendState(phone){const u=users.get(phone);
+ if(u)io.to(u.id).emit('friend-update',friendState(phone))}
+function addFriendPair(a,aName,b,bName){
+ if(!friendMap.has(a))friendMap.set(a,new Map());
+ if(!friendMap.has(b))friendMap.set(b,new Map());
+ friendMap.get(a).set(b,{name:bName||knownNames.get(b)||b,ts:Date.now()});
+ friendMap.get(b).set(a,{name:aName||knownNames.get(a)||a,ts:Date.now()})}
 
 io.on('connection',socket=>{
  socket.on('login',(d,cb)=>{const phone=norm(d&&d.phone),name=String((d&&d.name)||'').trim();
   if(!name||phone.length<9)return cb&&cb({ok:false,error:'اكتب اسمك ورقم جوالك صح'});
   socket.data.phone=phone;socket.data.name=name;users.set(phone,{id:socket.id,name});
-  cb&&cb({ok:true,phone})});
+  knownNames.set(phone,name);
+  cb&&cb({ok:true,phone,friends:friendState(phone)})});
  const me=()=>socket.data.phone;
  socket.on('chat',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل رقمك الأول'});
   const to=norm(d&&d.to),text=String((d&&d.text)||'').trim().slice(0,2000),u=users.get(to);
@@ -2199,6 +2318,45 @@ io.on('connection',socket=>{
   post.comments.push({phone:me(),name:socket.data.name,text,ts:Date.now()});
   io.emit('feed-update',cleanPost(post));
   cb&&cb({ok:true,post:cleanPost(post)})});
+ socket.on('friend-list',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل رقمك الأول'});
+  cb&&cb({ok:true,state:friendState(me())})});
+ socket.on('friend-request',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل رقمك الأول'});
+  const to=norm(d&&d.to),toName=String((d&&d.name)||'').trim().slice(0,60);
+  if(to.length<9)return cb&&cb({ok:false,error:'اكتب رقم جوال الصديق صح'});
+  if(to===me())return cb&&cb({ok:false,error:'ده رقمك إنت يا بطل 😄'});
+  const fr=friendMap.get(me());
+  if(fr&&fr.has(to))return cb&&cb({ok:false,error:'ده صديقك أصلاً ✅'});
+  if(friendReqs.has(reqKey(me(),to)))
+   return cb&&cb({ok:false,error:'بعت له طلب قبل كده، لسه بانتظار القبول ⏳'});
+  if(friendReqs.has(reqKey(to,me())))
+   return cb&&cb({ok:false,error:'هو بعت لك طلب صداقة أصلاً، اقبله من طلبات الصداقة الواردة 📩'});
+  const req={from:me(),fromName:socket.data.name,to,
+   toName:toName||knownNames.get(to)||'',ts:Date.now()};
+  friendReqs.set(reqKey(me(),to),req);
+  const u=users.get(to);
+  if(u){io.to(u.id).emit('friend-request',{from:me(),name:socket.data.name,ts:req.ts});
+   pushFriendState(to)}
+  cb&&cb({ok:true,state:friendState(me()),
+   message:u?'اتبعت طلب الصداقة ✅ بانتظار القبول'
+    :'اتبعت طلب الصداقة ✅ هيوصله أول ما يفتح البرنامج'})});
+ socket.on('friend-respond',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل رقمك الأول'});
+  const from=norm(d&&d.from),accept=!!(d&&d.accept);
+  const req=friendReqs.get(reqKey(from,me()));
+  if(!req)return cb&&cb({ok:false,error:'الطلب ده مش موجود دلوقتي'});
+  friendReqs.delete(reqKey(from,me()));
+  const u=users.get(from);
+  if(accept){addFriendPair(me(),socket.data.name,from,req.fromName);
+   if(u)io.to(u.id).emit('friend-accepted',{from:me(),name:socket.data.name})}
+  else if(u)io.to(u.id).emit('friend-rejected',{from:me(),name:socket.data.name});
+  pushFriendState(from);
+  cb&&cb({ok:true,state:friendState(me())})});
+ socket.on('friend-cancel',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل رقمك الأول'});
+  const to=norm(d&&d.to);
+  if(!friendReqs.has(reqKey(me(),to)))
+   return cb&&cb({ok:false,error:'الطلب ده مش موجود دلوقتي'});
+  friendReqs.delete(reqKey(me(),to));
+  pushFriendState(to);
+  cb&&cb({ok:true,state:friendState(me())})});
  socket.on('disconnect',()=>{const p=me();if(p&&users.get(p)&&users.get(p).id===socket.id)users.delete(p)});
 });
-server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v14 ready'));
+server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v15 ready'));
