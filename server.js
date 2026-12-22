@@ -104,8 +104,9 @@ video{background:#000}
 .ctrl button.hang .ic{font-size:30px}
 .ctrl button.off{background:#e02424cc;text-decoration:none;opacity:.85}
 .audioRoute{position:absolute;bottom:108px;left:10px;right:10px;z-index:4;display:flex;gap:8px;justify-content:center}
-.audioRoute button{flex:1;max-width:260px;margin:0;padding:12px 6px;border-radius:16px;background:#ffffff2b;color:#fff;font-size:16px;border:2px solid #ffffff55;backdrop-filter:blur(4px)}
+.audioRoute button{flex:1;max-width:280px;margin:0;padding:16px 6px;min-height:58px;border-radius:16px;background:#ffffff2b;color:#fff;font-size:16px;border:2px solid #ffffff55;backdrop-filter:blur(4px)}
 .audioRoute button.sel{background:#1da851;border-color:#fff;box-shadow:0 0 0 2px #1da85188;font-weight:700}
+.speakerMode{position:absolute;bottom:196px;left:10px;right:10px;z-index:4;text-align:center;color:#fff;font-size:17px;font-weight:800;text-shadow:0 1px 3px #000}
 .speakerNote{position:absolute;bottom:222px;left:10px;right:10px;z-index:4;text-align:center;color:#dbe7fa;font-size:13px;text-shadow:0 1px 3px #000}
 #ver{color:#888;font-size:13px}
 
@@ -190,7 +191,7 @@ body.chatOpen #status{position:fixed;bottom:88px;left:50%;transform:translateX(-
 <div id="updateBanner" class="hidden" style="position:fixed;top:0;left:0;right:0;z-index:70;background:#178a5b;color:#fff;font-size:17px;font-weight:700;padding:12px 10px;text-align:center;cursor:pointer" onclick="applyUpdate()">في نسخة جديدة من البرنامج ✨ اضغط للتحديث</div>
 <div id="bootBox" class="card hidden"><h1>📞 العائلة السعيدة</h1>
 <div style="font-size:20px;margin:14px">جاري الدخول بحسابك المحفوظ...</div>
-<div style="color:#a9bedd">النسخة 33</div></div>
+<div style="color:#a9bedd">النسخة 34</div></div>
 <div id="registerBox" class="card"><h1>📞 العائلة السعيدة</h1>
 <input id="name" placeholder="اسمك">
 <input id="phone" placeholder="الإيميل أو رقم الجوال" autocomplete="username">
@@ -340,7 +341,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setOtpLogin" style="width:22px;height:22px;margin:0" onchange="saveOtpLogin()"> 📱 رمز مطابقة عند تسجيل الدخول من جهاز جديد</label>
 <div style="color:#a9bedd;margin:6px">الرمز بيتبعت برسالة على رقم جوالك (أو إيميلك) وتنسخه وتلصقه هنا. لو خدمة الرسايل لسه ما اتوصلتش، الدخول بيكمل بكلمة السر بس مع تنبيه.</div>
 <div class="setLbl">🎨 سمة الدردشة</div><div class="themes" id="themeRow"></div>
-<div style="margin:12px;color:#a9bedd">النسخة 33</div>
+<div style="margin:12px;color:#a9bedd">النسخة 34</div>
 <button class="gray" onclick="logout()">تسجيل بحساب تاني</button></div>
 </div>
 
@@ -368,7 +369,8 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <div id="callState"></div>
 <div id="callTimer">⏱ 00:00</div>
 <div id="soundBox" class="hidden"><button class="orange" onclick="playRemote()">🔊 اضغط لتشغيل الصوت</button></div>
-<div id="speakerNote" class="speakerNote hidden">على آيفون التحكم الكامل في السماعة من نظام الجوال</div>
+<div id="speakerMode" class="speakerMode">📞 وضع الخصوصية — سماعة الأذن (الصوت واطي)</div>
+<div id="speakerNote" class="speakerNote hidden">الصوت واطي في وضع الخصوصية، واضغط 🔊 مكبر الصوت لو عاوزه عالي</div>
 <div class="filterRow" role="group" aria-label="فلاتر الفيديو">
 <button data-filter="natural" onclick="setVideoFilter('natural')">🎨 طبيعي</button>
 <button data-filter="bright" onclick="setVideoFilter('bright')">☀️ مشرق</button>
@@ -400,7 +402,8 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <div id="groupCallStatus"></div>
 <div id="gCallTimer">⏱ 00:00</div>
 <div id="gMemberStates"></div>
-<div id="gSpeakerNote" class="speakerNote hidden">على آيفون التحكم الكامل في السماعة من نظام الجوال</div>
+<div id="gSpeakerMode" class="speakerMode">📞 وضع الخصوصية — سماعة الأذن (الصوت واطي)</div>
+<div id="gSpeakerNote" class="speakerNote hidden">الصوت واطي في وضع الخصوصية، واضغط 🔊 مكبر الصوت لو عاوزه عالي</div>
 <div class="filterRow" role="group" aria-label="فلاتر الفيديو">
 <button data-filter="natural" onclick="setVideoFilter('natural')">🎨 طبيعي</button>
 <button data-filter="bright" onclick="setVideoFilter('bright')">☀️ مشرق</button>
@@ -421,7 +424,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </div></div>
 
 <div id="status">سجّل اسمك والإيميل أو رقم جوالك</div>
-<div id="ver">النسخة 33</div>
+<div id="ver">النسخة 34</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 <script src="__SIO_SRC__"></script><script>
 const ICE_SERVERS=__ICE_SERVERS__;
@@ -923,23 +926,32 @@ function saveSpeakerDefault(){const el=$('setSpeakerDefault');if(!el)return;
 function initSpeakerSetting(){const el=$('setSpeakerDefault');
  if(el)el.checked=speakerDefaultOn();
  ['speakerNote','gSpeakerNote'].forEach(id=>{const n=$(id);
-  if(n)n.classList.toggle('hidden',!IS_IOS)})}
-let spkCtx=null;const spkGains=new WeakMap();
+  if(n)n.classList.remove('hidden')})}
+let spkCtx=null;const spkGains=new WeakMap();const spkGainList=[];
+const PRIVACY_GAIN=0.25; // صوت واطي في وضع الخصوصية
+function spkResume(){try{if(spkCtx&&spkCtx.state!=='running')spkCtx.resume()}catch(e){}}
+['pointerdown','touchend','click'].forEach(ev=>
+ document.addEventListener(ev,()=>spkResume(),{passive:true}));
 function applyGain(a,on){
- // بديل الخصوصية: GainNode منخفض (0.25) بدل الصوت الكامل، محروس بالكامل
- if(IS_IOS){try{a.volume=on?1:0.25}catch(e){}return}
+ // v34: صوت الطرف الثاني يعدّي على GainNode حقيقي في كل الأجهزة بما فيها
+ // آيفون — لأن آيفون بيتجاهل a.volume أصلاً، فكان الصوت عالي ومفيش خصوصية.
+ // خصوصية = gain 0.25 (واطي)، مكبر الصوت = gain 1 (كامل)، والتبديل فوري.
  try{
   let g=spkGains.get(a);
   if(!g){
    if(!spkCtx)spkCtx=new(window.AudioContext||window.webkitAudioContext)();
-   if(spkCtx.state!=='running'){ // ما نعيدش توجيه الصوت لسياق نايم عشان ما يسكتش
-    spkCtx.resume();a.volume=on?1:0.25;return}
+   spkResume();
    const src=spkCtx.createMediaElementSource(a);
    g=spkCtx.createGain();src.connect(g);g.connect(spkCtx.destination);
-   spkGains.set(a,g)}
-  if(spkCtx.state==='suspended')spkCtx.resume();
-  g.gain.value=on?1:0.25;a.volume=1;
- }catch(e){try{a.volume=on?1:0.25}catch(err){}}}
+   spkGains.set(a,g);spkGainList.push(g)}
+  spkResume();
+  const target=on?1:PRIVACY_GAIN;
+  try{g.gain.setTargetAtTime(target,spkCtx.currentTime,0.03)}
+  catch(e){g.gain.value=target}
+  a.volume=1;
+ }catch(e){try{a.volume=on?1:PRIVACY_GAIN}catch(err){}}}
+window.__privacyGain=function(){ // للاختبار: قيمة الـgain الحالية
+ return spkGainList.length?spkGainList[spkGainList.length-1].gain.value:null};
 async function routeAudioEl(a,on){
  if(!a)return;a.muted=false;applyGain(a,on);
  try{
@@ -963,7 +975,10 @@ function updateSpeakerUi(){
   const e=$(ear),o=$(spk);if(!e||!o)return;
   e.classList.toggle('sel',!speakerOn);o.classList.toggle('sel',speakerOn);
   e.setAttribute('aria-pressed',String(!speakerOn));
-  o.setAttribute('aria-pressed',String(speakerOn))})}
+  o.setAttribute('aria-pressed',String(speakerOn))});
+ const mode=speakerOn?'🔊 مكبر الصوت شغال — الصوت عالي على السماعة الخارجية'
+  :'📞 وضع الخصوصية — سماعة الأذن (الصوت واطي)';
+ ['speakerMode','gSpeakerMode'].forEach(id=>{const m=$(id);if(m)m.textContent=mode})}
 async function setSpeaker(on,quiet){
  speakerOn=!!on;gSpeaker=speakerOn;updateSpeakerUi();
  if(ringbackOn&&ringbackGain){try{ringbackGain.gain.value=ringbackVolume()}catch(e){}}
@@ -1854,7 +1869,7 @@ setInterval(()=>{if(!document.hidden)fetch('/health?t='+Date.now(),{cache:'no-st
 
 
 // ---- 🟢 النشاط (presence): نشط الآن / غير نشط + آخر ظهور، محفوظ على الجهاز ----
-const APP_VERSION=33;
+const APP_VERSION=34;
 window.__presence={};
 try{window.__presence=JSON.parse(localStorage.getItem('ac_presence_cache')||'{}')}catch(e){}
 function savePresenceCache(){try{localStorage.setItem('ac_presence_cache',JSON.stringify(window.__presence))}catch(e){}}
@@ -4303,8 +4318,8 @@ app.get('/privacy',(req,res)=>{res.set('Cache-Control','public,max-age=3600');re
 app.get('/al-aila-alsaida.apk',(req,res)=>{const buf=Buffer.from(APK_B64,'base64');res.set('Cache-Control','no-store');res.set('Content-Type','application/vnd.android.package-archive');res.set('Content-Disposition','attachment; filename="al-aila-alsaida.apk"');res.set('Content-Length',buf.length);res.send(buf)});
 app.get('/.well-known/assetlinks.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/json').send(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.ahmedcalls.alsaida", "sha256_cert_fingerprints": ["47:84:30:86:6E:35:BF:04:81:8F:EC:6B:FC:45:83:B8:78:FB:61:1A:58:3B:FC:FF:AE:6E:62:0E:43:16:4A:DD"]}}]))});
 app.get('/manifest.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/manifest+json').send(JSON.stringify({name:'العائلة السعيدة',short_name:'العائلة السعيدة',id:'/',start_url:'/',scope:'/',display:'standalone',orientation:'portrait',lang:'ar',dir:'rtl',background_color:'#081426',theme_color:'#081426',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))});
-const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v33').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v33').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v34').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v34').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();
  const d=e.notification.data||{};let url=d.url||'/';
  const action=e.action||'';
@@ -4321,7 +4336,7 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(er
    vibrate:isCall?[600,200,600,200,800,200,600,200,800]:[300,120,300],
    actions:isCall?[{action:'answer',title:'✅ رد'},{action:'reject',title:'❌ رفض'}]:[],
    data:{url:d.url||'/',kind:d.kind||'',from:d.from||''}}))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v33').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v34').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
 `;
 app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-store');res.set('Service-Worker-Allowed','/');res.type('application/javascript').send(SW_JS)});
 function norm(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00966'))d=d.slice(5);else if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d}
@@ -4409,7 +4424,7 @@ const cleanPost=p=>({id:p.id,phone:p.phone,name:p.name,text:p.text,photo:p.photo
  authorPhoto:(profileExtra.get(p.phone)||{}).photo||'',
  likes:p.likes.slice(),comments:p.comments.map(c=>({id:c.id,phone:c.phone,name:c.name,text:c.text,ts:c.ts,edited:!!c.edited,reactions:c.reactions||{}}))});
 app.get('/health',(req,res)=>{res.set('Cache-Control','no-store');
- res.json({ok:true,app:'al-aila-alsaida',version:33,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
+ res.json({ok:true,app:'al-aila-alsaida',version:34,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
   uptime:Math.round(process.uptime()),db:dbReady?'postgres':'memory',
   auth:{accounts:authAccounts.size,sms:smsConfigured(),email:emailConfigured()}})});
 
@@ -5556,4 +5571,4 @@ async function initDb(){
  }catch(e){console.error('DATABASE_URL failed, memory mode:',e.message);dbReady=false}}
 initDb();
 
-server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v33 ready'));
+server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v34 ready'));
