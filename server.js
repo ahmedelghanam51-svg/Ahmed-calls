@@ -1,4 +1,4 @@
-// العائلة السعيدة v17 — تنقّل سفلي زي فيسبوك: 🏠 الرئيسية (المنشورات) + 👥 الأصدقاء (جواها ➕ إضافة صديق) + 💬 الدردشات + ⚙️ الإعدادات + v16:  تسجيل بالإيميل أو الجوال + بحث عن صديق بالاسم أو بالإيميل + كل v15: إضافة الأصدقاء (طلب/قبول/رفض) + v14: — ثبات الاتصال (إعادة اتصال + إيقاظ الخادم + انتظار بدل الفشل) + منشورات زي فيسبوك + دخول محفوظ v13 — دخول محفوظ برقمك من غير إعادة تسجيل (localStorage + كوكي احتياطي) + أداء أسرع (websocket أولاً، ضغط gzip، كاش) + كل مميزات v12: دردشة + صوت + فيديو بملء الشاشة، سمات وإيموشن وصور متحركة، أيقونة وتثبيت PWA وتطبيق أندرويد
+// العائلة السعيدة v18 — ✨ اقتراحات الصداقة (أصدقاء الأصدقاء + ناس مسجلة، من غير أرقام/إيميلات) + v17: تنقّل سفلي زي فيسبوك: 🏠 الرئيسية (المنشورات) + 👥 الأصدقاء (جواها ➕ إضافة صديق) + 💬 الدردشات + ⚙️ الإعدادات + v16:  تسجيل بالإيميل أو الجوال + بحث عن صديق بالاسم أو بالإيميل + كل v15: إضافة الأصدقاء (طلب/قبول/رفض) + v14: — ثبات الاتصال (إعادة اتصال + إيقاظ الخادم + انتظار بدل الفشل) + منشورات زي فيسبوك + دخول محفوظ v13 — دخول محفوظ برقمك من غير إعادة تسجيل (localStorage + كوكي احتياطي) + أداء أسرع (websocket أولاً، ضغط gzip، كاش) + كل مميزات v12: دردشة + صوت + فيديو بملء الشاشة، سمات وإيموشن وصور متحركة، أيقونة وتثبيت PWA وتطبيق أندرويد
 const express=require('express'),http=require('http'),{Server}=require('socket.io');
 const fs=require('fs'),zlib=require('zlib'),crypto=require('crypto');
 const app=express(),server=http.createServer(app);
@@ -116,7 +116,7 @@ textarea{display:block;width:92%;margin:10px auto;padding:14px;font-size:18px;bo
 <div id="connBanner" class="hidden">جارٍ إعادة الاتصال بالخادم تلقائياً...</div>
 <div id="bootBox" class="card hidden"><h1>📞 العائلة السعيدة</h1>
 <div style="font-size:20px;margin:14px">جاري الدخول بحسابك المحفوظ...</div>
-<div style="color:#a9bedd">النسخة 17</div></div>
+<div style="color:#a9bedd">النسخة 18</div></div>
 <div id="registerBox" class="card"><h1>📞 العائلة السعيدة</h1>
 <input id="name" placeholder="اسمك">
 <input id="phone" placeholder="الإيميل أو رقم الجوال" autocomplete="username">
@@ -158,6 +158,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <img id="postPreview" alt="">
 <input type="file" id="postPhoto" accept="image/*" style="font-size:16px">
 <button class="green" onclick="publishPost()">نشر 📣</button></div>
+<div id="homeSuggestions"></div>
 <div id="feedList"></div>
 </div>
 
@@ -172,6 +173,9 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <input id="cName" placeholder="اسم الصديق (اختياري)">
 <input id="cPhone" inputmode="tel" placeholder="رقم جوال الصديق">
 <button class="gray" onclick="sendFriendRequest()">➕ إرسال طلب صداقة برقم الجوال</button></details></div>
+<div class="secLbl">✨ اقتراحات الصداقة <button class="gray" style="padding:6px 14px;font-size:15px;margin:0" onclick="loadSuggestions(true)">🔄 تحديث</button></div>
+<div style="color:#a9bedd;margin:6px">الاقتراحات من ناس مسجلة في البرنامج بس، ومحدش يقدر يكلمك من غير قبولك.</div>
+<div id="friendSuggestions"></div>
 <div class="secLbl">📩 طلبات الصداقة الواردة</div>
 <div id="friendRequests"></div>
 <div class="secLbl">⏳ طلبات أرسلتها — بانتظار القبول</div>
@@ -187,7 +191,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setSearchable" checked style="width:22px;height:22px;margin:0"> ظهوري في بحث الأصدقاء بالاسم أو بالإيميل</label>
 <button class="green" onclick="saveProfile()">حفظ الإيميل والظهور</button>
 <div class="setLbl">🎨 سمة الدردشة</div><div class="themes" id="themeRow"></div>
-<div style="margin:12px;color:#a9bedd">النسخة 17</div>
+<div style="margin:12px;color:#a9bedd">النسخة 18</div>
 <button class="gray" onclick="logout()">تسجيل بحساب تاني</button></div>
 </div>
 
@@ -220,7 +224,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </div></div>
 
 <div id="status">سجّل اسمك والإيميل أو رقم جوالك</div>
-<div id="ver">النسخة 17</div>
+<div id="ver">النسخة 18</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 <script src="__SIO_SRC__"></script><script>
 const ICE_SERVERS=__ICE_SERVERS__;
@@ -282,7 +286,7 @@ function doLogin(name,phone,auto){persistId(name,phone);myPhone=phone;
    if(r.profile){myEmail=r.profile.email||myEmail;mySearchable=r.profile.searchable!==false;persistProfile()}
    if(loginRetry){clearTimeout(loginRetry);loginRetry=null}
    $('me').textContent='مسجل بـ: '+phone+' ('+name+')';
-   setConn('🟢 متصل',false);notifyReady();loadFeed();if(r.friends)applyFriendState(r.friends);loadFriends();
+   setConn('🟢 متصل',false);notifyReady();loadFeed();if(r.friends)applyFriendState(r.friends);loadFriends();loadSuggestions();
    if(!inCallUi()){show('mainBox');status('جاهز ✅')}}
   else if(r&&r.ok===false&&!auto){status(r.error||'حصلت مشكلة في التسجيل');show('registerBox')}
   else{if(!inCallUi())status('لسه بيحاول يدخل بحسابك المحفوظ...');scheduleLoginRetry()}})}
@@ -412,7 +416,7 @@ function switchTab(t){
   $('tab'+x).classList.toggle('hidden',x!==t);
   $('tabBtn'+x).classList.toggle('active',x===t)});
  $('chatView').classList.add('hidden');$('tabbar').classList.remove('hidden');
- if(t==='Chats'){unreadChats=0;updateChatBadge();renderConvs()}if(t==='Contacts'){renderContacts();loadFriends()}if(t==='Feed')loadFeed()}
+ if(t==='Chats'){unreadChats=0;updateChatBadge();renderConvs()}if(t==='Contacts'){renderContacts();loadFriends();loadSuggestions()}if(t==='Feed')loadFeed()}
 function openChat(ph){
  ph=normId(ph);if(!validId(ph)&&!/^e[0-9a-f]{20}$/.test(ph)){status('اكتب رقم الجوال صح');return}
  peerPhone=ph;$('peer').value=ph;peerName=contactName(ph);
@@ -691,6 +695,53 @@ async function sendFriendRequest(){
  if(phone===myPhone){status('ده رقمك إنت يا بطل 😄');return}
  await sendFriendRequestTo({to:phone,name});
  $('cName').value='';$('cPhone').value=''}
+
+// ---- ✨ اقتراحات الصداقة: أصدقاء الأصدقاء + ناس مسجلة، إخفاء محفوظ على الجهاز ----
+window.__suggestions=[];window.__suggPending=new Set();
+function dismissedSugg(){try{return JSON.parse(localStorage.getItem('ac_dismissed_suggestions')||'[]')}catch(e){return[]}}
+function dismissSugg(uid){const a=dismissedSugg();if(!a.includes(uid))a.push(uid);
+ try{localStorage.setItem('ac_dismissed_suggestions',JSON.stringify(a.slice(-200)))}catch(e){}
+ window.__suggestions=window.__suggestions.filter(x=>x.uid!==uid);renderSuggestions();
+ status('اتخفى الاقتراح، مش هيظهر تاني على جهازك')}
+function suggSub(x){const parts=[];
+ if(x.mutual)parts.push('🤝 '+x.mutual+' صديق مشترك');
+ parts.push(x.online?'متصل دلوقتي 🟢':'مسجل في البرنامج');
+ return parts.join(' — ')}
+function suggRow(x){const pend=window.__suggPending.has(x.uid);
+ const btns=pend?[{label:'⏳ بانتظار القبول',cls:'gray',fn:()=>{}}]
+  :[{label:'➕ إضافة صديق',cls:'green',fn:async()=>{
+      window.__suggPending.add(x.uid);renderSuggestions();
+      await sendFriendRequestTo({toUid:x.uid,name:x.name});
+      renderSuggestions()}},
+    {label:'✕ إخفاء',cls:'gray',fn:()=>dismissSugg(x.uid)}];
+ const row=friendRow(x.name,'',suggSub(x),btns);
+ const conv=row.querySelector('.conv');if(conv)conv.onclick=null;
+ return row}
+function renderSuggestions(){
+ const dis=new Set(dismissedSugg());
+ const list=(window.__suggestions||[]).filter(x=>!dis.has(x.uid));
+ const box=$('friendSuggestions');if(box){box.innerHTML='';
+  if(!list.length){const e=document.createElement('div');e.className='empty';
+   e.textContent='مفيش اقتراحات دلوقتي: لما ناس جديدة تسجل أو تضيف أصدقاء هتظهر هنا ✨';
+   box.appendChild(e)}
+  list.forEach(x=>box.appendChild(suggRow(x)))}
+ const home=$('homeSuggestions');if(home){home.innerHTML='';
+  const top=list.filter(x=>!window.__suggPending.has(x.uid)).slice(0,3);
+  if(top.length){const card=document.createElement('div');card.className='card';
+   const lbl=document.createElement('div');lbl.className='setLbl';
+   lbl.textContent='✨ اقتراحات الصداقة — ناس ممكن تعرفهم';
+   card.appendChild(lbl);top.forEach(x=>card.appendChild(suggRow(x)));
+   home.appendChild(card)}}}
+function loadSuggestions(manual){
+ if(!s.connected||!loggedIn){renderSuggestions();return}
+ s.timeout(10000).emit('friend-suggestions',{},(err,r)=>{
+  if(!err&&r&&r.ok){window.__suggestions=r.suggestions||[];
+   // اللي اتبعت له طلب وبقى معلّق على الخادم ما يرجعش في الاقتراحات
+   const uids=new Set(window.__suggestions.map(x=>x.uid));
+   window.__suggPending=new Set([...window.__suggPending].filter(u=>uids.has(u)));
+   renderSuggestions();
+   if(manual)status(window.__suggestions.length?'اتحدثت الاقتراحات ✨':'مفيش اقتراحات جديدة دلوقتي')}
+  else if(manual)status('ما قدرناش نحدث الاقتراحات، جرّب تاني')})}
 async function searchFriends(){
  const q=$('friendSearch').value.trim();
  const box=$('searchResults');box.innerHTML='';
@@ -718,7 +769,7 @@ async function respondFriend(phone,accept){
  if(!await ensureReady(60000)){status('الخادم لسه بيصحى، استنى شوية وجرّب تاني');return}
  s.timeout(15000).emit('friend-respond',{from:normId(phone),accept:!!accept},(err,r)=>{
   if(!err&&r&&r.ok){applyFriendState(r.state);
-   status(accept?'بقيتوا أصدقاء 🎉 تقدر تكلمه وتتصل بيه':'اترفض الطلب بهدوء')}
+   status(accept?'بقيتوا أصدقاء 🎉 تقدر تكلمه وتتصل بيه':'اترفض الطلب بهدوء');loadSuggestions()}
   else status((r&&r.error)||'حصلت مشكلة، جرّب تاني')})}
 async function cancelFriend(phone){
  if(!await ensureReady(60000)){status('الخادم لسه بيصحى، استنى شوية وجرّب تاني');return}
@@ -729,7 +780,7 @@ function callFriend(phone,video){openChat(phone);startCall(video)}
 s.on('friend-update',st=>applyFriendState(st));
 s.on('friend-request',d=>{loadFriends();
  status('📩 طلب صداقة جديد من '+((d&&d.name)||(d&&d.from)||'')+' — افتح الأصدقاء للقبول أو الرفض')});
-s.on('friend-accepted',d=>{loadFriends();
+s.on('friend-accepted',d=>{loadFriends();loadSuggestions();
  status('🎉 '+((d&&d.name)||'صديقك')+' قبل طلب الصداقة، بقيتوا أصدقاء')});
 s.on('friend-rejected',d=>{loadFriends();
  status('طلب الصداقة ما اتقبلش المرة دي، عادي يا بطل')});
@@ -2290,9 +2341,9 @@ const APK_B64=
 app.get('/al-aila-alsaida.apk',(req,res)=>{const buf=Buffer.from(APK_B64,'base64');res.set('Cache-Control','no-store');res.set('Content-Type','application/vnd.android.package-archive');res.set('Content-Disposition','attachment; filename="al-aila-alsaida.apk"');res.set('Content-Length',buf.length);res.send(buf)});
 app.get('/.well-known/assetlinks.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/json').send(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.ahmedcalls.alsaida", "sha256_cert_fingerprints": ["47:84:30:86:6E:35:BF:04:81:8F:EC:6B:FC:45:83:B8:78:FB:61:1A:58:3B:FC:FF:AE:6E:62:0E:43:16:4A:DD"]}}]))});
 app.get('/manifest.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/manifest+json').send(JSON.stringify({name:'العائلة السعيدة',short_name:'العائلة السعيدة',id:'/',start_url:'/',scope:'/',display:'standalone',orientation:'portrait',lang:'ar',dir:'rtl',background_color:'#081426',theme_color:'#081426',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))});
-const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v17').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v17').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v17').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
+const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v18').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v18').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v18').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
 `;
 app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-store');res.set('Service-Worker-Allowed','/');res.type('application/javascript').send(SW_JS)});
 function norm(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00966'))d=d.slice(5);else if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d}
@@ -2328,7 +2379,7 @@ const posts=[];let postSeq=0;
 const cleanPost=p=>({id:p.id,phone:p.phone,name:p.name,text:p.text,photo:p.photo,ts:p.ts,
  likes:p.likes.slice(),comments:p.comments.map(c=>({phone:c.phone,name:c.name,text:c.text,ts:c.ts}))});
 app.get('/health',(req,res)=>{res.set('Cache-Control','no-store');
- res.json({ok:true,app:'al-aila-alsaida',version:17,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,
+ res.json({ok:true,app:'al-aila-alsaida',version:18,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,
   uptime:Math.round(process.uptime())})});
 
 // ---- الأصدقاء: طلب/قبول/رفض، محفوظة في ذاكرة الخادم زي المنشورات ----
@@ -2354,6 +2405,24 @@ function addFriendPair(a,aName,b,bName){
  if(!friendMap.has(b))friendMap.set(b,new Map());
  friendMap.get(a).set(b,{name:bName||knownNames.get(b)||b,ts:Date.now()});
  friendMap.get(b).set(a,{name:aName||knownNames.get(a)||a,ts:Date.now()})}
+
+
+function friendSuggestions(meId){
+ const fr=friendMap.get(meId)||new Map();
+ const mutual=new Map(); // candidateId -> عدد الأصدقاء المشتركين
+ for(const f of fr.keys()){
+  const ff=friendMap.get(f);if(!ff)continue;
+  for(const cand of ff.keys()){
+   if(cand===meId||fr.has(cand))continue;
+   mutual.set(cand,(mutual.get(cand)||0)+1)}}
+ const out=[];
+ for(const [id,prof] of profiles){
+  if(id===meId||fr.has(id)||prof.searchable===false)continue;
+  if(friendReqs.has(reqKey(meId,id))||friendReqs.has(reqKey(id,meId)))continue;
+  out.push({uid:prof.uid,name:prof.name,online:users.has(id),
+   mutual:mutual.get(id)||0,ts:prof.ts||0})}
+ out.sort((a,b)=>(b.mutual-a.mutual)||((b.online?1:0)-(a.online?1:0))||(b.ts-a.ts));
+ return out.slice(0,20).map(({ts,...x})=>x)}
 
 io.on('connection',socket=>{
  socket.on('login',(d,cb)=>{
@@ -2446,6 +2515,8 @@ io.on('connection',socket=>{
   post.comments.push({phone:me(),name:socket.data.name,text,ts:Date.now()});
   io.emit('feed-update',cleanPost(post));
   cb&&cb({ok:true,post:cleanPost(post)})});
+ socket.on('friend-suggestions',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
+  cb&&cb({ok:true,suggestions:friendSuggestions(me())})});
  socket.on('friend-list',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
   cb&&cb({ok:true,state:friendState(me())})});
  socket.on('friend-request',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
@@ -2489,4 +2560,4 @@ io.on('connection',socket=>{
   cb&&cb({ok:true,state:friendState(me())})});
  socket.on('disconnect',()=>{const p=me();if(p&&users.get(p)&&users.get(p).id===socket.id)users.delete(p)});
 });
-server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v17 ready'));
+server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v18 ready'));
