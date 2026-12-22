@@ -25,7 +25,7 @@ const PAGE=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;background-color:#081426;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055'%3E%3Cpath d='M36 6l7 18 19 2-14 13 4 19-16-10-16 10 4-19L10 26l19-2z'/%3E%3Ccircle cx='36' cy='36' r='30'/%3E%3C/g%3E%3C/svg%3E");margin:0;padding:16px 14px 96px;text-align:center;color:#eaf2ff;min-height:100vh}
 h1{font-size:30px;margin:10px;color:#fff}.card{background:#10233fd9;border:1px solid #ffffff1f;border-radius:20px;padding:18px;max-width:520px;margin:14px auto;box-shadow:0 2px 12px #0006}
-#connBanner{position:fixed;top:0;left:0;right:0;z-index:60;background:#b91c1c;color:#fff;font-size:16px;font-weight:700;padding:12px 10px}
+#connBanner{position:fixed;bottom:calc(132px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:60;background:#b91c1c;color:#fff;font-size:14px;font-weight:700;padding:8px 14px;border-radius:20px;box-shadow:0 4px 16px #0008;max-width:92vw;text-align:center}
 .topbar{max-width:520px;margin:0 auto}
 #search{background:#0d1f3c;border-color:#ffffff2e;color:#fff}
 .conv{display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto;background:#10233fd9;border:1px solid #ffffff1a;border-radius:16px;padding:12px 14px;cursor:pointer;text-align:right}
@@ -195,10 +195,10 @@ body.chatOpen #status{position:fixed;bottom:88px;left:50%;transform:translateX(-
 
 </style></head><body>
 <div id="connBanner" class="hidden">جارٍ إعادة الاتصال بالخادم تلقائياً...</div>
-<div id="updateBanner" class="hidden" style="position:fixed;top:0;left:0;right:0;z-index:70;background:#178a5b;color:#fff;font-size:17px;font-weight:700;padding:12px 10px;text-align:center;cursor:pointer" onclick="applyUpdate()">في نسخة جديدة من البرنامج ✨ اضغط للتحديث</div>
+<div id="updateBanner" class="hidden" style="position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:70;background:#178a5b;color:#fff;font-size:15px;font-weight:700;padding:9px 14px;border-radius:22px;text-align:center;cursor:pointer;box-shadow:0 4px 16px #0008;max-width:92vw;white-space:nowrap" onclick="applyUpdate()">في نسخة جديدة ✨ اضغط للتحديث <span onclick="event.stopPropagation();document.getElementById('updateBanner').classList.add('hidden')" style="display:inline-block;margin-inline-start:8px;padding:0 6px;font-size:17px" aria-label="إغلاق">✕</span></div>
 <div id="bootBox" class="card hidden"><h1>📞 العائلة السعيدة</h1>
 <div style="font-size:20px;margin:14px">جاري الدخول بحسابك المحفوظ...</div>
-<div style="color:#a9bedd">النسخة 38</div></div>
+<div style="color:#a9bedd">النسخة 39</div></div>
 <div id="registerBox" class="card"><h1>📞 العائلة السعيدة</h1>
 <input id="name" placeholder="اسمك">
 <input id="phone" placeholder="الإيميل أو رقم الجوال" autocomplete="username">
@@ -354,7 +354,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setOtpLogin" style="width:22px;height:22px;margin:0" onchange="saveOtpLogin()"> 📱 رمز مطابقة عند تسجيل الدخول من جهاز جديد</label>
 <div style="color:#a9bedd;margin:6px">الرمز بيتبعت برسالة على رقم جوالك (أو إيميلك) وتنسخه وتلصقه هنا. لو خدمة الرسايل لسه ما اتوصلتش، الدخول بيكمل بكلمة السر بس مع تنبيه.</div>
 <div class="setLbl">🎨 سمة الدردشة</div><div class="themes" id="themeRow"></div>
-<div style="margin:12px;color:#a9bedd">النسخة 38</div>
+<div style="margin:12px;color:#a9bedd">النسخة 39</div>
 <button class="gray" onclick="logout()">تسجيل بحساب تاني</button></div>
 </div>
 
@@ -440,7 +440,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </div></div></div>
 
 <div id="status">سجّل اسمك والإيميل أو رقم جوالك</div>
-<div id="ver">النسخة 38</div>
+<div id="ver">النسخة 39</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 <script src="__SIO_SRC__"></script><script>
 const ICE_SERVERS=__ICE_SERVERS__;
@@ -1933,7 +1933,7 @@ setInterval(()=>{if(!document.hidden)fetch('/health?t='+Date.now(),{cache:'no-st
 
 
 // ---- 🟢 النشاط (presence): نشط الآن / غير نشط + آخر ظهور، محفوظ على الجهاز ----
-const APP_VERSION=37;
+const APP_VERSION=39;
 window.__presence={};
 try{window.__presence=JSON.parse(localStorage.getItem('ac_presence_cache')||'{}')}catch(e){}
 function savePresenceCache(){try{localStorage.setItem('ac_presence_cache',JSON.stringify(window.__presence))}catch(e){}}
@@ -2896,6 +2896,128 @@ document.addEventListener('keydown',e=>{
 const _send29=sendChat;
 sendChat=function(){_send29();setTimeout(syncComposer29,0)};
 setInterval(()=>{if(document.body.classList.contains('chatOpen'))syncChatDot()},3000);
+})();
+
+
+// ===== v39 📞 نوع الاتصال وتوقيته في الدردشة (بطاقة زي ماسنجر) =====
+// أحمد: «ضيفي في الدردشة نوع الاتصال وتوقيته» — بطاقة في سجل الدردشة:
+// دايرة أيقونة + «مكالمة صوتية فائتة» + الوقت (+ المدة) + زر معاودة الاتصال.
+(function(){
+const css=document.createElement('style');css.textContent=
+'.msg.callCardMsg{padding:10px 12px;min-width:230px;max-width:82%}'+
+'.callCard{display:flex;align-items:center;gap:10px}'+
+'.callCardIco{width:44px;height:44px;min-width:44px;border-radius:50%;background:#00000022;display:flex;align-items:center;justify-content:center;font-size:22px}'+
+'.callCardIco.missed{background:#ef444433}'+
+'.callCardTitle{font-weight:700;font-size:16px;line-height:1.35}'+
+'.callCardTitle.missed{color:#dc2626}'+
+'.callCardSub{font-size:13px;opacity:.75;margin-top:2px}'+
+'.callAgainBtn{display:block;width:100%;margin-top:9px;padding:9px;border:none;border-radius:18px;background:#00000018;color:inherit;font-size:15px;font-weight:700;cursor:pointer}'+
+'.callAgainBtn:active{background:#00000030}';
+document.head.appendChild(css);
+function fmtCallDur(sec){sec=Math.max(0,Math.round(sec||0));
+ const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;
+ const p2=n=>String(n).padStart(2,'0');
+ return (h?p2(h)+':':'')+p2(m)+':'+p2(x)}
+function callWhen(ts){if(!ts)return'';const d=new Date(ts);
+ const today=new Date().toDateString(),yest=new Date(Date.now()-864e5).toDateString();
+ const day=d.toDateString()===today?'اليوم':d.toDateString()===yest?'أمس'
+  :d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+ return day+' · '+d.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'})}
+function callTitle(c){
+ const type=c.group?(c.video?'مكالمة جماعية فيديو':'مكالمة جماعية صوتية')
+  :(c.video?'مكالمة فيديو':'مكالمة صوتية');
+ if(c.outcome==='missed')return type+' فائتة';
+ if(c.outcome==='rejected')return type+' مرفوضة';
+ return type+(c.dir==='out'?' صادرة':' واردة')}
+function callCardEl(c,onAgain){
+ const wrap=document.createElement('div');
+ const row=document.createElement('div');row.className='callCard';
+ const ico=document.createElement('div');
+ ico.className='callCardIco'+((c.outcome==='missed'||c.outcome==='rejected')?' missed':'');
+ ico.textContent=c.video?'🎥':'📞';
+ const mid=document.createElement('div');
+ const t=document.createElement('div');
+ t.className='callCardTitle'+((c.outcome==='missed'||c.outcome==='rejected')?' missed':'');
+ t.textContent=callTitle(c);
+ const sub=document.createElement('div');sub.className='callCardSub';
+ sub.textContent=callWhen(c.ts)
+  +(c.outcome==='answered'&&c.duration?' · المدة '+fmtCallDur(c.duration):'');
+ mid.append(t,sub);row.append(ico,mid);wrap.appendChild(row);
+ const btn=document.createElement('button');btn.type='button';btn.className='callAgainBtn';
+ btn.textContent=(c.outcome==='missed'||c.outcome==='rejected')
+  ?'معاودة الاتصال':'اتصال مرة أخرى';
+ btn.onclick=e=>{e.preventDefault();e.stopPropagation();onAgain()};
+ wrap.appendChild(btn);
+ return wrap}
+// فقاعة 1:1: لو الرسالة بطاقة مكالمة نرسمها زي ماسنجر
+const _bub39=bubble;
+bubble=function(text,me,id,receipt){_bub39(text,me,id,receipt);
+ const x=(id&&window.__msgX&&window.__msgX[id])||{};
+ if(!x.call)return;
+ const d=$('chat').lastElementChild;if(!d)return;
+ const peer=x.call.peer||peerPhone;
+ d.classList.add('callCardMsg');d.innerHTML='';
+ d.appendChild(callCardEl(x.call,()=>callFriend(peer,!!x.call.video)));
+ if(window.addMsgDots)addMsgDots(d,id,me,text,null)};
+// فقاعة الجروب: بطاقة مكالمة جماعية، والعنوان حسب أنا شاركت/رفضت/فاتتني
+const _gb39=groupBubble;
+groupBubble=function(m){
+ if(m&&m.call){
+  const c=m.call;
+  const declined=(c.declined||[]).includes(myPhone);
+  const joined=(c.participants||[]).includes(myPhone);
+  const entry={group:true,video:!!c.video,ts:m.ts,duration:c.duration||0,
+   dir:c.host===myPhone?'out':'in',
+   outcome:declined?'rejected':joined?'answered':'missed'};
+  const me=c.host===myPhone;
+  const d=document.createElement('div');
+  d.className='msg callCardMsg '+(me?'me':'them');if(m.id)d.dataset.mid=m.id;
+  d.appendChild(callCardEl(entry,()=>{
+   if(currentGroupId)startGroupCall(!!c.video)}));
+  $('groupChat').appendChild(d);$('groupChat').scrollTop=1e9;return}
+ _gb39(m)};
+// استقبال بطاقة مكالمة من الخادم: تتسجل في الدردشة + سجل المكالمات، من غير تكرار
+function applyCallEntry(e){
+ if(!e||!e.id)return;
+ const seen=lsGet('ac_callentry_seen',[]);
+ if(seen.includes(e.id))return;
+ seen.push(e.id);lsSet('ac_callentry_seen',seen.slice(-300));
+ // سجل المكالمات (تبويب الدردشات) — من غير تكرار مع إشعار الفائتة
+ const log=lsGet('ac_calllog',[]);
+ const dup=log.some(x=>x.peer===e.peer&&Math.abs((x.ts||0)-e.ts)<120000
+  &&(e.outcome==='missed')===(x.dir==='missed'));
+ if(!dup){log.unshift({peer:e.peer,name:e.peerName||contactName(e.peer),
+   dir:e.outcome==='missed'&&e.dir==='in'?'missed':e.dir,
+   video:!!e.video,duration:e.duration||0,ts:e.ts,outcome:e.outcome,
+   groupId:e.groupId||null,groupName:e.groupName||''});
+  lsSet('ac_calllog',log.slice(0,100));
+  if(typeof renderCallLog==='function')renderCallLog()}
+ if(e.groupId){ // بطاقة شخصية في الجروب (رفضت مثلاً) — الجروب نفسه بيجيله بطاقة عامة
+  const key='ac_group_calls_'+e.groupId;
+  const arr=lsGet(key,[]);
+  if(!arr.some(x=>x.id===e.id)){arr.push(e);lsSet(key,arr.slice(-100))}
+  return}
+ const label=callTitle(e);
+ window.__msgX[e.id]=Object.assign({},window.__msgX[e.id],
+  {call:{peer:e.peer,video:!!e.video,dir:e.dir,outcome:e.outcome,
+    duration:e.duration||0,ts:e.ts},ts:e.ts});
+ saveMsgX();
+ const fresh=saveChat(label,e.dir==='out',e.peer,e.id,'',e.ts);
+ if(fresh){const a=chatHist(e.peer).sort((x,y)=>(x.ts||0)-(y.ts||0));
+  localStorage.setItem('ac_chat_'+e.peer,JSON.stringify(a.slice(-100)))}
+ if(fresh&&!$('chatView').classList.contains('hidden')&&peerPhone===e.peer)loadChat();
+ renderConvs()}
+s.on('call-entry',applyCallEntry);
+// مزامنة سجل الخادم عند الدخول (بطاقات حصلت والجهاز ده ما كانش فاتح)
+function syncCallEntries(){
+ if(!s.connected||!loggedIn)return;
+ s.emit('call-log-list',{},r=>{
+  if(r&&r.ok)(r.logs||[]).slice().reverse().forEach(e=>{
+   if(e&&e.outcome)applyCallEntry(Object.assign({},e,
+    {peerName:e.peerName||e.name||''}))})})}
+s.on('connect',()=>setTimeout(syncCallEntries,1500));
+setTimeout(syncCallEntries,2500);
+window.__callCard39={callTitle,callWhen,fmtCallDur,applyCallEntry};
 })();
 
 </script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{
@@ -4382,8 +4504,8 @@ app.get('/privacy',(req,res)=>{res.set('Cache-Control','public,max-age=3600');re
 app.get('/al-aila-alsaida.apk',(req,res)=>{const buf=Buffer.from(APK_B64,'base64');res.set('Cache-Control','no-store');res.set('Content-Type','application/vnd.android.package-archive');res.set('Content-Disposition','attachment; filename="al-aila-alsaida.apk"');res.set('Content-Length',buf.length);res.send(buf)});
 app.get('/.well-known/assetlinks.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/json').send(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.ahmedcalls.alsaida", "sha256_cert_fingerprints": ["47:84:30:86:6E:35:BF:04:81:8F:EC:6B:FC:45:83:B8:78:FB:61:1A:58:3B:FC:FF:AE:6E:62:0E:43:16:4A:DD"]}}]))});
 app.get('/manifest.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/manifest+json').send(JSON.stringify({name:'العائلة السعيدة',short_name:'العائلة السعيدة',id:'/',start_url:'/',scope:'/',display:'standalone',orientation:'portrait',lang:'ar',dir:'rtl',background_color:'#081426',theme_color:'#081426',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))});
-const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v38').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v38').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v39').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v39').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();
  const d=e.notification.data||{};let url=d.url||'/';
  const action=e.action||'';
@@ -4400,7 +4522,7 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(er
    vibrate:isCall?[600,200,600,200,800,200,600,200,800]:[300,120,300],
    actions:isCall?[{action:'answer',title:'✅ رد'},{action:'reject',title:'❌ رفض'}]:[],
    data:{url:d.url||'/',kind:d.kind||'',from:d.from||''}}))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v38').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v39').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
 `;
 app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-store');res.set('Service-Worker-Allowed','/');res.type('application/javascript').send(SW_JS)});
 function norm(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00966'))d=d.slice(5);else if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d}
@@ -4488,7 +4610,7 @@ const cleanPost=p=>({id:p.id,phone:p.phone,name:p.name,text:p.text,photo:p.photo
  authorPhoto:(profileExtra.get(p.phone)||{}).photo||'',
  likes:p.likes.slice(),comments:p.comments.map(c=>({id:c.id,phone:c.phone,name:c.name,text:c.text,ts:c.ts,edited:!!c.edited,reactions:c.reactions||{}}))});
 app.get('/health',(req,res)=>{res.set('Cache-Control','no-store');
- res.json({ok:true,app:'al-aila-alsaida',version:38,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
+ res.json({ok:true,app:'al-aila-alsaida',version:39,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
   uptime:Math.round(process.uptime()),db:dbReady?'postgres':'memory',
   auth:{accounts:authAccounts.size,sms:smsConfigured(),whatsapp:whatsappConfigured(),email:emailConfigured(),channels:{sms:smsConfigured(),whatsapp:whatsappConfigured(),email:emailConfigured()}}});});
 
@@ -4574,9 +4696,19 @@ function leaveGroupCall(meId){for(const g of groups.values()){
  g.call.participants.delete(meId);
  for(const id of g.call.participants){const u=users.get(id);
   if(u)io.to(u.id).emit('group-call-left',{groupId:g.id,from:meId,name:knownNames.get(meId)||''})}
- if(!g.call.participants.size){g.call=null;
+ if(!g.call.participants.size){const gc=g.call;g.call=null;
+  // v39: بطاقة المكالمة الجماعية في دردشة الجروب (النوع + التوقيت + المدة)
+  const durG=Math.max(0,Math.round((Date.now()-gc.ts)/1000));
+  const gmsg={id:gc.callId||('gc'+gc.ts),from:gc.host,
+   name:knownNames.get(gc.host)||'',text:gc.video?'🎥 مكالمة جماعية فيديو':'📞 مكالمة جماعية صوتية',
+   ts:gc.ts,seenBy:[],call:{video:!!gc.video,host:gc.host,
+    participants:gc.ever?[...gc.ever]:[gc.host],
+    declined:gc.declined?[...gc.declined]:[],duration:durG,group:true}};
+  g.messages.push(gmsg);if(g.messages.length>200)g.messages=g.messages.slice(-200);
+  g.ts=Date.now();
   for(const id of g.members){const u=users.get(id);
-   if(u)io.to(u.id).emit('group-call-ended',{groupId:g.id})}}
+   if(u){io.to(u.id).emit('group-msg',{groupId:g.id,groupName:g.name,message:gmsg});
+    io.to(u.id).emit('group-call-ended',{groupId:g.id})}}}
  pushGroupUpdate(g)}}
 
 // ---- 📬 التوصيل الأوفلاين + 📞 المكالمات الفائتة: في ذاكرة الخادم ----
@@ -4588,6 +4720,26 @@ function leaveGroupCall(meId){for(const g of groups.values()){
 const OFFLINE_TTL=7*24*60*60*1000,OFFLINE_MAX=500,MISSED_MAX=50;
 const offlineQueue=new Map();   // to -> [{from,name,text,id,ts}]
 const missedCalls=new Map();    // to -> [{id,from,name,video,groupId,groupName,ts}]
+const pendingCallEntries=new Map(); // v39 to -> [callEntry] بطاقات مكالمة في الدردشة لغير المتصل
+let callEntrySeq=0;
+function emitCallEntry(userId,entry){
+ if(!userId||!entry)return;
+ if(!callLogs.has(userId))callLogs.set(userId,[]);
+ const a=callLogs.get(userId);
+ if(!a.some(e=>e.id===entry.id)){a.unshift(entry);callLogs.set(userId,a.slice(0,100))}
+ const u=users.get(userId);
+ if(u)io.to(u.id).emit('call-entry',entry);
+ else{const q=(pendingCallEntries.get(userId)||[]).filter(e=>e.id!==entry.id);
+  q.push(entry);pendingCallEntries.set(userId,q.slice(-100))}}
+function callEntriesFor(ac,outcome){
+ // v39: بطاقة مكالمة لكل طرف في دردشته: النوع + واردة/صادرة/فائتة/مرفوضة + التوقيت + المدة
+ if(!ac||ac.entryDone)return;ac.entryDone=true;
+ const caller=ac.caller||ac.a,callee=caller===ac.a?ac.b:ac.a;
+ const dur=ac.answeredAt?Math.max(0,Math.round((Date.now()-ac.answeredAt)/1000)):0;
+ const base='ce'+Date.now().toString(36)+(++callEntrySeq);
+ [[caller,callee,'out'],[callee,caller,'in']].forEach(([uid,peer,dir])=>{
+  emitCallEntry(uid,{id:base,peer,peerName:knownNames.get(peer)||'',dir,outcome,
+   video:!!ac.video,duration:outcome==='answered'?dur:0,ts:ac.ts||Date.now(),endedAt:Date.now()})})}
 const pendingReceipts=new Map();// to -> [{type:'delivered'|'read',from,name,ids,ts}]
 const pendingDeletes=new Map(); // v27 to -> [{id,from,groupId,ts}] حذف لدى الجميع لغير المتصل
 function queueDelete(to,payload){const a=(pendingDeletes.get(to)||[]).filter(x=>x.id!==payload.id);
@@ -4645,6 +4797,12 @@ function deliverOffline(socket,phone,name){
   if(m.ts<=cut||seenMissed.has(m.id))continue;seenMissed.add(m.id);missed.push(m)}
   missedCalls.delete(a)}
  for(const m of missed)socket.emit('missed-call',m);
+ const centries=[];const seenCE=new Set();
+ for(const a of aliases){for(const e of (pendingCallEntries.get(a)||[])){
+  if(seenCE.has(e.id))continue;seenCE.add(e.id);centries.push(e)}
+  pendingCallEntries.delete(a)}
+ centries.sort((x,y)=>x.ts-y.ts);
+ for(const e of centries)socket.emit('call-entry',e);
  let pendingCall=false;
  for(const a of aliases){const pc0=pendingCalls.get(a);
   if(pc0){clearTimeout(pc0.timer);if(pc0.repeatTimer)clearTimeout(pc0.repeatTimer);pendingCalls.delete(a);pendingCall=true;
@@ -4717,7 +4875,9 @@ function sendPush(to,payload,opts){
   .catch(()=>({sent:0,failed:subs.size}))}
 function expirePendingCall(to){const pc0=pendingCalls.get(to);if(!pc0)return;
  if(pc0.repeatTimer)clearTimeout(pc0.repeatTimer);
- pendingCalls.delete(to);activeCalls.delete(pairKey(pc0.from,to));
+ pendingCalls.delete(to);
+ const acX=activeCalls.get(pairKey(pc0.from,to));activeCalls.delete(pairKey(pc0.from,to));
+ callEntriesFor(acX||{a:pc0.from,b:to,caller:pc0.from,video:pc0.video,ts:pc0.ts},'missed');
  noteMissed(to,{id:'mc'+Date.now().toString(36)+(++missedSeq),from:pc0.from,
   name:pc0.name,video:pc0.video,ts:pc0.ts});
  const u=users.get(pc0.from);
@@ -4725,8 +4885,10 @@ function expirePendingCall(to){const pc0=pendingCalls.get(to);if(!pc0)return;
 function cancelPendingCall(to,leaveMissed){const pc0=pendingCalls.get(to);if(!pc0)return null;
  clearTimeout(pc0.timer);if(pc0.repeatTimer)clearTimeout(pc0.repeatTimer);
  pendingCalls.delete(to);
- if(leaveMissed)noteMissed(to,{id:'mc'+Date.now().toString(36)+(++missedSeq),
+ if(leaveMissed){noteMissed(to,{id:'mc'+Date.now().toString(36)+(++missedSeq),
   from:pc0.from,name:pc0.name,video:pc0.video,ts:pc0.ts});
+  const acX=activeCalls.get(pairKey(pc0.from,to));
+  callEntriesFor(acX||{a:pc0.from,b:to,caller:pc0.from,video:pc0.video,ts:pc0.ts},'missed')}
  return pc0}
 
 
@@ -5079,7 +5241,7 @@ io.on('connection',socket=>{
    entry.timer=setTimeout(()=>expirePendingCall(to),PENDING_CALL_MS);
    if(entry.timer.unref)entry.timer.unref();
    pendingCalls.set(to,entry);socket.data.peer=to;
-   activeCalls.set(pairKey(me(),to),{a:me(),b:to,state:'ringing',ts:Date.now()});
+   activeCalls.set(pairKey(me(),to),{a:me(),b:to,caller:me(),video:!!d.video,state:'ringing',ts:Date.now()});
    const callPush=(again)=>sendPush(to,{kind:'call',from:me(),
     title:'📞 اتصال من '+socket.data.name,
     body:(d.video?'مكالمة فيديو':'مكالمة صوت')+(again?' — لسه بيرن، اضغط رد':' — اضغط رد عشان ترد في الحال'),
@@ -5092,7 +5254,7 @@ io.on('connection',socket=>{
     message:'📞 بيرن عند صديقك… حتى لو مش نشط، استنى يرد في الحال',
     hint:isKnown(to)?'':'لو لسه ما عندوش البرنامج، ابعت له رابط البرنامج'})}
   socket.data.peer=to;
-  activeCalls.set(pairKey(me(),to),{a:me(),b:to,state:'ringing',ts:Date.now()});
+  activeCalls.set(pairKey(me(),to),{a:me(),b:to,caller:me(),video:!!d.video,state:'ringing',ts:Date.now()});
   io.to(u.id).emit('incoming',{from:me(),name:socket.data.name,video:!!d.video,offer:d.offer});
   cb&&cb({ok:true,name:u.name,state:'ringing'})});
  const relay=(ev)=>socket.on(ev,d=>{const to=canonicalId(d&&d.to),u=users.get(to);
@@ -5100,13 +5262,15 @@ io.on('connection',socket=>{
    if(pc0&&pc0.from===me()&&pc0.ice.length<50)pc0.ice.push(d.candidate);return}
   if(ev==='answer'){cancelPendingCall(me(),false);
    const ac=activeCalls.get(pairKey(me(),to));
-   if(ac)ac.state='accepted';
-   else activeCalls.set(pairKey(me(),to),{a:to,b:me(),state:'accepted',ts:Date.now()})}
+   if(ac){ac.state='accepted';if(!ac.answeredAt)ac.answeredAt=Date.now()}
+   else activeCalls.set(pairKey(me(),to),{a:to,b:me(),caller:to,state:'accepted',ts:Date.now(),answeredAt:Date.now()})}
   if(ev==='reject'){cancelPendingCall(me(),false);
-   activeCalls.delete(pairKey(me(),to))}
-  if(ev==='hangup')activeCalls.delete(pairKey(me(),to));
+   const acR=activeCalls.get(pairKey(me(),to));activeCalls.delete(pairKey(me(),to));
+   callEntriesFor(acR,'rejected')}
   if(ev==='hangup'){const pc0=pendingCalls.get(to);
-   if(pc0&&pc0.from===me())cancelPendingCall(to,true)}
+   if(pc0&&pc0.from===me()){cancelPendingCall(to,true);activeCalls.delete(pairKey(me(),to))}
+   else{const acH=activeCalls.get(pairKey(me(),to));activeCalls.delete(pairKey(me(),to));
+    if(acH)callEntriesFor(acH,acH.answeredAt?'answered':'missed')}}
   if(u)io.to(u.id).emit(ev==='answer'?'answered':ev==='reject'?'rejected':ev==='hangup'?'ended':'ice',
    ev==='answer'?{from:me(),name:socket.data.name,answer:d.answer}:ev==='ice'?{from:me(),candidate:d.candidate}:{from:me()})});
  relay('answer');relay('reject');relay('hangup');relay('ice');
@@ -5366,7 +5530,7 @@ io.on('connection',socket=>{
   const g=groups.get(String((d&&d.groupId)||''));
   if(!g||!g.members.has(me()))return cb&&cb({ok:false,error:'الجروب ده مش موجود أو إنت مش عضو فيه'});
   if(g.call)return cb&&cb({ok:false,error:'فيه مكالمة جماعية شغالة أصلاً، انضم ليها'});
-  g.call={video:!!(d&&d.video),host:me(),participants:new Set([me()]),ts:Date.now()};
+  g.call={video:!!(d&&d.video),host:me(),participants:new Set([me()]),ever:new Set([me()]),declined:new Set(),callId:'gc'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),ts:Date.now()};
   let offlineNotified=0;
   for(const id of g.members){if(id===me())continue;const u=users.get(id);
    notify(id,'group',me(),socket.data.name,'📞 مكالمة جماعية في جروب '+g.name,g.id);
@@ -5395,7 +5559,7 @@ io.on('connection',socket=>{
   const existing=[...g.call.participants].filter(id=>id!==me())
    .map(id=>({id,name:knownNames.get(id)||id}));
   clearGroupGrace(g.id,me());
-  g.call.participants.add(me());
+  g.call.participants.add(me());if(g.call.ever)g.call.ever.add(me());
   for(const p of existing){const u=users.get(p.id);
    if(u)io.to(u.id).emit('group-call-joined',{groupId:g.id,from:me(),name:socket.data.name})}
   pushGroupUpdate(g);
@@ -5403,6 +5567,11 @@ io.on('connection',socket=>{
  socket.on('group-call-decline',(d)=>{if(!me())return;
   const g=groups.get(String((d&&d.groupId)||''));
   if(!g||!g.members.has(me())||!g.call)return;
+  if(g.call.declined)g.call.declined.add(me());
+  emitCallEntry(me(),{id:g.call.callId||('gc'+g.call.ts),peer:g.call.host,
+   peerName:knownNames.get(g.call.host)||'',dir:'in',outcome:'rejected',
+   video:!!g.call.video,duration:0,ts:g.call.ts,endedAt:Date.now(),
+   groupId:g.id,groupName:g.name});
   for(const id of g.call.participants){const u=users.get(id);
    if(u)io.to(u.id).emit('group-call-declined',{groupId:g.id,from:me(),name:socket.data.name})}});
  socket.on('group-call-signal',(d)=>{if(!me())return;
@@ -5562,7 +5731,10 @@ io.on('connection',socket=>{
   const e={id:'cl'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
    peer:resolveId(d&&d.peer),name:String((d&&d.name)||'').slice(0,60),
    dir:['in','out','missed'].includes(d&&d.dir)?d.dir:'out',
-   video:!!(d&&d.video),duration:Math.max(0,Number(d&&d.duration)||0),ts:Date.now()};
+   outcome:['answered','missed','rejected'].includes(d&&d.outcome)?d.outcome:'',
+   groupId:(d&&d.groupId)||null,groupName:String((d&&d.groupName)||'').slice(0,60),
+   video:!!(d&&d.video),duration:Math.max(0,Number(d&&d.duration)||0),
+   ts:Number(d&&d.ts)||Date.now()};
   if(!callLogs.has(me()))callLogs.set(me(),[]);
   const a=callLogs.get(me());a.unshift(e);callLogs.set(me(),a.slice(0,100));
   cb&&cb({ok:true,entry:e})});
@@ -5611,6 +5783,7 @@ io.on('connection',socket=>{
     if(users.has(p))return;
     if(activeCalls.get(pairKey(ac.a,ac.b))===ac){
      activeCalls.delete(pairKey(ac.a,ac.b));
+     callEntriesFor(ac,ac.answeredAt?'answered':'missed');
      const u2=users.get(peerId);
      if(u2)io.to(u2.id).emit('ended',{from:p,reason:'disconnect-timeout'})}},
     CALL_GRACE_MS);
@@ -5668,4 +5841,4 @@ async function initDb(){
  }catch(e){console.error('DATABASE_URL failed, memory mode:',e.message);dbReady=false}}
 initDb();
 
-server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v38 ready'));
+server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v39 ready'));
