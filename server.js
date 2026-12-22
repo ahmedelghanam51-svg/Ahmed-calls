@@ -81,34 +81,38 @@ button.off{background:#999;text-decoration:line-through}
 video{background:#000}
 #inCallBox{position:fixed;inset:0;z-index:50;background:#000;margin:0;padding:0;border-radius:0;max-width:none;box-shadow:none;overflow:hidden}
 #remoteVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
-#localVideo{position:absolute;top:14px;left:14px;width:104px;height:148px;object-fit:cover;border-radius:16px;border:2px solid #ffffffcc;z-index:6;box-shadow:0 2px 10px #0008;touch-action:none;cursor:grab}
+#localVideo{position:absolute;top:124px;left:14px;width:104px;height:148px;object-fit:cover;border-radius:16px;border:2px solid #ffffffcc;z-index:6;box-shadow:0 2px 10px #0008;touch-action:none;cursor:grab}
 #localVideo.dragging{cursor:grabbing;opacity:.92}
 .gtile.gSelfPip{position:absolute;top:118px;left:14px;width:104px;height:148px;min-height:0;z-index:6;border:2px solid #ffffffcc;border-radius:16px;box-shadow:0 2px 10px #0008;touch-action:none;cursor:grab}
 .gtile.gSelfPip.dragging{cursor:grabbing;opacity:.92}
-.filterRow{position:absolute;bottom:214px;left:8px;right:8px;z-index:5;display:flex;gap:6px;justify-content:flex-start;overflow-x:auto;padding:2px}
+.filterRow{position:static;display:flex;gap:6px;justify-content:flex-start;overflow-x:auto;padding:2px;scrollbar-width:none}
 .filterRow button{flex:0 0 auto;margin:0;padding:8px 12px;border-radius:999px;background:#ffffff2b;color:#fff;font-size:15px;border:2px solid #ffffff55;backdrop-filter:blur(4px)}
 .filterRow button.sel{background:#7c3aed;border-color:#fff;font-weight:700}
-#callLabel{position:absolute;top:22px;left:0;right:0;z-index:2;color:#fff;font-size:23px;font-weight:700;text-shadow:0 1px 6px #000c;padding:0 130px}
-#callStatus{position:absolute;top:58px;left:0;right:0;z-index:2;color:#ffffffdd;font-size:16px;text-shadow:0 1px 6px #000c;padding:0 130px}
-#callState{position:absolute;top:84px;left:0;right:0;z-index:2;color:#fff;font-size:19px;font-weight:700;text-shadow:0 1px 6px #000c}
-#callTimer,#gCallTimer{position:absolute;top:112px;left:0;right:0;z-index:2;color:#a7f3c9;font-size:20px;font-weight:700;text-shadow:0 1px 6px #000c;direction:ltr}
-#gCallTimer{top:78px}
-#gMemberStates{position:absolute;top:104px;left:10px;right:10px;z-index:2;color:#dbe7fa;font-size:15px;text-shadow:0 1px 4px #000c;line-height:1.7}
-#callAvatar{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);width:130px;height:130px;border-radius:50%;background:#178a5b;color:#fff;font-size:58px;display:flex;align-items:center;justify-content:center;z-index:1}
-#soundBox{position:absolute;bottom:150px;left:0;right:0;z-index:4}
-.ctrl{position:absolute;bottom:26px;left:0;right:0;z-index:4;display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:0 8px}
+/* v38: شاشة مكالمة نظيفة — اسم سطر واحد، حالة+مؤقّت سطر، تحكم تحت في شبكة، من غير تداخل */
+.callTop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:3px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(#000c,#0000);pointer-events:none}
+#callLabel,#groupCallLabel{max-width:100%;color:#fff;font-size:24px;font-weight:800;line-height:1.3;text-shadow:0 1px 6px #000c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.callStatusLine{display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%;min-height:26px}
+#callState{color:#fff;font-size:17px;font-weight:700;text-shadow:0 1px 6px #000c;white-space:nowrap}
+#callTimer,#gCallTimer{color:#a7f3c9;font-size:18px;font-weight:700;text-shadow:0 1px 6px #000c;direction:ltr;white-space:nowrap}
+#callStatus,#groupCallStatus{max-width:100%;color:#ffffffcc;font-size:14px;line-height:1.4;text-shadow:0 1px 6px #000c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#callStatus:empty,#groupCallStatus:empty{display:none}
+#gMemberStates{max-width:100%;color:#dbe7fa;font-size:14px;text-shadow:0 1px 4px #000c;line-height:1.6;text-align:center;max-height:68px;overflow:hidden}
+.callBottom{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000d 30%)}
+#callAvatar{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:130px;height:130px;border-radius:50%;background:#178a5b;color:#fff;font-size:58px;display:flex;align-items:center;justify-content:center;z-index:1}
+#soundBox{position:absolute;bottom:300px;left:0;right:0;z-index:4;text-align:center}
+.ctrl{position:static;display:flex;justify-content:center;align-items:flex-end;gap:14px}
 .ctrl button{width:62px;height:62px;border-radius:50%;padding:0;margin:0;background:#ffffff38;backdrop-filter:blur(4px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .ctrl button .ic{font-size:24px;line-height:1}
 .ctrl button .lb{font-size:11px;line-height:1;color:#fff}
 .ctrl button.hang{width:72px;height:72px;background:#e02424}
 .ctrl button.hang .ic{font-size:30px}
 .ctrl button.off{background:#e02424cc;text-decoration:none;opacity:.85}
-.audioRoute{position:absolute;bottom:108px;left:10px;right:10px;z-index:4;display:flex;gap:8px;justify-content:center}
-.audioRoute button{flex:1;max-width:280px;margin:0;padding:16px 6px;min-height:58px;border-radius:16px;background:#ffffff2b;color:#fff;font-size:16px;border:2px solid #ffffff55;backdrop-filter:blur(4px)}
+.audioRoute{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.audioRoute button{margin:0;padding:10px 6px;min-height:52px;border-radius:16px;background:#ffffff2b;color:#fff;font-size:16px;border:2px solid #ffffff55;backdrop-filter:blur(4px)}
 .audioRoute button.sel{background:#1da851;border-color:#fff;box-shadow:0 0 0 2px #1da85188;font-weight:700}
-.speakerMode{position:absolute;bottom:256px;left:10px;right:10px;z-index:4;text-align:center;color:#fff;font-size:17px;font-weight:800;text-shadow:0 1px 3px #000}
-.speakerNote{position:absolute;bottom:282px;left:10px;right:10px;z-index:4;text-align:center;color:#dbe7fa;font-size:13px;text-shadow:0 1px 3px #000}
-.volRow{position:absolute;bottom:170px;left:10px;right:10px;z-index:6;display:flex;align-items:center;gap:10px;justify-content:center;background:#00000055;border-radius:16px;padding:8px 14px;backdrop-filter:blur(4px)}
+.speakerMode{position:static;text-align:center;color:#fff;font-size:16px;font-weight:800;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.speakerNote{display:none!important}
+.volRow{position:static;display:flex;align-items:center;gap:10px;background:#00000055;border-radius:16px;padding:4px 14px;backdrop-filter:blur(4px)}
 .volRow label{color:#fff;font-size:16px;font-weight:700;white-space:nowrap}
 .volRow input[type=range]{flex:1;max-width:340px;height:34px;accent-color:#1da851}
 .volRow .volVal{color:#fff;font-size:15px;font-weight:800;min-width:44px;text-align:center}
@@ -143,13 +147,12 @@ textarea{display:block;width:92%;margin:10px auto;padding:14px;font-size:18px;bo
 .pickRow{display:flex;align-items:center;gap:10px;margin:8px 4px;color:#dbe7fa;font-size:18px;text-align:right}
 .pickRow input{width:24px;height:24px;margin:0;flex:0 0 auto}
 #groupCallBox{position:fixed;inset:0;z-index:50;background:#081426;margin:0;padding:0;border-radius:0;max-width:none;box-shadow:none;overflow:hidden}
-#groupGrid{position:absolute;inset:0 0 118px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:64px 10px 10px;align-content:start;overflow-y:auto}
+#groupGrid{position:absolute;inset:0 0 262px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:150px 10px 10px;align-content:start;overflow-y:auto}
 .gtile{position:relative;background:#10233f;border:1px solid #ffffff2e;border-radius:16px;min-height:170px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .gtile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gtile .gav{font-size:54px}
 .gtile .gname{position:absolute;bottom:8px;right:8px;left:8px;color:#fff;font-size:16px;font-weight:700;text-shadow:0 1px 6px #000c;z-index:2}
-#groupCallLabel{position:absolute;top:16px;left:0;right:0;z-index:2;color:#fff;font-size:23px;font-weight:700;text-shadow:0 1px 6px #000c}
-#groupCallStatus{position:absolute;top:50px;left:0;right:0;z-index:2;color:#ffffffdd;font-size:16px;text-shadow:0 1px 6px #000c}
+
 /* v29 💬 الدردشة شاشة منفصلة بنفس شكل وتصميم ماسنجر */
 body.chatOpen{overflow:hidden}
 body.chatOpen .topbar,body.chatOpen #tabbar,body.chatOpen #ver,body.chatOpen #notifBell24{display:none!important}
@@ -195,7 +198,7 @@ body.chatOpen #status{position:fixed;bottom:88px;left:50%;transform:translateX(-
 <div id="updateBanner" class="hidden" style="position:fixed;top:0;left:0;right:0;z-index:70;background:#178a5b;color:#fff;font-size:17px;font-weight:700;padding:12px 10px;text-align:center;cursor:pointer" onclick="applyUpdate()">في نسخة جديدة من البرنامج ✨ اضغط للتحديث</div>
 <div id="bootBox" class="card hidden"><h1>📞 العائلة السعيدة</h1>
 <div style="font-size:20px;margin:14px">جاري الدخول بحسابك المحفوظ...</div>
-<div style="color:#a9bedd">النسخة 37</div></div>
+<div style="color:#a9bedd">النسخة 38</div></div>
 <div id="registerBox" class="card"><h1>📞 العائلة السعيدة</h1>
 <input id="name" placeholder="اسمك">
 <input id="phone" placeholder="الإيميل أو رقم الجوال" autocomplete="username">
@@ -332,7 +335,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <button class="blue" onclick="testNotification()">🔔 جرّب التنبيه</button>
 <div id="notifStatus" style="color:#a9bedd;margin:6px"></div>
 <div class="setLbl">🔊 خصوصية صوت المكالمة</div>
-<div style="color:#a9bedd;margin:6px">المكالمة بتبدأ على «📞 السماعة الداخلية (خصوصية)» ومكبر الصوت مقفول، وتقدر تبدّل في أي وقت من جوه المكالمة بين سماعة الأذن و«🔊 السماعة الخارجية (مكبر الصوت)».</div>
+<div style="color:#a9bedd;margin:6px">المكالمة بتبدأ على «📞 السماعة الداخلية (خصوصية)» ومكبر الصوت مقفول، وتقدر تبدّل في أي وقت من جوه المكالمة بين سماعة الأذن و«🔊 السماعة الخارجية (مكبر الصوت)». ملحوظة: آيفون ما يسمحش للمتصفح يوجّه الصوت للسماعة الداخلية، فالخصوصية الكاملة على الآيفون محتاجة تطبيق من المتجر.</div>
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setSpeakerDefault" style="width:22px;height:22px;margin:0" onchange="saveSpeakerDefault()"> ابدأ المكالمة بمكبر الصوت</label>
 <div class="setLbl">🎶 نغمة الاتصال (اللي يسمعها المستضيف)</div>
 <div style="color:#a9bedd;margin:6px">رنة الآيفون هي الافتراضية 📱 وترن عندك لما حد يتصل بيك لحد ما ترد أو ترفض، أو اختار نغمة تانية.</div>
@@ -351,7 +354,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setOtpLogin" style="width:22px;height:22px;margin:0" onchange="saveOtpLogin()"> 📱 رمز مطابقة عند تسجيل الدخول من جهاز جديد</label>
 <div style="color:#a9bedd;margin:6px">الرمز بيتبعت برسالة على رقم جوالك (أو إيميلك) وتنسخه وتلصقه هنا. لو خدمة الرسايل لسه ما اتوصلتش، الدخول بيكمل بكلمة السر بس مع تنبيه.</div>
 <div class="setLbl">🎨 سمة الدردشة</div><div class="themes" id="themeRow"></div>
-<div style="margin:12px;color:#a9bedd">النسخة 37</div>
+<div style="margin:12px;color:#a9bedd">النسخة 38</div>
 <button class="gray" onclick="logout()">تسجيل بحساب تاني</button></div>
 </div>
 
@@ -374,12 +377,12 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <video id="remoteVideo" autoplay playsinline muted></video>
 <div id="callAvatar" class="hidden">👤</div>
 <video id="localVideo" autoplay playsinline muted></video>
-<div id="callLabel">متصل</div>
-<div id="callStatus"></div>
-<div id="callState"></div>
-<div id="callTimer">⏱ 00:00</div>
+<div class="callTop"><div id="callLabel">متصل</div>
+<div class="callStatusLine"><span id="callState"></span><span id="callTimer">⏱ 00:00</span></div>
+<div id="callStatus"></div></div>
 <div id="soundBox" class="hidden"><button class="orange" onclick="playRemote()">🔊 اضغط لتشغيل الصوت</button></div>
-<div id="speakerMode" class="speakerMode">📞 السماعة الداخلية (خصوصية) — حط الجوال على أذنك، الصوت لك لوحدك</div>
+<div class="callBottom">
+<div id="speakerMode" class="speakerMode">📞 السماعة الداخلية (خصوصية)</div>
 <div id="speakerNote" class="speakerNote hidden">الصوت واطي في وضع الخصوصية، واضغط 🔊 مكبر الصوت لو عاوزه عالي</div>
 <div class="filterRow" role="group" aria-label="فلاتر الفيديو">
 <button data-filter="natural" onclick="setVideoFilter('natural')">🎨 طبيعي</button>
@@ -399,7 +402,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <button id="micBtn" onclick="toggleMic()"><span class="ic">🎙️</span><span class="lb">المايك</span></button>
 <button id="hangBtn" class="hang" onclick="hangup()"><span class="ic">📞</span><span class="lb">إنهاء</span></button>
 <button id="flipBtn" onclick="flipCam()"><span class="ic">🔄</span><span class="lb">قلب</span></button>
-</div></div>
+</div></div></div>
 
 
 <div id="incomingGroupBox" class="card hidden">
@@ -409,11 +412,12 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 
 <div id="groupCallBox" class="hidden">
 <div id="groupGrid"></div>
-<div id="groupCallLabel">مكالمة جماعية</div>
+<div class="callTop"><div id="groupCallLabel">مكالمة جماعية</div>
+<div class="callStatusLine"><span id="gCallTimer">⏱ 00:00</span></div>
 <div id="groupCallStatus"></div>
-<div id="gCallTimer">⏱ 00:00</div>
-<div id="gMemberStates"></div>
-<div id="gSpeakerMode" class="speakerMode">📞 السماعة الداخلية (خصوصية) — حط الجوال على أذنك، الصوت لك لوحدك</div>
+<div id="gMemberStates"></div></div>
+<div class="callBottom">
+<div id="gSpeakerMode" class="speakerMode">📞 السماعة الداخلية (خصوصية)</div>
 <div id="gSpeakerNote" class="speakerNote hidden">الصوت واطي في وضع الخصوصية، واضغط 🔊 مكبر الصوت لو عاوزه عالي</div>
 <div class="filterRow" role="group" aria-label="فلاتر الفيديو">
 <button data-filter="natural" onclick="setVideoFilter('natural')">🎨 طبيعي</button>
@@ -433,10 +437,10 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <button id="gMicBtn" onclick="gToggleMic()"><span class="ic">🎙️</span><span class="lb">المايك</span></button>
 <button class="hang" onclick="leaveGroupCall()"><span class="ic">📞</span><span class="lb">مغادرة</span></button>
 <button id="gFlipBtn" onclick="gFlipCam()"><span class="ic">🔄</span><span class="lb">قلب</span></button>
-</div></div>
+</div></div></div>
 
 <div id="status">سجّل اسمك والإيميل أو رقم جوالك</div>
-<div id="ver">النسخة 37</div>
+<div id="ver">النسخة 38</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 <script src="__SIO_SRC__"></script><script>
 const ICE_SERVERS=__ICE_SERVERS__;
@@ -1034,11 +1038,9 @@ function updateSpeakerUi(){
   e.classList.toggle('sel',!speakerOn);o.classList.toggle('sel',speakerOn);
   e.setAttribute('aria-pressed',String(!speakerOn));
   o.setAttribute('aria-pressed',String(speakerOn))});
- const mode=speakerOn?'🔊 السماعة الخارجية (مكبر الصوت) — اللي حواليك يسمعون'
-  :'📞 السماعة الداخلية (خصوصية) — حط الجوال على أذنك، الصوت لك لوحدك';
- const iosNote=(/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!window.AndroidAudio)
-  ?' — ملحوظة: آيفون ما يسمحش للمتصفح يوجّه الصوت للسماعة الداخلية، فالخصوصية الكاملة على الآيفون محتاجة تطبيق من المتجر':'';
- ['speakerMode','gSpeakerMode'].forEach(id=>{const m=$(id);if(m)m.textContent=mode+iosNote});
+ const mode=speakerOn?'🔊 السماعة الخارجية (مكبر الصوت)'
+  :'📞 السماعة الداخلية (خصوصية)';
+ ['speakerMode','gSpeakerMode'].forEach(id=>{const m=$(id);if(m)m.textContent=mode});
  syncVolumeUi()}
 async function setSpeaker(on,quiet){
  if(on)speakerVolume=100; // زرار مكبر الصوت = صوت كامل
@@ -1047,7 +1049,7 @@ async function setSpeaker(on,quiet){
  for(const a of allRemoteAudios())await routeAudioEl(a,speakerOn);
  if(!quiet){
   const t=speakerOn?'🔊 السماعة الخارجية (مكبر الصوت) شغال'
-   :'📞 السماعة الداخلية (خصوصية) — الصوت على أذنك بس';
+   :'📞 السماعة الداخلية (خصوصية) شغالة';
   if(gCall)gStatus(t);else status(t)}}
 function resetSpeakerForCall(){ // بداية كل مكالمة: الافتراضي خصوصية
  speakerVolume=100;speakerOn=speakerDefaultOn();gSpeaker=speakerOn;updateSpeakerUi();
@@ -4380,8 +4382,8 @@ app.get('/privacy',(req,res)=>{res.set('Cache-Control','public,max-age=3600');re
 app.get('/al-aila-alsaida.apk',(req,res)=>{const buf=Buffer.from(APK_B64,'base64');res.set('Cache-Control','no-store');res.set('Content-Type','application/vnd.android.package-archive');res.set('Content-Disposition','attachment; filename="al-aila-alsaida.apk"');res.set('Content-Length',buf.length);res.send(buf)});
 app.get('/.well-known/assetlinks.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/json').send(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.ahmedcalls.alsaida", "sha256_cert_fingerprints": ["47:84:30:86:6E:35:BF:04:81:8F:EC:6B:FC:45:83:B8:78:FB:61:1A:58:3B:FC:FF:AE:6E:62:0E:43:16:4A:DD"]}}]))});
 app.get('/manifest.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/manifest+json').send(JSON.stringify({name:'العائلة السعيدة',short_name:'العائلة السعيدة',id:'/',start_url:'/',scope:'/',display:'standalone',orientation:'portrait',lang:'ar',dir:'rtl',background_color:'#081426',theme_color:'#081426',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))});
-const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v37').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v37').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v38').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v38').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();
  const d=e.notification.data||{};let url=d.url||'/';
  const action=e.action||'';
@@ -4398,7 +4400,7 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(er
    vibrate:isCall?[600,200,600,200,800,200,600,200,800]:[300,120,300],
    actions:isCall?[{action:'answer',title:'✅ رد'},{action:'reject',title:'❌ رفض'}]:[],
    data:{url:d.url||'/',kind:d.kind||'',from:d.from||''}}))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v37').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v38').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
 `;
 app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-store');res.set('Service-Worker-Allowed','/');res.type('application/javascript').send(SW_JS)});
 function norm(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00966'))d=d.slice(5);else if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d}
@@ -4486,7 +4488,7 @@ const cleanPost=p=>({id:p.id,phone:p.phone,name:p.name,text:p.text,photo:p.photo
  authorPhoto:(profileExtra.get(p.phone)||{}).photo||'',
  likes:p.likes.slice(),comments:p.comments.map(c=>({id:c.id,phone:c.phone,name:c.name,text:c.text,ts:c.ts,edited:!!c.edited,reactions:c.reactions||{}}))});
 app.get('/health',(req,res)=>{res.set('Cache-Control','no-store');
- res.json({ok:true,app:'al-aila-alsaida',version:37,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
+ res.json({ok:true,app:'al-aila-alsaida',version:38,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
   uptime:Math.round(process.uptime()),db:dbReady?'postgres':'memory',
   auth:{accounts:authAccounts.size,sms:smsConfigured(),whatsapp:whatsappConfigured(),email:emailConfigured(),channels:{sms:smsConfigured(),whatsapp:whatsappConfigured(),email:emailConfigured()}}});});
 
@@ -5666,4 +5668,4 @@ async function initDb(){
  }catch(e){console.error('DATABASE_URL failed, memory mode:',e.message);dbReady=false}}
 initDb();
 
-server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v37 ready'));
+server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v38 ready'));
