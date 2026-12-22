@@ -190,7 +190,7 @@ body.chatOpen #status{position:fixed;bottom:88px;left:50%;transform:translateX(-
 <div id="updateBanner" class="hidden" style="position:fixed;top:0;left:0;right:0;z-index:70;background:#178a5b;color:#fff;font-size:17px;font-weight:700;padding:12px 10px;text-align:center;cursor:pointer" onclick="applyUpdate()">في نسخة جديدة من البرنامج ✨ اضغط للتحديث</div>
 <div id="bootBox" class="card hidden"><h1>📞 العائلة السعيدة</h1>
 <div style="font-size:20px;margin:14px">جاري الدخول بحسابك المحفوظ...</div>
-<div style="color:#a9bedd">النسخة 29</div></div>
+<div style="color:#a9bedd">النسخة 31</div></div>
 <div id="registerBox" class="card"><h1>📞 العائلة السعيدة</h1>
 <input id="name" placeholder="اسمك">
 <input id="phone" placeholder="الإيميل أو رقم الجوال" autocomplete="username">
@@ -222,6 +222,12 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <div id="mainBox" class="hidden">
 <div class="topbar"><h1>📞 العائلة السعيدة</h1>
 <div id="connState">🟡 جارٍ الاتصال...</div><input id="search" placeholder="🔍 بحث في الدردشات والرسائل"></div>
+<div id="pushBanner" class="hidden" style="margin:10px;padding:16px;background:#0d2b1d;border:2px solid #178a5b;border-radius:18px;text-align:center">
+<div style="font-size:22px;font-weight:800;color:#fff">📞 خلي الاتصال يوصلك في أي وقت</div>
+<div id="pushBannerText" style="color:#dbe7fa;margin:8px 0;font-size:17px;line-height:1.7">فعّل تنبيهات الاتصال عشان يرن عندك حتى لو البرنامج مقفول أو مش نشط، وترد في الحال.</div>
+<button class="green" style="font-size:20px" onclick="enableCallNotifications()">فعّل تنبيهات الاتصال 📞</button>
+<button class="gray" onclick="dismissPushBanner()">لاحقاً</button>
+<div id="pushBannerState" style="color:#a9bedd;margin-top:6px">تنبيهات الاتصال: مش مفعلة</div></div>
 
 <div id="tabChats" class="hidden">
 <div class="secLbl">👨‍👩‍👧 الجروبات <button class="green" style="padding:8px 16px;font-size:16px;margin:0" onclick="toggleCreateGroup()">➕ إنشاء جروب</button></div>
@@ -310,8 +316,9 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setShowPresence" checked style="width:22px;height:22px;margin:0" onchange="saveShowPresence()"> إظهار نشاطي لأصدقائي (نشط الآن / آخر ظهور)</label>
 <button class="green" onclick="saveProfile()">حفظ الإيميل والجوال والظهور</button>
 <div class="setLbl">🔔 إشعارات الاتصال</div>
-<div style="color:#a9bedd;margin:6px">فعّلها عشان توصلك رنة وإشعار بالمكالمة أو الرسالة لو البرنامج في الخلفية. لو البرنامج مقفول خالص أو الجوال مقفل، الرنة الحقيقية محتاجة نسخة متجر بإشعارات دفع لاحقاً.</div>
+<div style="color:#a9bedd;margin:6px">فعّلها عشان توصلك رنة وإشعار بالمكالمة أو الرسالة حتى لو البرنامج مقفول أو مش نشط، وترد في الحال بضغطة واحدة. على الآيفون لازم البرنامج يكون مضاف للشاشة الرئيسية الأول. الرنة الكاملة زي ماسنجر والجوال مقفل لسه محتاجة نسخة متجر (FCM/APNs) لاحقاً.</div>
 <button class="green" onclick="enableCallNotifications()">🔔 تفعيل إشعارات الاتصال</button>
+<button class="blue" onclick="testNotification()">🔔 جرّب التنبيه</button>
 <div id="notifStatus" style="color:#a9bedd;margin:6px"></div>
 <div class="setLbl">🔊 خصوصية صوت المكالمة</div>
 <div style="color:#a9bedd;margin:6px">المكالمة بتبدأ على «📞 سماعة الأذن (خصوصية)» ومكبر الصوت مقفول، وتقدر تبدّل في أي وقت من جوه المكالمة بين سماعة الأذن و«🔊 مكبر الصوت (السماعة الخارجية)».</div>
@@ -324,7 +331,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setOtpLogin" style="width:22px;height:22px;margin:0" onchange="saveOtpLogin()"> 📱 رمز مطابقة عند تسجيل الدخول من جهاز جديد</label>
 <div style="color:#a9bedd;margin:6px">الرمز بيتبعت برسالة على رقم جوالك (أو إيميلك) وتنسخه وتلصقه هنا. لو خدمة الرسايل لسه ما اتوصلتش، الدخول بيكمل بكلمة السر بس مع تنبيه.</div>
 <div class="setLbl">🎨 سمة الدردشة</div><div class="themes" id="themeRow"></div>
-<div style="margin:12px;color:#a9bedd">النسخة 29</div>
+<div style="margin:12px;color:#a9bedd">النسخة 31</div>
 <button class="gray" onclick="logout()">تسجيل بحساب تاني</button></div>
 </div>
 
@@ -336,10 +343,12 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </nav>
 </div>
 
-<div id="incomingBox" class="card hidden">
-<div id="incomingText" style="font-size:24px"></div>
-<button class="green" onclick="acceptCall()">✅ قبول</button>
-<button class="red" onclick="rejectCall()">❌ رفض</button></div>
+<div id="incomingBox" class="card hidden" style="position:fixed;inset:0;z-index:80;margin:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#081426">
+<div style="font-size:72px">📞</div>
+<div id="incomingText" style="font-size:30px;font-weight:800;color:#fff;text-align:center;padding:0 16px"></div>
+<div style="color:#a9bedd;font-size:18px">بيرن دلوقتي… اضغط رد عشان ترد في الحال</div>
+<button class="green" style="font-size:28px;padding:20px 54px;border-radius:999px" onclick="acceptCall()">✅ رد</button>
+<button class="red" style="font-size:24px;padding:16px 44px;border-radius:999px" onclick="rejectCall()">❌ رفض</button></div>
 
 <div id="inCallBox" class="hidden">
 <video id="remoteVideo" autoplay playsinline muted></video>
@@ -403,7 +412,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </div></div>
 
 <div id="status">سجّل اسمك والإيميل أو رقم جوالك</div>
-<div id="ver">النسخة 29</div>
+<div id="ver">النسخة 31</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 <script src="__SIO_SRC__"></script><script>
 const ICE_SERVERS=__ICE_SERVERS__;
@@ -414,6 +423,13 @@ let callPhase='',callStartAt=0,callTimerInt=null,callFailTimer=null,lastIceResta
 let gCallStartAt=0,gMemberState=new Map();
 let remoteVideoStream=new MediaStream(),remoteAudioStream=new MediaStream();
 const $=id=>document.getElementById(id);
+// v31 إصلاح جذري: مساعدات عامة كانت محبوسة جوه IIFE وبتوقع السكربت كله (lsGet/modal24/esc24)
+window.lsGet=window.lsGet||function(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+window.lsSet=window.lsSet||function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+window.esc24=window.esc24||function(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))};
+window.closeModal24=window.closeModal24||function(){const m=document.getElementById('modal24');if(m)m.remove()};
+window.modal24=window.modal24||function(html){closeModal24();const m=document.createElement('div');m.className='modal24';m.id='modal24';m.style.cssText='position:fixed;inset:0;background:#000c;z-index:90;display:flex;align-items:center;justify-content:center';const b=document.createElement('div');b.className='box';b.style.cssText='background:#0d1f3c;border-radius:18px;padding:18px;max-width:92vw;width:380px;max-height:86vh;overflow:auto;color:#fff';b.innerHTML=html;m.appendChild(b);m.onclick=e=>{if(e.target===m)closeModal24()};document.body.appendChild(m);return b};
+window.__presence=window.__presence||{};
 function status(t){$('status').textContent=t;const c=$('callStatus');if(c)c.textContent=t}
 function callLabel(){ $('callLabel').textContent='متصل مع '+(peerName||peerPhone||'') }
 // ---- ⏱ مؤقّت المكالمة + حالة واضحة: بيرن / تم القبول / متصل / إعادة اتصال ----
@@ -514,8 +530,7 @@ function doLogin(name,phone,auto,password){persistId(name,phone);myPhone=phone;
    $('me').textContent='مسجل بـ: '+phone+' ('+name+')';
    setConn('🟢 متصل',false);notifyReady();loadFeed();(r.missedCalls||[]).forEach(noteMissedCall);
    if(r.queuedCount)status('وصلك '+r.queuedCount+' رسالة كانت مستنياك 📬');
-   if(window.Notification&&Notification.permission==='granted'
-    &&localStorage.getItem('ac_push_on'))subscribePush(false);syncRestore();
+   refreshPushOnLogin();syncRestore();
    if(r.callResume&&pc){setCallPhase(pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed'?'connected':'reconnecting','🟢 رجع الاتصال بالخادم، المكالمة مكملة');
     setTimeout(()=>iceRestart(true),600)}
    if(r.groupCallResume&&gCall){gStatus('🟢 رجع الاتصال بالخادم، المكالمة الجماعية مكملة');
@@ -633,9 +648,17 @@ function peer(){const v=norm($('peer').value);if(v)peerPhone=v;return peerPhone}
 // ---- contacts, conversation list, tabs (saved on this device) ----
 function contacts(){try{return JSON.parse(localStorage.getItem('ac_contacts')||'[]')}catch(e){return[]}}
 function saveContacts(a){localStorage.setItem('ac_contacts',JSON.stringify(a))}
-function contactName(ph){const f=(window.__friends||[]).find(x=>x.phone===ph);if(f&&f.name)return f.name;
- const c=contacts().find(x=>x.phone===ph);return c?c.name:''}
-function chatHist(ph){try{return JSON.parse(localStorage.getItem('ac_chat_'+ph)||'[]')}catch(e){return[]}}
+function contactName(ph){const id=normId(ph);
+ const f=(window.__friends||[]).find(x=>normId(x.phone)===id);if(f&&f.name)return f.name;
+ const c=contacts().find(x=>normId(x.phone)===id);return c?c.name:''}
+function chatHist(ph){try{let h=JSON.parse(localStorage.getItem('ac_chat_'+ph)||'[]');
+ if(h.length)return h;
+ // v31: التاريخ ممكن يكون محفوظ بصيغة رقم مختلفة (05.. مقابل 5..)
+ const id=normId(ph);
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+  if(k&&k.startsWith('ac_chat_')&&normId(k.slice(8))===id){
+   h=JSON.parse(localStorage.getItem(k)||'[]');if(h.length)return h}}
+ return h}catch(e){return[]}}
 function fmtTime(ts){if(!ts)return'';const d=new Date(ts),n=new Date();
  return d.toDateString()===n.toDateString()?d.toLocaleTimeString('ar',{hour:'numeric',minute:'2-digit'})
  :d.toLocaleDateString('ar',{day:'numeric',month:'numeric'})}
@@ -750,16 +773,26 @@ function switchTab(t){
  ['Chats','Feed','Contacts','Settings'].forEach(x=>{
   $('tab'+x).classList.toggle('hidden',x!==t);
   $('tabBtn'+x).classList.toggle('active',x===t)});
- $('chatView').classList.add('hidden');$('groupView').classList.add('hidden');$('tabbar').classList.remove('hidden');document.body.classList.remove('chatOpen');
+ $('chatView').classList.add('hidden');$('chatView').style.display='';$('groupView').classList.add('hidden');$('groupView').style.display='';$('tabbar').classList.remove('hidden');document.body.classList.remove('chatOpen');
  if(t==='Chats'){unreadChats=0;updateChatBadge();renderConvs();renderGroups();loadGroups()}if(t==='Contacts'){renderContacts();loadFriends();loadSuggestions()}if(t==='Feed')loadFeed()}
+function showChatView31(id){
+ // v31: إظهار شاشة الدردشة أول حاجة وبأكتر من طريقة، عشان أي خطأ بعد كده ما يمنعش الفتح
+ try{['tabChats','tabFeed','tabContacts','tabSettings','chatView','groupView'].forEach(x=>{const e=$(x);if(e)e.classList.add('hidden')});
+  const tb=$('tabbar');if(tb)tb.classList.add('hidden');
+  const v=$(id);if(v){v.classList.remove('hidden');v.style.display='flex';v.style.visibility='visible';v.style.opacity='1'}
+  document.body.classList.add('chatOpen');
+  // تأكيد أخير: لو لسه مش ظاهرة لأي سبب، افرضها inline
+  if(v&&getComputedStyle(v).display==='none'){v.style.setProperty('display','flex','important')}
+ }catch(e){const v=$(id);if(v){v.classList.remove('hidden');v.style.display='block'}}}
 function openChat(ph){
  ph=normId(ph);if(!validId(ph)&&!/^e[0-9a-f]{20}$/.test(ph)){status('اكتب رقم الجوال صح');return}
- peerPhone=ph;$('peer').value=ph;peerName=contactName(ph);
- $('chatTitle').textContent=peerName||ph;
- chatAvatarSet();renderChatPresence();
- ['tabChats','tabFeed','tabContacts','tabSettings','groupView'].forEach(x=>$(x).classList.add('hidden'));
- $('tabbar').classList.add('hidden');$('chatView').classList.remove('hidden');document.body.classList.add('chatOpen');
- loadChat();status('')}
+ peerPhone=ph;try{$('peer').value=ph;peerName=contactName(ph)}catch(e){peerName=''}
+ showChatView31('chatView');
+ try{$('chatTitle').textContent=peerName||ph}catch(e){}
+ try{if(typeof chatAvatarSet==='function')chatAvatarSet()}catch(e){}
+ try{renderChatPresence()}catch(e){}
+ try{loadChat()}catch(e){}
+ try{status('')}catch(e){}}
 function closeChat(){$('emojiPanel').classList.add('hidden');$('stickerPanel').classList.add('hidden');switchTab('Chats')}
 function logout(){try{s.emit('auth-logout',{},()=>{})}catch(e){}clearId();loggedIn=false;location.reload()}
 $('search').addEventListener('input',()=>{renderConvs();renderContacts()});
@@ -972,10 +1005,10 @@ async function createGroup(){const name=$('groupName').value.trim();
    $('createGroupCard').classList.add('hidden');status('اتعمل الجروب ✅ '+name);
    if(r.group)openGroup(r.group.id)}
   else status((r&&r.error)||'ما اتعملش الجروب، جرّب تاني')})}
-function openGroup(id){currentGroupId=id;const g=curGroup();if(!g){loadGroups();return}
- ['tabChats','tabFeed','tabContacts','tabSettings','chatView'].forEach(x=>$(x).classList.add('hidden'));
- $('tabbar').classList.add('hidden');$('groupView').classList.remove('hidden');document.body.classList.add('chatOpen');
- renderGroup();status('')}
+function openGroup(id){currentGroupId=id;const g=curGroup();if(!g){try{loadGroups()}catch(e){}return}
+ showChatView31('groupView');
+ try{renderGroup()}catch(e){}
+ try{status('')}catch(e){}}
 function closeGroup(){$('groupEmojiPanel').classList.add('hidden');$('groupStickerPanel').classList.add('hidden');switchTab('Chats')}
 function groupBubble(m){const me=m.from===myPhone;
  if(m.id&&window.__deletedMe&&window.__deletedMe.has(m.id))return;
@@ -1459,10 +1492,10 @@ async function startCall(video){if(!peerPhone||peerPhone.length<9){status('اك�
   show('inCallBox');setCallPhase('ringing','📞 بيرن...');playRemote();
   peerName=contactName(peerPhone);callLabel();
   s.emit('call',{to:peerPhone,video,offer},r=>{
-   if(r&&r.ok&&r.ringingOffline){setCallPhase('ringing','📞 بيرن عند صديقك حتى لو البرنامج مقفول، استنى يرد...');
+   if(r&&r.ok&&r.ringingOffline){setCallPhase('ringing','📞 بيرن عند صديقك… حتى لو مش نشط، استنى يرد في الحال');
     if(callerRingTimer)clearTimeout(callerRingTimer);
     callerRingTimer=setTimeout(()=>{callerRingTimer=null;cleanup();show('mainBox');
-     status('صديقك مش متاح دلوقتي، سيبنا له إشعار مكالمة فائتة')},50000)}
+     status('صديقك مش متاح دلوقتي، سيبنا له إشعار مكالمة فائتة')},95000)}
    else if(r&&r.ok){if(r.name){peerName=r.name;callLabel()}
     setCallPhase('ringing','📞 بيرن عند '+(peerName||'الطرف الثاني')+'...')}
    else{status((r&&r.error)||'مش قادر يتصل');cleanup();show('mainBox')}});
@@ -1474,11 +1507,54 @@ async function startCall(video){if(!peerPhone||peerPhone.length<9){status('اك�
 // مقفول: أندرويد كروم/PWA، وآيفون بس لو البرنامج مضاف للشاشة الرئيسية
 // (iOS 16.4+) والإذن متفعل. الرنة الكاملة زي ماسنجر والجوال مقفل لسه محتاجة
 // تطبيقات أصلية FCM/APNs من المتاجر — دي الخطوة اللي بعدها.
-function notifStatusText(){const el=$('notifStatus');if(!el)return;
- if(!('Notification' in window)){el.textContent='المتصفح ده ما بيدعمش الإشعارات';return}
- el.textContent=Notification.permission==='granted'?'إشعارات الاتصال مفعلة ✅'
-  :Notification.permission==='denied'?'الإشعارات مرفوضة من إعدادات المتصفح — فعّلها من هناك'
-  :'الإشعارات لسه مش مفعلة'}
+// ---- v30 📞 الاتصال يوصل في أي وقت حتى لو مش نشط، والرد في الحال ----
+function isIOSDevice(){return /iPad|iPhone|iPod/.test(navigator.userAgent)
+ ||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function isStandaloneApp(){return window.matchMedia('(display-mode: standalone)').matches
+ ||window.navigator.standalone===true}
+let pushSubOk=false;
+function notifStatusText(){const el=$('notifStatus');const st=$('pushBannerState');
+ let t;
+ if(isIOSDevice()&&!isStandaloneApp())
+  t='تنبيهات الاتصال: مش مفعلة — أضف للشاشة الرئيسية عشان التنبيهات توصلك والبرنامج مقفول';
+ else if(!('Notification' in window))t='تنبيهات الاتصال: مش مفعلة — المتصفح ده ما بيدعمش الإشعارات';
+ else if(Notification.permission==='granted'&&pushSubOk)t='تنبيهات الاتصال: مفعلة ✅ هيرن عندك حتى لو البرنامج مقفول';
+ else if(Notification.permission==='granted')t='تنبيهات الاتصال: مش مفعلة — الاشتراك وقع، فعّله تاني بضغطة واحدة';
+ else if(Notification.permission==='denied')t='تنبيهات الاتصال: مش مفعلة — الإشعارات مرفوضة من إعدادات المتصفح، فعّلها من هناك';
+ else t='تنبيهات الاتصال: مش مفعلة';
+ if(el)el.textContent=t;if(st)st.textContent=t;
+ refreshPushBanner()}
+function refreshPushBanner(){const b=$('pushBanner');if(!b)return;
+ const txt=$('pushBannerText');
+ let showBanner=loggedIn&&!inCallUi();
+ try{if(sessionStorage.getItem('ac_push_dismissed'))showBanner=false}catch(e){}
+ if(isIOSDevice()&&!isStandaloneApp()){
+  if(txt)txt.textContent='أضف للشاشة الرئيسية عشان التنبيهات توصلك والبرنامج مقفول: اضغط زر المشاركة ⬆️ تحت في سفاري، اختار «إضافة إلى الشاشة الرئيسية»، افتح البرنامج من الأيقونة الجديدة، وبعدين فعّل تنبيهات الاتصال من هنا.'}
+ else if('Notification' in window&&Notification.permission==='granted'&&pushSubOk)showBanner=false;
+ else if('Notification' in window&&Notification.permission==='denied'){
+  if(txt)txt.textContent='الإشعارات مرفوضة من إعدادات المتصفح. فعّلها من إعدادات المتصفح/الجوال للبرنامج ده، وبعدين ارجع اضغط فعّل تنبيهات الاتصال.'}
+ else if('Notification' in window&&Notification.permission==='granted'){
+  if(txt)txt.textContent='اشتراك التنبيهات وقع. اضغط الزر عشان يرجع يرن عندك حتى لو البرنامج مقفول أو مش نشط.'}
+ else if(txt)txt.textContent='فعّل تنبيهات الاتصال عشان يرن عندك حتى لو البرنامج مقفول أو مش نشط، وترد في الحال بضغطة واحدة.';
+ b.classList.toggle('hidden',!showBanner)}
+function dismissPushBanner(){try{sessionStorage.setItem('ac_push_dismissed','1')}catch(e){}
+ const b=$('pushBanner');if(b)b.classList.add('hidden')}
+async function refreshPushOnLogin(){
+ // تحديث الاشتراك مع كل دخول: لو الإذن متفعل نشترك/نجدد لوحدنا،
+ // ولو الاشتراك وقع يظهر البانر الكبير تاني بدل ما يضيع في الإعدادات.
+ if(isIOSDevice()&&!isStandaloneApp()){pushSubOk=false;notifStatusText();return}
+ if(window.Notification&&Notification.permission==='granted'){
+  pushSubOk=await subscribePush(false)}
+ else pushSubOk=false;
+ notifStatusText()}
+async function testNotification(){
+ if(!loggedIn){status('سجّل الأول وبعدين جرّب التنبيه');return}
+ if(!(window.Notification&&Notification.permission==='granted'&&pushSubOk)){
+  status('فعّل تنبيهات الاتصال الأول وبعدين جرّب 🔔');refreshPushBanner();return}
+ status('بعتنا تنبيه تجريبي… اقفل البرنامج وشوفه بيوصلك ولا لا 🔔');
+ const r=await new Promise(res=>s.timeout(15000).emit('push-test',{},(e,a)=>res(e?null:a)));
+ if(r&&r.ok&&r.sent>0)status('اتبعت التنبيه التجريبي ✅ لو وصلك يبقى الرنة شغالة والبرنامج مقفول');
+ else status('التنبيه التجريبي ما اتبعتش، فعّل تنبيهات الاتصال تاني وجرّب')}
 function urlB64ToUint8(b64){const pad='='.repeat((4-b64.length%4)%4);
  const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));
  return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)))}
@@ -1501,12 +1577,18 @@ async function subscribePush(manual){
   const r=await new Promise(res=>s.timeout(15000).emit('push-subscribe',
    {subscription:sub.toJSON()},(err,ack)=>res(err?null:ack)));
   if(r&&r.ok){try{localStorage.setItem('ac_push_on','1')}catch(e){}
+   pushSubOk=true;
    if(manual)status('اتفعّلت رنة الاتصال 🔔 هيرن عندك حتى لو البرنامج مقفول');
    notifStatusText();return true}
+  pushSubOk=false;notifStatusText();
   if(manual)status('ما اتفعّلتش الرنة، جرّب تاني');
   return false;
- }catch(e){if(manual)status('ما قدرناش نفعّل الرنة على الجهاز ده');return false}}
+ }catch(e){pushSubOk=false;notifStatusText();
+  if(manual)status('ما قدرناش نفعّل الرنة على الجهاز ده');return false}}
 async function enableCallNotifications(){
+ if(isIOSDevice()&&!isStandaloneApp()){
+  status('أضف للشاشة الرئيسية عشان التنبيهات توصلك والبرنامج مقفول: مشاركة ⬆️ ← إضافة إلى الشاشة الرئيسية، وبعدين افتح من الأيقونة وفعّل من هناك');
+  notifStatusText();return}
  if(!('Notification' in window)){status('المتصفح ده ما بيدعمش الإشعارات: على الآيفون ضيف البرنامج للشاشة الرئيسية الأول');notifStatusText();return}
  try{const perm=await Notification.requestPermission();notifStatusText();
   if(perm==='granted'){const okPush=await subscribePush(true);
@@ -1528,8 +1610,23 @@ function showAppNotification(title,body,tag,force){
  }catch(e){try{new Notification(title,opts)}catch(err){}}}
 document.addEventListener('visibilitychange',notifStatusText);
 initSpeakerSetting();updateSpeakerUi();applyFilterPreview();makeDraggable($('localVideo'),'ac_pip_pos');
+// v30: ضغطة الإشعار تفتح على شاشة الرنة على طول (دخول محفوظ، من غير
+// تسجيل ولا بحث)، وزر «رد» في الإشعار يرد في الحال أول ما المكالمة توصل.
+window.__autoAnswer=false;window.__autoReject=false;
+function handleNotifOpen(url,action){
+ const u=String(url||'');
+ if(action==='reject'||u.includes('reject=1'))window.__autoReject=true;
+ if(action==='answer'||u.includes('answer=1'))window.__autoAnswer=true;
+ wakeLogin();
+ if(window.__autoReject&&pendingOffer)rejectCall();
+ else if(window.__autoAnswer&&pendingOffer)acceptCall()}
+try{const q=new URLSearchParams(location.search);
+ if(q.get('answer')==='1')window.__autoAnswer=true;
+ if(q.get('reject')==='1')window.__autoReject=true;
+ if(q.get('incoming'))setTimeout(()=>wakeLogin(),300)}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
- if(e.data&&e.data.type==='open-from-notification')wakeLogin()});
+ if(e.data&&e.data.type==='open-from-notification')
+  handleNotifOpen(e.data.url,e.data.action)});
 
 // ---- 🔔 نغمة مميزة للاتصال (WebAudio من غير ملف خارجي) ----
 // مكالمة فردية: لحن صاعد هادي. مكالمة جماعية: لحن أسرع وأعلى عشان تفرق بينهم.
@@ -1559,7 +1656,7 @@ function playRingTune(kind){const ctx=ensureRingCtx();
 function ring(kind,onTimeout){stopRing();kind=kind||'call';
  playRingTune(kind);
  ringTimer=setInterval(()=>playRingTune(kind),kind==='group'?2100:2400);
- ringTimeout=setTimeout(()=>{stopRing();if(onTimeout)onTimeout()},45000)}
+ ringTimeout=setTimeout(()=>{stopRing();if(onTimeout)onTimeout()},arguments[2]||45000)}
 function stopRing(){if(ringTimer)clearInterval(ringTimer);ringTimer=null;
  if(ringTimeout){clearTimeout(ringTimeout);ringTimeout=null}
  ringNodes.forEach(o=>{try{o.stop()}catch(e){}});ringNodes=[];
@@ -1569,7 +1666,9 @@ s.on('incoming',d=>{peerPhone=d.from;$('peer').value=d.from;pendingOffer=d.offer
  $('incomingText').textContent=(d.video?'🎥 مكالمة فيديو':'📞 مكالمة صوت')+' من '+(d.name||d.from);
  show('incomingBox');status('📞 بيرن... مكالمة واردة');
  showAppNotification('📞 مكالمة واردة — العائلة السعيدة',(d.video?'مكالمة فيديو':'مكالمة صوت')+' من '+(d.name||d.from)+' — اضغط للرد','call-'+d.from);
- ring('call',()=>{if(!$('incomingBox').classList.contains('hidden'))rejectCall()})});
+ ring('call',()=>{if(!$('incomingBox').classList.contains('hidden'))rejectCall()},90000);
+ if(window.__autoReject){window.__autoReject=false;rejectCall()}
+ else if(window.__autoAnswer){window.__autoAnswer=false;acceptCall()}});
 async function acceptCall(){stopRing();try{await media(incomingVideo);
  await pc.setRemoteDescription(pendingOffer);await flushIce();
  const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
@@ -1663,7 +1762,7 @@ setInterval(()=>{if(!document.hidden)fetch('/health?t='+Date.now(),{cache:'no-st
 
 
 // ---- 🟢 النشاط (presence): نشط الآن / غير نشط + آخر ظهور، محفوظ على الجهاز ----
-const APP_VERSION=29;
+const APP_VERSION=31;
 window.__presence={};
 try{window.__presence=JSON.parse(localStorage.getItem('ac_presence_cache')||'{}')}catch(e){}
 function savePresenceCache(){try{localStorage.setItem('ac_presence_cache',JSON.stringify(window.__presence))}catch(e){}}
@@ -1673,7 +1772,7 @@ function relTime(ts){if(!ts)return'';const d=Date.now()-ts;
  const h=Math.floor(m/60);if(h<24)return'من '+h+(h===1?' ساعة':h===2?' ساعتين':' ساعات');
  const dd=Math.floor(h/24);return'من '+dd+(dd===1?' يوم':dd===2?' يومين':' أيام')}
 function presenceText(id,online,lastSeen){
- const pr=window.__presence[id]||{};
+ const pr=(window.__presence||{})[id]||{};
  const on=online!==undefined?online:pr.online;
  const ls=lastSeen!==undefined?lastSeen:pr.lastSeen;
  if(pr.hidden)return'⚪ غير نشط';
@@ -2421,16 +2520,16 @@ function ensureSettings24(){
   s.emit('profile-extra',ex,r=>status(r&&r.ok?'اتحفظ ملفك ✅':'ما اتحفظش، جرّب تاني'))};
  loadBlockList();loadSavedPosts()}
 function loadBlockList(){const box=$('blockList24');if(!box||!s.connected)return;
- s.emit('block-list',{},r=>{if(!r||!r.ok)return;box.innerHTML=r.blocked.length?'':'<div class="empty">مفيش حد محظور</div>';
-  r.blocked.forEach(b=>{const d=document.createElement('div');d.className='conv';
+ s.emit('block-list',{},r=>{if(!r||!r.ok)return;box.innerHTML=(r.blocked||[]).length?'':'<div class="empty">مفيش حد محظور</div>';
+  (r.blocked||[]).forEach(b=>{const d=document.createElement('div');d.className='conv';
    d.innerHTML='<div class="avatar">🚫</div><div class="mid"><div class="nm">'+esc24(b.name)+'</div></div>';
    const btn=document.createElement('button');btn.className='green';btn.textContent='إلغاء الحظر';
    btn.onclick=()=>s.emit('block-user',{to:b.id,unblock:true},()=>loadBlockList());
    d.appendChild(btn);box.appendChild(d)})})}
 function loadSavedPosts(){const box=$('savedPosts24');if(!box||!s.connected)return;
  s.emit('feed-saved-list',{},r=>{if(!r||!r.ok)return;
-  box.innerHTML=r.posts.length?'':'<div class="empty">مفيش منشورات محفوظة</div>';
-  r.posts.forEach(p=>{const d=document.createElement('div');d.className='comment';
+  box.innerHTML=(r.posts||[]).length?'':'<div class="empty">مفيش منشورات محفوظة</div>';
+  (r.posts||[]).forEach(p=>{const d=document.createElement('div');d.className='comment';
    d.textContent='🔖 '+p.name+': '+String(p.text||'🖼️ صورة').slice(0,80);box.appendChild(d)})})}
 // علامات القراءة اختيارية
 const _emit=s.emit.bind(s);
@@ -4112,21 +4211,25 @@ app.get('/privacy',(req,res)=>{res.set('Cache-Control','public,max-age=3600');re
 app.get('/al-aila-alsaida.apk',(req,res)=>{const buf=Buffer.from(APK_B64,'base64');res.set('Cache-Control','no-store');res.set('Content-Type','application/vnd.android.package-archive');res.set('Content-Disposition','attachment; filename="al-aila-alsaida.apk"');res.set('Content-Length',buf.length);res.send(buf)});
 app.get('/.well-known/assetlinks.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/json').send(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.ahmedcalls.alsaida", "sha256_cert_fingerprints": ["47:84:30:86:6E:35:BF:04:81:8F:EC:6B:FC:45:83:B8:78:FB:61:1A:58:3B:FC:FF:AE:6E:62:0E:43:16:4A:DD"]}}]))});
 app.get('/manifest.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/manifest+json').send(JSON.stringify({name:'العائلة السعيدة',short_name:'العائلة السعيدة',id:'/',start_url:'/',scope:'/',display:'standalone',orientation:'portrait',lang:'ar',dir:'rtl',background_color:'#081426',theme_color:'#081426',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))});
-const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v29').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v29').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v31').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v31').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();
- const url=(e.notification.data&&e.notification.data.url)||'/';
+ const d=e.notification.data||{};let url=d.url||'/';
+ const action=e.action||'';
+ if(action==='answer')url='/?incoming=1&answer=1';
+ if(action==='reject')url='/?incoming=1&reject=1';
  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
-  for(const c of cs){if('focus' in c){try{c.postMessage({type:'open-from-notification',url})}catch(err){}return c.focus()}}
+  for(const c of cs){if('focus' in c){try{c.postMessage({type:'open-from-notification',url,action,kind:d.kind||'',from:d.from||''})}catch(err){}return c.focus()}}
   if(clients.openWindow)return clients.openWindow(url)}))});
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(err){}
  const isCall=d.kind==='call'||d.kind==='group-call';
  e.waitUntil(self.registration.showNotification(d.title||'📞 العائلة السعيدة',
   {body:d.body||'عندك مكالمة أو رسالة جديدة',icon:'/icon-192.png',badge:'/icon-192.png',
    tag:d.tag||'al-aila-push',renotify:true,requireInteraction:isCall,
-   vibrate:isCall?[500,200,500,200,700,200,500]:[300,120,300],
+   vibrate:isCall?[600,200,600,200,800,200,600,200,800]:[300,120,300],
+   actions:isCall?[{action:'answer',title:'✅ رد'},{action:'reject',title:'❌ رفض'}]:[],
    data:{url:d.url||'/',kind:d.kind||'',from:d.from||''}}))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v29').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v31').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
 `;
 app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-store');res.set('Service-Worker-Allowed','/');res.type('application/javascript').send(SW_JS)});
 function norm(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00966'))d=d.slice(5);else if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d}
@@ -4214,7 +4317,7 @@ const cleanPost=p=>({id:p.id,phone:p.phone,name:p.name,text:p.text,photo:p.photo
  authorPhoto:(profileExtra.get(p.phone)||{}).photo||'',
  likes:p.likes.slice(),comments:p.comments.map(c=>({id:c.id,phone:c.phone,name:c.name,text:c.text,ts:c.ts,edited:!!c.edited,reactions:c.reactions||{}}))});
 app.get('/health',(req,res)=>{res.set('Cache-Control','no-store');
- res.json({ok:true,app:'al-aila-alsaida',version:29,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
+ res.json({ok:true,app:'al-aila-alsaida',version:31,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
   uptime:Math.round(process.uptime()),db:dbReady?'postgres':'memory',
   auth:{accounts:authAccounts.size,sms:smsConfigured(),email:emailConfigured()}})});
 
@@ -4373,7 +4476,7 @@ function deliverOffline(socket,phone,name){
  for(const m of missed)socket.emit('missed-call',m);
  let pendingCall=false;
  for(const a of aliases){const pc0=pendingCalls.get(a);
-  if(pc0){clearTimeout(pc0.timer);pendingCalls.delete(a);pendingCall=true;
+  if(pc0){clearTimeout(pc0.timer);if(pc0.repeatTimer)clearTimeout(pc0.repeatTimer);pendingCalls.delete(a);pendingCall=true;
    socket.emit('incoming',{from:pc0.from,name:pc0.name,video:pc0.video,
     offer:pc0.offer,pending:true});
    for(const cand of pc0.ice)socket.emit('ice',{from:pc0.from,candidate:cand});
@@ -4393,7 +4496,8 @@ const vapidKeys=vapidFromEnv
 try{webpush.setVapidDetails(process.env.VAPID_SUBJECT||'https://ahmed-calls.onrender.com',
  vapidKeys.publicKey,vapidKeys.privateKey)}catch(e){console.error('VAPID setup failed',e.message)}
 const pushSubs=new Map(); // userId -> Map(endpoint -> subscription)
-const PENDING_CALL_MS=Number(process.env.PENDING_CALL_MS)||45000;
+const PENDING_CALL_MS=Number(process.env.PENDING_CALL_MS)||90000;
+const PUSH_REPEAT_MS=Number(process.env.PUSH_REPEAT_MS)||30000;
 const pendingCalls=new Map(); // to -> {from,name,video,offer,ice:[],ts,timer}
 // ---- ثبات المكالمة: قطع السوكت لحظة ما ينهيش المكالمة ----
 // مكالمة شغالة/بيرن بتتسجل هنا؛ لو طرف فصل، الطرف التاني يعرف إننا بنعيد
@@ -4412,24 +4516,44 @@ function clearGroupGrace(groupId,userId){const k=groupId+':'+userId;
  const t=groupGrace.get(k);if(t){clearTimeout(t);groupGrace.delete(k)}}
 app.get('/vapid-public-key',(req,res)=>{res.set('Cache-Control','no-store');
  res.json({publicKey:vapidKeys.publicKey})});
+function pushSubsFor(to){ // اشتراكات الحساب وكل أسمائه المستعارة
+ const out=new Map();
+ for(const a of aliasesOf(canonicalId(to)||to)){
+  const m=pushSubs.get(a);if(m)for(const [ep,sub] of m)out.set(ep,sub)}
+ const direct=pushSubs.get(to);
+ if(direct)for(const [ep,sub] of direct)out.set(ep,sub);
+ return out}
 function sendPush(to,payload,opts){
- const subs=pushSubs.get(to);if(!subs||!subs.size)return Promise.resolve({sent:0});
+ const subs=pushSubsFor(to);if(!subs.size)return Promise.resolve({sent:0,failed:0});
  const body=JSON.stringify(payload);
- return Promise.allSettled([...subs.values()].map(sub=>
-  webpush.sendNotification(sub,body,Object.assign({TTL:60,urgency:'high'},opts||{}))
-   .catch(err=>{if(err&&(err.statusCode===404||err.statusCode===410))subs.delete(sub.endpoint);
-    throw err})))
+ const o=Object.assign({TTL:60,urgency:'high'},opts||{});
+ if(payload&&payload.tag&&!o.topic)
+  o.topic=String(payload.tag).replace(/[^A-Za-z0-9_-]/g,'').slice(0,32)||undefined;
+ return Promise.allSettled([...subs.values()].map(sub=>{
+  let pr;
+  if(process.env.PUSH_MOCK_FILE){ // خطاف اختبار محلي بس (متغير بيئة الخادم)
+   try{require('fs').appendFileSync(process.env.PUSH_MOCK_FILE,
+    JSON.stringify({to,endpoint:sub.endpoint,payload,opts:o})+'\n')}catch(e){}
+   if(String(sub.endpoint).includes('dead')){const err=new Error('gone');
+    err.statusCode=410;pr=Promise.reject(err)}
+   else pr=Promise.resolve({statusCode:201})}
+  else pr=webpush.sendNotification(sub,body,o);
+  return pr.catch(err=>{if(err&&[401,403,404,410].includes(err.statusCode)){
+     for(const m of pushSubs.values())m.delete(sub.endpoint)}
+    throw err})}))
   .then(rs=>({sent:rs.filter(r=>r.status==='fulfilled').length,
    failed:rs.filter(r=>r.status==='rejected').length}))
   .catch(()=>({sent:0,failed:subs.size}))}
 function expirePendingCall(to){const pc0=pendingCalls.get(to);if(!pc0)return;
+ if(pc0.repeatTimer)clearTimeout(pc0.repeatTimer);
  pendingCalls.delete(to);activeCalls.delete(pairKey(pc0.from,to));
  noteMissed(to,{id:'mc'+Date.now().toString(36)+(++missedSeq),from:pc0.from,
   name:pc0.name,video:pc0.video,ts:pc0.ts});
  const u=users.get(pc0.from);
  if(u)io.to(u.id).emit('call-missed',{to})}
 function cancelPendingCall(to,leaveMissed){const pc0=pendingCalls.get(to);if(!pc0)return null;
- clearTimeout(pc0.timer);pendingCalls.delete(to);
+ clearTimeout(pc0.timer);if(pc0.repeatTimer)clearTimeout(pc0.repeatTimer);
+ pendingCalls.delete(to);
  if(leaveMissed)noteMissed(to,{id:'mc'+Date.now().toString(36)+(++missedSeq),
   from:pc0.from,name:pc0.name,video:pc0.video,ts:pc0.ts});
  return pc0}
@@ -4731,7 +4855,7 @@ io.on('connection',socket=>{
   queueOffline(to,{from:me(),name:socket.data.name,text,id:mid,ts:Date.now(),photo,voice,voiceDur,replyTo,forwarded});
   sendPush(to,{kind:'chat',from:me(),title:'💬 رسالة من '+socket.data.name,
    body:photo?'🖼️ صورة':voice?'🎙️ رسالة صوتية':text.startsWith('[[sticker:')?'صورة متحركة 🎞️':text.slice(0,120),
-   tag:'chat-'+me(),url:'/'},{TTL:7*24*3600,urgency:'normal'});
+   tag:'chat-'+me(),url:'/'},{TTL:7*24*3600,urgency:'high'});
   cb&&cb({ok:true,id:mid,stored:true,delivered:false,
    message:'✓ اتبعتت، هتوصل لما يفتح البرنامج',
    hint:isKnown(to)?'':'لو لسه ما عندوش البرنامج، ابعت له رابط البرنامج'})});
@@ -4752,12 +4876,16 @@ io.on('connection',socket=>{
    if(entry.timer.unref)entry.timer.unref();
    pendingCalls.set(to,entry);socket.data.peer=to;
    activeCalls.set(pairKey(me(),to),{a:me(),b:to,state:'ringing',ts:Date.now()});
-   sendPush(to,{kind:'call',from:me(),
+   const callPush=(again)=>sendPush(to,{kind:'call',from:me(),
     title:'📞 اتصال من '+socket.data.name,
-    body:(d.video?'مكالمة فيديو':'مكالمة صوت')+' — اضغط للرد',
-    tag:'call-'+me(),url:'/?incoming=1'},{TTL:45,urgency:'high'});
+    body:(d.video?'مكالمة فيديو':'مكالمة صوت')+(again?' — لسه بيرن، اضغط رد':' — اضغط رد عشان ترد في الحال'),
+    tag:'call-'+me(),url:'/?incoming=1'},{TTL:90,urgency:'high'});
+   callPush(false);
+   entry.repeatTimer=setTimeout(()=>{ // رنة تانية بعد 30 ثانية لو لسه ما ردش
+    if(pendingCalls.get(to)===entry&&!users.has(to))callPush(true)},PUSH_REPEAT_MS);
+   if(entry.repeatTimer.unref)entry.repeatTimer.unref();
    return cb&&cb({ok:true,ringingOffline:true,offline:true,
-    message:'📞 بيرن عند صديقك حتى لو البرنامج مقفول، استنى يرد...',
+    message:'📞 بيرن عند صديقك… حتى لو مش نشط، استنى يرد في الحال',
     hint:isKnown(to)?'':'لو لسه ما عندوش البرنامج، ابعت له رابط البرنامج'})}
   socket.data.peer=to;
   activeCalls.set(pairKey(me(),to),{a:me(),b:to,state:'ringing',ts:Date.now()});
@@ -4788,7 +4916,7 @@ io.on('connection',socket=>{
 
  socket.on('push-subscribe',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
   const sub=d&&d.subscription;
-  if(!sub||typeof sub.endpoint!=='string'||!sub.endpoint.startsWith('https://')
+  if(!sub||typeof sub.endpoint!=='string'||!(sub.endpoint.startsWith('https://')||(process.env.PUSH_MOCK_FILE&&sub.endpoint.startsWith('mock://')))
    ||!sub.keys||!sub.keys.p256dh||!sub.keys.auth)
    return cb&&cb({ok:false,error:'اشتراك الإشعارات مش صالح'});
   if(!pushSubs.has(me()))pushSubs.set(me(),new Map());
@@ -4801,6 +4929,13 @@ io.on('connection',socket=>{
   const m=pushSubs.get(me());
   if(m&&d&&d.endpoint)m.delete(String(d.endpoint));
   cb&&cb({ok:true,count:m?m.size:0})});
+ socket.on('push-test',async (d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
+  const r=await sendPush(me(),{kind:'test',from:me(),
+   title:'🔔 تنبيه تجريبي — العائلة السعيدة',
+   body:'تمام ✅ الرنة شغالة حتى لو البرنامج مقفول أو مش نشط',
+   tag:'push-test',url:'/'},{TTL:300,urgency:'high'});
+  cb&&cb({ok:r.sent>0,sent:r.sent,failed:r.failed||0,
+   error:r.sent>0?'':'مفيش اشتراك تنبيهات على الجهاز ده'})});
  socket.on('ping-app',(d,cb)=>{if(me())lastSeen.set(me(),Date.now());cb&&cb({ok:true,ts:Date.now()})});
  socket.on('feed-list',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
   const fr=friendMap.get(me())||new Map();
@@ -4932,7 +5067,7 @@ io.on('connection',socket=>{
    pushFriendState(to)}
   else sendPush(to,{kind:'friend-request',from:me(),
    title:'🤝 طلب صداقة من '+socket.data.name,body:'اضغط لفتح البرنامج والقبول أو الرفض',
-   tag:'friend-'+me(),url:'/'},{TTL:7*24*3600,urgency:'normal'});
+   tag:'friend-'+me(),url:'/'},{TTL:7*24*3600,urgency:'high'});
   cb&&cb({ok:true,state:friendState(me()),
    message:u?'اتبعت طلب الصداقة ✅ بانتظار القبول'
     :'اتبعت طلب الصداقة ✅ هيوصله أول ما يفتح البرنامج'})});
@@ -5036,10 +5171,13 @@ io.on('connection',socket=>{
    else{noteMissed(id,{id:'mc'+Date.now().toString(36)+(++missedSeq),
      from:me(),name:socket.data.name,video:g.call.video,
      groupId:g.id,groupName:g.name,ts:Date.now()});offlineNotified++;
-    sendPush(id,{kind:'group-call',from:me(),
+    const gPush=(again)=>sendPush(id,{kind:'group-call',from:me(),
      title:'📞 مكالمة جماعية في جروب '+g.name,
-     body:'من '+socket.data.name+' — اضغط للدخول والانضمام',
-     tag:'group-call-'+g.id,url:'/?incoming=group'},{TTL:120,urgency:'high'})}}
+     body:'من '+socket.data.name+(again?' — لسه شغالة، اضغط للانضمام':' — اضغط رد للانضمام في الحال'),
+     tag:'group-call-'+g.id,url:'/?incoming=group'},{TTL:120,urgency:'high'});
+    gPush(false);
+    const rt=setTimeout(()=>{if(g.call&&!users.has(id)&&g.members.has(id))gPush(true)},PUSH_REPEAT_MS);
+    if(rt.unref)rt.unref()}}
   pushGroupUpdate(g);
   const ringing=[...g.members].filter(id=>id!==me())
    .map(id=>({id,name:knownNames.get(id)||id,state:'ringing',online:users.has(id)}));
@@ -5326,4 +5464,4 @@ async function initDb(){
  }catch(e){console.error('DATABASE_URL failed, memory mode:',e.message);dbReady=false}}
 initDb();
 
-server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v29 ready'));
+server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v31 ready'));
