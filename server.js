@@ -190,7 +190,7 @@ body.chatOpen #status{position:fixed;bottom:88px;left:50%;transform:translateX(-
 <div id="updateBanner" class="hidden" style="position:fixed;top:0;left:0;right:0;z-index:70;background:#178a5b;color:#fff;font-size:17px;font-weight:700;padding:12px 10px;text-align:center;cursor:pointer" onclick="applyUpdate()">في نسخة جديدة من البرنامج ✨ اضغط للتحديث</div>
 <div id="bootBox" class="card hidden"><h1>📞 العائلة السعيدة</h1>
 <div style="font-size:20px;margin:14px">جاري الدخول بحسابك المحفوظ...</div>
-<div style="color:#a9bedd">النسخة 31</div></div>
+<div style="color:#a9bedd">النسخة 33</div></div>
 <div id="registerBox" class="card"><h1>📞 العائلة السعيدة</h1>
 <input id="name" placeholder="اسمك">
 <input id="phone" placeholder="الإيميل أو رقم الجوال" autocomplete="username">
@@ -323,6 +323,15 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <div class="setLbl">🔊 خصوصية صوت المكالمة</div>
 <div style="color:#a9bedd;margin:6px">المكالمة بتبدأ على «📞 سماعة الأذن (خصوصية)» ومكبر الصوت مقفول، وتقدر تبدّل في أي وقت من جوه المكالمة بين سماعة الأذن و«🔊 مكبر الصوت (السماعة الخارجية)».</div>
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setSpeakerDefault" style="width:22px;height:22px;margin:0" onchange="saveSpeakerDefault()"> ابدأ المكالمة بمكبر الصوت</label>
+<div class="setLbl">🎶 نغمة الاتصال (اللي يسمعها المستضيف)</div>
+<div style="color:#a9bedd;margin:6px">رنة الآيفون هي الافتراضية 📱 وترن عندك لما حد يتصل بيك لحد ما ترد أو ترفض، أو اختار نغمة تانية.</div>
+<select id="setRingtone" onchange="saveRingtone()" style="width:100%;padding:12px;margin:6px 0;border-radius:12px;font-size:17px">
+<option value="iphone" selected>📱 رنة الآيفون</option>
+<option value="calm">🌸 نغمة هادية</option>
+<option value="happy">🎵 نغمة مرحة</option>
+<option value="classic">🔔 نغمة كلاسيكية</option>
+</select>
+<button class="blue" onclick="previewRingtone()">▶️ اسمع النغمة</button>
 <div class="setLbl">🔒 الأمان وكلمة السر</div>
 <div id="secStatus" style="color:#dbe7fa;margin:6px">اعمل كلمة سر لحسابك عشان محدش يدخل برقمك.</div>
 <input id="curPass" type="password" autocomplete="current-password" placeholder="كلمة السر الحالية (لو عندك واحدة)">
@@ -331,7 +340,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setOtpLogin" style="width:22px;height:22px;margin:0" onchange="saveOtpLogin()"> 📱 رمز مطابقة عند تسجيل الدخول من جهاز جديد</label>
 <div style="color:#a9bedd;margin:6px">الرمز بيتبعت برسالة على رقم جوالك (أو إيميلك) وتنسخه وتلصقه هنا. لو خدمة الرسايل لسه ما اتوصلتش، الدخول بيكمل بكلمة السر بس مع تنبيه.</div>
 <div class="setLbl">🎨 سمة الدردشة</div><div class="themes" id="themeRow"></div>
-<div style="margin:12px;color:#a9bedd">النسخة 31</div>
+<div style="margin:12px;color:#a9bedd">النسخة 33</div>
 <button class="gray" onclick="logout()">تسجيل بحساب تاني</button></div>
 </div>
 
@@ -412,7 +421,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </div></div>
 
 <div id="status">سجّل اسمك والإيميل أو رقم جوالك</div>
-<div id="ver">النسخة 31</div>
+<div id="ver">النسخة 33</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 <script src="__SIO_SRC__"></script><script>
 const ICE_SERVERS=__ICE_SERVERS__;
@@ -957,6 +966,7 @@ function updateSpeakerUi(){
   o.setAttribute('aria-pressed',String(speakerOn))})}
 async function setSpeaker(on,quiet){
  speakerOn=!!on;gSpeaker=speakerOn;updateSpeakerUi();
+ if(ringbackOn&&ringbackGain){try{ringbackGain.gain.value=ringbackVolume()}catch(e){}}
  for(const a of allRemoteAudios())await routeAudioEl(a,speakerOn);
  if(!quiet){
   const t=speakerOn?'🔊 مكبر الصوت (السماعة الخارجية) شغال'
@@ -1198,8 +1208,9 @@ async function enterGroupCall(groupId,video,participants,groupName){
  show('groupCallBox');gStatus('جاري تجهيز المكالمة الجماعية...');
  await gMedia(video);
  gStatus(participants&&participants.length?'✅ تم قبول الاتصال — جاري التوصيل مع المشاركين...':'📞 بيرن عند أعضاء الجروب...');
+ if(!(participants&&participants.length))startRingback();
  for(const p of (participants||[])){setGMember(p.id,p.name,'joined');await gOfferTo(p.id,p.name)}}
-async function startGroupCall(video){const g=curGroup();if(!g)return;
+async function startGroupCall(video){unlockAudio32();const g=curGroup();if(!g)return;
  if(gCall){status('إنت في مكالمة جماعية أصلاً');return}
  if(g.call&&g.call.active){joinActiveGroupCall();return}
  if(!await ensureReady(60000)){status('الخادم لسه بيصحى، استنى دقيقة وجرّب تاني');return}
@@ -1243,7 +1254,7 @@ s.on('group-call-signal',async d=>{if(!gCall||d.groupId!==gCall.groupId)return;
    if(entry.pc.remoteDescription){try{await entry.pc.addIceCandidate(d.candidate)}catch(e){}}
    else entry.iceQueue.push(d.candidate)}
  }catch(e){}});
-s.on('group-call-joined',d=>{if(gCall&&d.groupId===gCall.groupId){
+s.on('group-call-joined',d=>{stopRingback();if(gCall&&d.groupId===gCall.groupId){
  gTile(d.from,d.name);setGMember(d.from,d.name,'joined');
  gStatus('🟢 '+(d.name||'عضو')+' انضم للمكالمة الجماعية 👋')}});
 s.on('group-call-peer-state',d=>{if(gCall&&d.groupId===gCall.groupId){
@@ -1261,7 +1272,7 @@ s.on('group-call-declined',d=>{if(gCall&&d.groupId===gCall.groupId){
 s.on('group-call-ended',d=>{if(gCall&&d.groupId===gCall.groupId){
  const dur=stopGroupTimer();gCleanup();show('mainBox');
  status('المكالمة الجماعية انتهت'+(dur?' — مدة المكالمة '+dur:''))}});
-function gCleanup(){stopRing();stopGroupTimer();stopFilterPipeline();
+function gCleanup(){stopRing();stopRingback();stopGroupTimer();stopFilterPipeline();
  gMemberState=new Map();renderGMemberStates();
  gPeers.forEach(e=>{try{e.pc.close()}catch(err){}});gPeers.clear();
  if(gStream){gStream.getTracks().forEach(t=>t.stop());gStream=null}
@@ -1440,7 +1451,7 @@ async function media(video){
  pc.oniceconnectionstatechange=()=>{
    const st=pc.iceConnectionState;
    if(st==='connected'||st==='completed'){
-     setCallPhase('connected','🟢 متصل — المكالمة شغالة');playRemote();startCallTimer();
+     stopRingback();setCallPhase('connected','🟢 متصل — المكالمة شغالة');playRemote();startCallTimer();
      iceRestartTries=0;
      if(connectTimer){clearTimeout(connectTimer);connectTimer=null}
      if(callFailTimer){clearTimeout(callFailTimer);callFailTimer=null}}
@@ -1484,12 +1495,12 @@ function armConnectTimer(){
    iceRestart(true);armConnectTimer();
   }},15000);
 }
-async function startCall(video){if(!peerPhone||peerPhone.length<9){status('اكتب رقم الطرف الثاني الأول');return}
+async function startCall(video){unlockAudio32();if(!peerPhone||peerPhone.length<9){status('اكتب رقم الطرف الثاني الأول');return}
  if(!loggedIn||!s.connected){status('جارٍ تشغيل الخادم قبل المكالمة... استنى شوية');
   if(!await ensureReady(60000)){status('الخادم لسه بيصحى، استنى دقيقة واتصل تاني');return}}
  isCaller=true;restarted=false;callStartAt=0;setCallPhase('ringing');
  try{await media(video);const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-  show('inCallBox');setCallPhase('ringing','📞 بيرن...');playRemote();
+  show('inCallBox');setCallPhase('ringing','📞 بيرن...');playRemote();startRingback();
   peerName=contactName(peerPhone);callLabel();
   s.emit('call',{to:peerPhone,video,offer},r=>{
    if(r&&r.ok&&r.ringingOffline){setCallPhase('ringing','📞 بيرن عند صديقك… حتى لو مش نشط، استنى يرد في الحال');
@@ -1609,7 +1620,7 @@ function showAppNotification(title,body,tag,force){
   else new Notification(title,opts);
  }catch(e){try{new Notification(title,opts)}catch(err){}}}
 document.addEventListener('visibilitychange',notifStatusText);
-initSpeakerSetting();updateSpeakerUi();applyFilterPreview();makeDraggable($('localVideo'),'ac_pip_pos');
+initSpeakerSetting();initRingtoneSetting();updateSpeakerUi();applyFilterPreview();makeDraggable($('localVideo'),'ac_pip_pos');
 // v30: ضغطة الإشعار تفتح على شاشة الرنة على طول (دخول محفوظ، من غير
 // تسجيل ولا بحث)، وزر «رد» في الإشعار يرد في الحال أول ما المكالمة توصل.
 window.__autoAnswer=false;window.__autoReject=false;
@@ -1628,36 +1639,117 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
  if(e.data&&e.data.type==='open-from-notification')
   handleNotifOpen(e.data.url,e.data.action)});
 
+
+// ---- 📞 v32 رنة الاتصال للمتصل (ringback: تووت… تووت) ----
+// أحمد: «لما اجي اتصل ليه ما يعطيني رنة اتصال» — المتصل كان بيسمع صمت
+// وهو مستني الرد. دلوقتي: نغمة انتظار زي التليفون/ماسنجر (440+480 هرتز،
+// ثانية رنة وثانيتين سكوت) من أول ما يتصل لحد ما الطرف التاني يرد أو يرفض
+// أو المكالمة تنتهي/تخلص مهلتها — وبتقف في الحال عند الرد/التوصيل/الإنهاء.
+// مختلفة عن نغمة الاستقبال (لحن صاعد). مستوى الصوت بيحترم اختيار
+// سماعة الأذن (أهدى، خصوصية) / مكبر الصوت (أعلى)، وبيتحدث لو بدّل في النص.
+let ringbackTimer=null,ringbackNodes=[],ringbackOn=false,ringbackGain=null;
+let audioUnlocked32=false;
+function unlockAudio32(){ // فتح الصوت بلمسة المستخدم (شرط آيفون/كروم)
+ try{const ctx=ensureRingCtx();if(!ctx)return null;
+  if(ctx.state==='suspended')ctx.resume();
+  if(!audioUnlocked32){audioUnlocked32=true;
+   const o=ctx.createOscillator(),g=ctx.createGain();
+   g.gain.value=0.0001;o.connect(g);g.connect(ctx.destination);
+   o.start();o.stop(ctx.currentTime+0.05)}
+  return ctx}catch(e){return null}}
+['pointerdown','touchend','click'].forEach(ev=>
+ document.addEventListener(ev,()=>unlockAudio32(),{passive:true}));
+function ringbackVolume(){return speakerOn?0.22:0.10}
+function playRingbackBurst(){const ctx=ensureRingCtx();if(!ctx)return;
+ if(ctx.state!=='running'){ctx.resume().then(()=>{
+   if(ringbackOn)playRingbackBurst()}).catch(()=>{});return}
+ try{const t0=ctx.currentTime+0.03;
+  ringbackGain=ctx.createGain();
+  ringbackGain.gain.setValueAtTime(0.0001,t0);
+  ringbackGain.gain.exponentialRampToValueAtTime(ringbackVolume(),t0+0.05);
+  ringbackGain.gain.setValueAtTime(ringbackVolume(),t0+0.95);
+  ringbackGain.gain.exponentialRampToValueAtTime(0.0001,t0+1.05);
+  ringbackGain.connect(ctx.destination);
+  [440,480].forEach(freq=>{const o=ctx.createOscillator();
+   o.type='sine';o.frequency.value=freq;
+   o.connect(ringbackGain);o.start(t0);o.stop(t0+1.1);
+   ringbackNodes.push(o)});
+ }catch(e){}}
+function startRingback(){if(ringbackOn)return;ringbackOn=true;
+ unlockAudio32();playRingbackBurst();
+ ringbackTimer=setInterval(playRingbackBurst,3000)}
+function stopRingback(){ringbackOn=false;
+ if(ringbackTimer){clearInterval(ringbackTimer);ringbackTimer=null}
+ ringbackNodes.forEach(o=>{try{o.stop()}catch(e){}});ringbackNodes=[];
+ if(ringbackGain){try{ringbackGain.disconnect()}catch(e){}ringbackGain=null}}
+
 // ---- 🔔 نغمة مميزة للاتصال (WebAudio من غير ملف خارجي) ----
 // مكالمة فردية: لحن صاعد هادي. مكالمة جماعية: لحن أسرع وأعلى عشان تفرق بينهم.
 // لو المتصفح منع الصوت قبل أول لمسة، الاهتزاز بيشتغل بديل، وأول لمسة بتفتح الصوت.
-let ringCtx=null,ringNodes=[],ringTimeout=null;
+let ringCtx=null,ringNodes=[],ringTimeout=null,activeRingKind=null;
 function ensureRingCtx(){try{
   if(!ringCtx)ringCtx=new(window.AudioContext||window.webkitAudioContext)();
   if(ringCtx.state==='suspended')ringCtx.resume();
   return ringCtx}catch(e){return null}}
 document.addEventListener('pointerdown',()=>ensureRingCtx(),{once:true});
-const RING_TUNES={
- call:[[659,0],[784,180],[1047,360],[784,620],[659,800],[784,980],[1047,1160]],
- group:[[523,0],[659,140],[784,280],[1047,420],[784,600],[1047,740],[1319,880],[1047,1080]]};
-function playRingTune(kind){const ctx=ensureRingCtx();
- if(navigator.vibrate)navigator.vibrate(kind==='group'?[300,120,300,120,500]:[500,200,500]);
- if(!ctx||ctx.state!=='running')return;
- const notes=RING_TUNES[kind]||RING_TUNES.call,t0=ctx.currentTime+0.03;
- notes.forEach(([freq,ms])=>{try{
-  const o=ctx.createOscillator(),g=ctx.createGain();
-  o.type='sine';o.frequency.value=freq;
-  const st=t0+ms/1000;
+// 🎶 v32 نغمة حلوة للمستضيف: 3 نغمات لحنية من الإعدادات (هادية/مرحة/
+// كلاسيكية) + نغمة جماعية مختلفة أسرع وأعلى. [تردد, بداية مللي, مدة مللي]
+const RINGTONES32={
+ // 📱 v33 رنة الآيفون (افتراضية): لحن ماريمبا صاعد متكرر على طراز
+ // رنة الآيفون، مولّد بـ WebAudio هنا في الكود — من غير أي ملف صوت
+ // خارجي (لا يوتيوب ولا آبل). [تردد, بداية مللي, مدة مللي]
+ iphone:[[1047,0,620],[1319,170,620],[1568,340,620],[2093,510,820],
+         [1568,860,620],[1760,1030,620],[2093,1200,920],
+         [1319,1750,620],[1568,1920,620],[2093,2090,620],[2637,2260,1020],
+         [2093,2620,620],[1760,2790,620],[1568,2960,940]],
+ calm:[[659,0,420],[784,300,420],[1047,600,560],[784,1050,420],
+       [880,1400,420],[784,1750,420],[659,2100,560],[587,2550,700]],
+ happy:[[523,0,300],[659,220,300],[784,440,300],[659,660,300],
+        [880,900,380],[784,1240,300],[659,1500,300],[587,1760,300],
+        [523,2020,650]],
+ classic:[[880,0,500],[659,450,500],[880,900,500],[1047,1350,700],
+          [880,2000,500],[659,2450,800]]};
+const GROUP_TUNE32=[[784,0,280],[1047,200,280],[1319,400,380],
+ [1047,720,280],[1319,940,280],[1568,1160,520],[1319,1650,650]];
+function ringtoneChoice(){try{const v=localStorage.getItem('ac_ringtone');
+ return RINGTONES32[v]?v:'iphone'}catch(e){return 'iphone'}}
+function saveRingtone(){const el=$('setRingtone');if(!el)return;
+ try{localStorage.setItem('ac_ringtone',el.value)}catch(e){}
+ status('🎶 نغمة الاتصال اتحفظت');previewRingtone()}
+function initRingtoneSetting(){const el=$('setRingtone');
+ try{if(!localStorage.getItem('ac_ringtone_v33')){
+  localStorage.setItem('ac_ringtone','iphone');
+  localStorage.setItem('ac_ringtone_v33','1')}}catch(e){}
+ if(el)el.value=ringtoneChoice()}
+function previewRingtone(){unlockAudio32();playRingTune('call',true)}
+function ringNotes(kind){return kind==='group'?GROUP_TUNE32
+ :RINGTONES32[ringtoneChoice()]}
+function ringLoopMs(kind){const n=ringNotes(kind);
+ return Math.max(...n.map(x=>x[1]+x[2]))+700}
+function playRingTune(kind,preview){const ctx=ensureRingCtx();
+ if(!preview&&navigator.vibrate)navigator.vibrate(kind==='group'?[300,120,300,120,500]:[500,200,500]);
+ if(!ctx)return;
+ if(ctx.state!=='running'){ctx.resume().then(()=>{
+   if(preview||activeRingKind===kind)playRingTune(kind,preview)}).catch(()=>{});return}
+ const notes=ringNotes(kind),t0=ctx.currentTime+0.03;
+ notes.forEach(([freq,ms,dur])=>{try{
+  const st=t0+ms/1000,en=st+(dur||400)/1000;
+  const g=ctx.createGain();
   g.gain.setValueAtTime(0.0001,st);
-  g.gain.exponentialRampToValueAtTime(0.32,st+0.03);
-  g.gain.exponentialRampToValueAtTime(0.0001,st+0.34);
-  o.connect(g);g.connect(ctx.destination);o.start(st);o.stop(st+0.38);
-  ringNodes.push(o)}catch(e){}})}
-function ring(kind,onTimeout){stopRing();kind=kind||'call';
+  g.gain.exponentialRampToValueAtTime(0.30,st+0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001,en);
+  g.connect(ctx.destination);
+  [['triangle',freq,1],['sine',freq*2,0.35]].forEach(([type,f,vol])=>{
+   const o=ctx.createOscillator(),og=ctx.createGain();
+   o.type=type;o.frequency.value=f;og.gain.value=vol;
+   o.connect(og);og.connect(g);o.start(st);o.stop(en+0.05);
+   ringNodes.push(o)});
+ }catch(e){}})}
+function ring(kind,onTimeout){stopRing();kind=kind||'call';activeRingKind=kind;unlockAudio32();
  playRingTune(kind);
- ringTimer=setInterval(()=>playRingTune(kind),kind==='group'?2100:2400);
+ ringTimer=setInterval(()=>playRingTune(kind),ringLoopMs(kind));
  ringTimeout=setTimeout(()=>{stopRing();if(onTimeout)onTimeout()},arguments[2]||45000)}
-function stopRing(){if(ringTimer)clearInterval(ringTimer);ringTimer=null;
+function stopRing(){activeRingKind=null;if(ringTimer)clearInterval(ringTimer);ringTimer=null;
  if(ringTimeout){clearTimeout(ringTimeout);ringTimeout=null}
  ringNodes.forEach(o=>{try{o.stop()}catch(e){}});ringNodes=[];
  if(navigator.vibrate)navigator.vibrate(0)}
@@ -1677,7 +1769,7 @@ async function acceptCall(){stopRing();try{await media(incomingVideo);
  startCallTimer();playRemote();armConnectTimer();
  }catch(e){status('اسمح باستخدام الميكروفون'+(incomingVideo?' والكاميرا':''));rejectCall()}}
 function rejectCall(){stopRing();s.emit('reject',{to:peerPhone});cleanup();show('mainBox');status('رفضت المكالمة')}
-s.on('answered',async d=>{if(d.name){peerName=d.name;callLabel()}
+s.on('answered',async d=>{stopRingback();if(d.name){peerName=d.name;callLabel()}
  if(callerRingTimer){clearTimeout(callerRingTimer);callerRingTimer=null}
  setCallPhase('accepted','✅ تم قبول الاتصال — جاري توصيل الصوت والصورة...');
  startCallTimer();
@@ -1715,7 +1807,7 @@ async function flipCam(){if(!stream||!pc)return;
   status('قلبت الكاميرا 🔄');
  }catch(e){status('مش قادر يقلب الكاميرا على الجهاز ده')}}
 
-function cleanup(){stopRing();stopCallTimer();callPhase='';stopFilterPipeline();
+function cleanup(){stopRing();stopRingback();stopCallTimer();callPhase='';stopFilterPipeline();
  const ce=$('callState');if(ce)ce.textContent='';
  if(connectTimer){clearTimeout(connectTimer);connectTimer=null}
  if(callFailTimer){clearTimeout(callFailTimer);callFailTimer=null}
@@ -1762,7 +1854,7 @@ setInterval(()=>{if(!document.hidden)fetch('/health?t='+Date.now(),{cache:'no-st
 
 
 // ---- 🟢 النشاط (presence): نشط الآن / غير نشط + آخر ظهور، محفوظ على الجهاز ----
-const APP_VERSION=31;
+const APP_VERSION=33;
 window.__presence={};
 try{window.__presence=JSON.parse(localStorage.getItem('ac_presence_cache')||'{}')}catch(e){}
 function savePresenceCache(){try{localStorage.setItem('ac_presence_cache',JSON.stringify(window.__presence))}catch(e){}}
@@ -4211,8 +4303,8 @@ app.get('/privacy',(req,res)=>{res.set('Cache-Control','public,max-age=3600');re
 app.get('/al-aila-alsaida.apk',(req,res)=>{const buf=Buffer.from(APK_B64,'base64');res.set('Cache-Control','no-store');res.set('Content-Type','application/vnd.android.package-archive');res.set('Content-Disposition','attachment; filename="al-aila-alsaida.apk"');res.set('Content-Length',buf.length);res.send(buf)});
 app.get('/.well-known/assetlinks.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/json').send(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.ahmedcalls.alsaida", "sha256_cert_fingerprints": ["47:84:30:86:6E:35:BF:04:81:8F:EC:6B:FC:45:83:B8:78:FB:61:1A:58:3B:FC:FF:AE:6E:62:0E:43:16:4A:DD"]}}]))});
 app.get('/manifest.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/manifest+json').send(JSON.stringify({name:'العائلة السعيدة',short_name:'العائلة السعيدة',id:'/',start_url:'/',scope:'/',display:'standalone',orientation:'portrait',lang:'ar',dir:'rtl',background_color:'#081426',theme_color:'#081426',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))});
-const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v31').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v31').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v33').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v33').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();
  const d=e.notification.data||{};let url=d.url||'/';
  const action=e.action||'';
@@ -4229,7 +4321,7 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(er
    vibrate:isCall?[600,200,600,200,800,200,600,200,800]:[300,120,300],
    actions:isCall?[{action:'answer',title:'✅ رد'},{action:'reject',title:'❌ رفض'}]:[],
    data:{url:d.url||'/',kind:d.kind||'',from:d.from||''}}))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v31').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v33').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
 `;
 app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-store');res.set('Service-Worker-Allowed','/');res.type('application/javascript').send(SW_JS)});
 function norm(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00966'))d=d.slice(5);else if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d}
@@ -4317,7 +4409,7 @@ const cleanPost=p=>({id:p.id,phone:p.phone,name:p.name,text:p.text,photo:p.photo
  authorPhoto:(profileExtra.get(p.phone)||{}).photo||'',
  likes:p.likes.slice(),comments:p.comments.map(c=>({id:c.id,phone:c.phone,name:c.name,text:c.text,ts:c.ts,edited:!!c.edited,reactions:c.reactions||{}}))});
 app.get('/health',(req,res)=>{res.set('Cache-Control','no-store');
- res.json({ok:true,app:'al-aila-alsaida',version:31,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
+ res.json({ok:true,app:'al-aila-alsaida',version:33,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
   uptime:Math.round(process.uptime()),db:dbReady?'postgres':'memory',
   auth:{accounts:authAccounts.size,sms:smsConfigured(),email:emailConfigured()}})});
 
@@ -5464,4 +5556,4 @@ async function initDb(){
  }catch(e){console.error('DATABASE_URL failed, memory mode:',e.message);dbReady=false}}
 initDb();
 
-server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v31 ready'));
+server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v33 ready'));
