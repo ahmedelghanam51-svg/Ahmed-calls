@@ -85,7 +85,7 @@ video{background:#000}
 #localVideo.dragging{cursor:grabbing;opacity:.92}
 .gtile.gSelfPip{position:absolute;top:118px;left:14px;width:104px;height:148px;min-height:0;z-index:6;border:2px solid #ffffffcc;border-radius:16px;box-shadow:0 2px 10px #0008;touch-action:none;cursor:grab}
 .gtile.gSelfPip.dragging{cursor:grabbing;opacity:.92}
-.filterRow{position:absolute;bottom:166px;left:8px;right:8px;z-index:5;display:flex;gap:6px;justify-content:flex-start;overflow-x:auto;padding:2px}
+.filterRow{position:absolute;bottom:214px;left:8px;right:8px;z-index:5;display:flex;gap:6px;justify-content:flex-start;overflow-x:auto;padding:2px}
 .filterRow button{flex:0 0 auto;margin:0;padding:8px 12px;border-radius:999px;background:#ffffff2b;color:#fff;font-size:15px;border:2px solid #ffffff55;backdrop-filter:blur(4px)}
 .filterRow button.sel{background:#7c3aed;border-color:#fff;font-weight:700}
 #callLabel{position:absolute;top:22px;left:0;right:0;z-index:2;color:#fff;font-size:23px;font-weight:700;text-shadow:0 1px 6px #000c;padding:0 130px}
@@ -106,8 +106,12 @@ video{background:#000}
 .audioRoute{position:absolute;bottom:108px;left:10px;right:10px;z-index:4;display:flex;gap:8px;justify-content:center}
 .audioRoute button{flex:1;max-width:280px;margin:0;padding:16px 6px;min-height:58px;border-radius:16px;background:#ffffff2b;color:#fff;font-size:16px;border:2px solid #ffffff55;backdrop-filter:blur(4px)}
 .audioRoute button.sel{background:#1da851;border-color:#fff;box-shadow:0 0 0 2px #1da85188;font-weight:700}
-.speakerMode{position:absolute;bottom:196px;left:10px;right:10px;z-index:4;text-align:center;color:#fff;font-size:17px;font-weight:800;text-shadow:0 1px 3px #000}
-.speakerNote{position:absolute;bottom:222px;left:10px;right:10px;z-index:4;text-align:center;color:#dbe7fa;font-size:13px;text-shadow:0 1px 3px #000}
+.speakerMode{position:absolute;bottom:256px;left:10px;right:10px;z-index:4;text-align:center;color:#fff;font-size:17px;font-weight:800;text-shadow:0 1px 3px #000}
+.speakerNote{position:absolute;bottom:282px;left:10px;right:10px;z-index:4;text-align:center;color:#dbe7fa;font-size:13px;text-shadow:0 1px 3px #000}
+.volRow{position:absolute;bottom:170px;left:10px;right:10px;z-index:6;display:flex;align-items:center;gap:10px;justify-content:center;background:#00000055;border-radius:16px;padding:8px 14px;backdrop-filter:blur(4px)}
+.volRow label{color:#fff;font-size:16px;font-weight:700;white-space:nowrap}
+.volRow input[type=range]{flex:1;max-width:340px;height:34px;accent-color:#1da851}
+.volRow .volVal{color:#fff;font-size:15px;font-weight:800;min-width:44px;text-align:center}
 #ver{color:#888;font-size:13px}
 
 #connState{font-size:15px;font-weight:700;margin:2px 0 8px;color:#a9bedd}
@@ -191,12 +195,18 @@ body.chatOpen #status{position:fixed;bottom:88px;left:50%;transform:translateX(-
 <div id="updateBanner" class="hidden" style="position:fixed;top:0;left:0;right:0;z-index:70;background:#178a5b;color:#fff;font-size:17px;font-weight:700;padding:12px 10px;text-align:center;cursor:pointer" onclick="applyUpdate()">في نسخة جديدة من البرنامج ✨ اضغط للتحديث</div>
 <div id="bootBox" class="card hidden"><h1>📞 العائلة السعيدة</h1>
 <div style="font-size:20px;margin:14px">جاري الدخول بحسابك المحفوظ...</div>
-<div style="color:#a9bedd">النسخة 34</div></div>
+<div style="color:#a9bedd">النسخة 36</div></div>
 <div id="registerBox" class="card"><h1>📞 العائلة السعيدة</h1>
 <input id="name" placeholder="اسمك">
 <input id="phone" placeholder="الإيميل أو رقم الجوال" autocomplete="username">
 <input id="email" inputmode="email" placeholder="إيميلك (اختياري — لو سجلت برقم الجوال، عشان أصحابك يلاقوك بيه)">
 <input id="password" type="password" autocomplete="current-password" placeholder="🔒 كلمة السر (6 حروف أو أكتر)">
+<div id="otpChannels" style="margin:12px 4px;background:#10233f;border:1px solid #2b5ea7;border-radius:16px;padding:14px">
+<div style="font-size:19px;font-weight:700;color:#fff">🔐 الكود يوصلك إزاي؟</div>
+<div style="color:#dbe7fa;margin:6px 0">اختار طريقة وصول رمز المطابقة، وبعدين انسخه من الرسالة والصقه في البرنامج عشان تأكد الدخول.</div>
+<button type="button" id="chBtn-sms" class="gray otpChBtn" onclick="selectOtpChannel('sms')">📱 رسالة نصية على الجوال<br><span id="chState-sms">لسه ما اتوصلتش</span></button>
+<button type="button" id="chBtn-whatsapp" class="gray otpChBtn" onclick="selectOtpChannel('whatsapp')">💬 واتساب<br><span id="chState-whatsapp">لسه ما اتوصلتش</span></button>
+<button type="button" id="chBtn-email" class="gray otpChBtn" onclick="selectOtpChannel('email')">📧 الإيميل<br><span id="chState-email">لسه ما اتوصلتش</span></button></div>
 <div id="otpBox" class="hidden" style="margin:12px 4px;background:#0d2b1d;border:1px solid #178a5b;border-radius:16px;padding:14px">
 <div style="font-size:19px;font-weight:700;color:#fff">📱 رمز المطابقة</div>
 <div id="otpHint" style="color:#dbe7fa;margin:8px 0">بعتنا رمز من 6 أرقام على رقم جوالك. افتح الرسالة، انسخ الرمز، والصقه هنا عشان تأكد الدخول.</div>
@@ -341,7 +351,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setOtpLogin" style="width:22px;height:22px;margin:0" onchange="saveOtpLogin()"> 📱 رمز مطابقة عند تسجيل الدخول من جهاز جديد</label>
 <div style="color:#a9bedd;margin:6px">الرمز بيتبعت برسالة على رقم جوالك (أو إيميلك) وتنسخه وتلصقه هنا. لو خدمة الرسايل لسه ما اتوصلتش، الدخول بيكمل بكلمة السر بس مع تنبيه.</div>
 <div class="setLbl">🎨 سمة الدردشة</div><div class="themes" id="themeRow"></div>
-<div style="margin:12px;color:#a9bedd">النسخة 34</div>
+<div style="margin:12px;color:#a9bedd">النسخة 36</div>
 <button class="gray" onclick="logout()">تسجيل بحساب تاني</button></div>
 </div>
 
@@ -379,6 +389,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <button data-filter="bw" onclick="setVideoFilter('bw')">⚫ أبيض وأسود</button>
 <button data-filter="soft" onclick="setVideoFilter('soft')">🌸 ناعم</button>
 </div>
+<div class="volRow"><label for="volSlider">🔉 مستوى الصوت</label><input id="volSlider" type="range" min="0" max="100" step="1" value="7" oninput="setCallVolume(this.value)"><span class="volVal" id="volVal">7%</span></div>
 <div class="audioRoute" role="group" aria-label="اختيار سماعة المكالمة">
 <button id="earpieceBtn" class="sel" onclick="setSpeaker(false)">📞 سماعة الأذن (خصوصية)</button>
 <button id="speakerOptBtn" onclick="setSpeaker(true)">🔊 مكبر الصوت (السماعة الخارجية)</button>
@@ -412,6 +423,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <button data-filter="bw" onclick="setVideoFilter('bw')">⚫ أبيض وأسود</button>
 <button data-filter="soft" onclick="setVideoFilter('soft')">🌸 ناعم</button>
 </div>
+<div class="volRow"><label for="gVolSlider">🔉 مستوى الصوت</label><input id="gVolSlider" type="range" min="0" max="100" step="1" value="7" oninput="setCallVolume(this.value)"><span class="volVal" id="gVolVal">7%</span></div>
 <div class="audioRoute" role="group" aria-label="اختيار سماعة المكالمة الجماعية">
 <button id="gEarpieceBtn" class="sel" onclick="setSpeaker(false)">📞 سماعة الأذن (خصوصية)</button>
 <button id="gSpeakerOptBtn" onclick="setSpeaker(true)">🔊 مكبر الصوت (السماعة الخارجية)</button>
@@ -424,7 +436,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </div></div>
 
 <div id="status">سجّل اسمك والإيميل أو رقم جوالك</div>
-<div id="ver">النسخة 34</div>
+<div id="ver">النسخة 36</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 <script src="__SIO_SRC__"></script><script>
 const ICE_SERVERS=__ICE_SERVERS__;
@@ -516,6 +528,16 @@ function inCallUi(){return !$('inCallBox').classList.contains('hidden')||!$('inc
 function scheduleLoginRetry(){if(loginRetry||loggedIn||window.__needPassword)return;
  loginRetry=setTimeout(()=>{loginRetry=null;const id=savedId();if(id&&!loggedIn)doLogin(id.name,id.phone,true)},4000)}
 let pendingPassword='',pendingOtpPurpose='';
+let otpChannelChoice='sms';try{otpChannelChoice=localStorage.getItem('ac_otp_channel')||'sms'}catch(e){}
+if(!['sms','whatsapp','email'].includes(otpChannelChoice))otpChannelChoice='sms';
+function selectOtpChannel(ch){otpChannelChoice=ch;try{localStorage.setItem('ac_otp_channel',ch)}catch(e){}
+ ['sms','whatsapp','email'].forEach(c=>{const b=$('chBtn-'+c);if(b){b.style.border=c===ch?'3px solid #2ecc71':'3px solid transparent';b.style.background=c===ch?'#0d2b1d':''}})}
+async function refreshOtpChannels(){try{const r=await fetch('/health');const h=await r.json();
+ const ch=(h.auth&&h.auth.channels)||{};
+ ['sms','whatsapp','email'].forEach(c=>{const el=$('chState-'+c);
+  if(el)el.textContent=ch[c]?'مفعلة ✅':'لسه ما اتوصلتش'})}catch(e){}
+ selectOtpChannel(otpChannelChoice)}
+setTimeout(refreshOtpChannels,800);
 function sessionToken(){try{return localStorage.getItem('ac_token')||''}catch(e){return ''}}
 function doLogin(name,phone,auto,password){persistId(name,phone);myPhone=phone;
  $('name').value=name;$('phone').value=phone;
@@ -526,7 +548,7 @@ function doLogin(name,phone,auto,password){persistId(name,phone);myPhone=phone;
  if(loginBusy||loggedIn)return;
  if(!s.connected){scheduleLoginRetry();return}
  loginBusy=true;
- s.timeout(15000).emit('login',{name,identifier:phone,phone,email:myEmail,altPhone:myAltPhone,searchable:mySearchable,password:password||'',token:sessionToken(),auto:!!auto},(err,r)=>{loginBusy=false;
+ s.timeout(15000).emit('login',{name,identifier:phone,phone,email:myEmail,altPhone:myAltPhone,searchable:mySearchable,password:password||'',otpChannel:otpChannelChoice,token:sessionToken(),auto:!!auto},(err,r)=>{loginBusy=false;
   const cur=savedId();
   if(cur&&cur.phone!==phone){loggedIn=false;doLogin(cur.name,cur.phone,true);return}
   if(!err&&r&&r.ok){loggedIn=true;myPhone=r.id||r.phone;
@@ -598,7 +620,7 @@ function initSaved(){const id=savedId();
  else{$('bootBox').classList.add('hidden');show('registerBox');persistProfile();status('سجّل اسمك والإيميل أو رقم جوالك')}}
 // ---- 🔒 v25 الأمان: رمز مطابقة يتبعت للجوال، تنسخه وتلصقه هنا ----
 let otpResendAt=0,otpTimerInt=null;
-function showOtp(r){pendingOtpPurpose=(r&&r.purpose)||'login';
+function showOtp(r){pendingOtpPurpose=(r&&r.purpose)||'login';refreshOtpChannels();
  $('otpBox').classList.remove('hidden');
  $('otpHint').textContent=(r&&r.message)||'بعتنا رمز من 6 أرقام على رقم جوالك. افتح الرسالة، انسخ الرمز، والصقه هنا عشان تأكد الدخول.';
  status('📱 انسخ رمز المطابقة من الرسالة والصقه هنا');
@@ -626,13 +648,13 @@ function submitOtp(){const code=$('otpCode').value.replace(/\D/g,'');
   if(!err&&r&&r.ok){status('✅ اتأكد الدخول');if(r.token)try{localStorage.setItem('ac_token',r.token)}catch(e){}loggedIn=false;doLogin(id.name,id.phone,false,pendingPassword)}
   else status((r&&r.error)||'الرمز مش صح، انسخه من الرسالة وحاول تاني')})}
 function resendOtp(){const id=savedId();if(!id)return;
- s.timeout(15000).emit('auth-request-otp',{identifier:id.phone,purpose:pendingOtpPurpose||'login'},(err,r)=>{
+ s.timeout(15000).emit('auth-request-otp',{identifier:id.phone,purpose:pendingOtpPurpose||'login',channel:otpChannelChoice,email:myEmail},(err,r)=>{
   if(!err&&r&&r.ok)showOtp(r);else status((r&&r.error)||'ما اتبعتش الرمز، جرّب بعد شوية')})}
 function forgotPassword(){const phone=normId($('phone').value),name=$('name').value.trim();
  if(!validId(phone)){status('اكتب رقم جوالك أو إيميلك الأول');return}
  if(name)persistId(name,phone);else persistId('مستخدم',phone);
  status('جارٍ إرسال رمز المطابقة...');
- s.timeout(15000).emit('auth-forgot',{identifier:phone},(err,r)=>{
+ s.timeout(15000).emit('auth-forgot',{identifier:phone,channel:otpChannelChoice,email:($('email')?$('email').value.trim().toLowerCase():'')},(err,r)=>{
   if(!err&&r&&r.ok){$('forgotBox').classList.remove('hidden');
    status(r.message||'بعتنا رمز المطابقة، انسخه والصقه هنا')}
   else status((r&&r.error)||'ما قدرناش نبعت الرمز')})}
@@ -926,34 +948,66 @@ function saveSpeakerDefault(){const el=$('setSpeakerDefault');if(!el)return;
 function initSpeakerSetting(){const el=$('setSpeakerDefault');
  if(el)el.checked=speakerDefaultOn();
  ['speakerNote','gSpeakerNote'].forEach(id=>{const n=$(id);
-  if(n)n.classList.remove('hidden')})}
-let spkCtx=null;const spkGains=new WeakMap();const spkGainList=[];
-const PRIVACY_GAIN=0.25; // صوت واطي في وضع الخصوصية
+  if(n)n.classList.remove('hidden')});syncVolumeUi()}
+let spkCtx=null;const spkNodes=new WeakMap();const spkGainList=[];
+const PRIVACY_GAIN=0.07; // v35: صوت الخصوصية واطي جداً (كان 0.25 ولسه عالي عند أحمد)
+function privacyVolume(){ // نسبة صوت الخصوصية المحفوظة على الجهاز (افتراضي 7%)
+ try{const v=parseInt(localStorage.getItem('ac_call_volume'),10);
+  if(!isNaN(v))return Math.max(0,Math.min(35,v))}catch(e){}
+ return Math.round(PRIVACY_GAIN*100)}
+let speakerVolume=100; // مكبر الصوت كامل افتراضياً، والسلايدر يقدر يوطّيه
+function currentGain(on){return on?speakerVolume/100:privacyVolume()/100}
 function spkResume(){try{if(spkCtx&&spkCtx.state!=='running')spkCtx.resume()}catch(e){}}
 ['pointerdown','touchend','click'].forEach(ev=>
  document.addEventListener(ev,()=>spkResume(),{passive:true}));
 function applyGain(a,on){
- // v34: صوت الطرف الثاني يعدّي على GainNode حقيقي في كل الأجهزة بما فيها
- // آيفون — لأن آيفون بيتجاهل a.volume أصلاً، فكان الصوت عالي ومفيش خصوصية.
- // خصوصية = gain 0.25 (واطي)، مكبر الصوت = gain 1 (كامل)، والتبديل فوري.
+ // v35 — الإصلاح الجذري: «الخصوصية نفس مكبر الصوت» على آيفون أحمد.
+ // السبب: routeAudioEl كان بيفتح صوت العنصر (a.muted=false) والصوت بيعدّي
+ // على MediaElementSource، وآيفون سفاري بيشغّل عنصر الصوت مباشرة
+ // برّه مسار الـGainNode لما المصدر MediaStream (srcObject)، فالـgain ما
+ // كانش بيطبّق أصلاً والصوت طالع كامل في الوضعين.
+ // الحل: كل عنصر شايل صوت الطرف الثاني صامت دايماً (muted=true)، والصوت
+ // بيطلع بس من MediaStreamSource -> GainNode -> destination. مفيش أي
+ // مسار مباشر من العنصر للسماعة.
+ const target=currentGain(on);
  try{
-  let g=spkGains.get(a);
-  if(!g){
-   if(!spkCtx)spkCtx=new(window.AudioContext||window.webkitAudioContext)();
-   spkResume();
-   const src=spkCtx.createMediaElementSource(a);
-   g=spkCtx.createGain();src.connect(g);g.connect(spkCtx.destination);
-   spkGains.set(a,g);spkGainList.push(g)}
+  if(!spkCtx)spkCtx=new(window.AudioContext||window.webkitAudioContext)();
   spkResume();
-  const target=on?1:PRIVACY_GAIN;
-  try{g.gain.setTargetAtTime(target,spkCtx.currentTime,0.03)}
-  catch(e){g.gain.value=target}
-  a.volume=1;
- }catch(e){try{a.volume=on?1:PRIVACY_GAIN}catch(err){}}}
+  let node=spkNodes.get(a);
+  if(!node){node={gain:spkCtx.createGain(),src:null,streamId:null};
+   node.gain.connect(spkCtx.destination);
+   spkNodes.set(a,node);spkGainList.push(node.gain)}
+  const stream=a.srcObject;
+  if(stream&&stream.getAudioTracks&&stream.getAudioTracks().length){
+   if(node.streamId!==stream.id){
+    if(node.src){try{node.src.disconnect()}catch(e){}}
+    node.src=spkCtx.createMediaStreamSource(stream);
+    node.src.connect(node.gain);node.streamId=stream.id}}
+  try{node.gain.gain.setTargetAtTime(target,spkCtx.currentTime,0.03)}
+  catch(e){node.gain.gain.value=target}
+  a.muted=true; // العنصر صامت: الصوت من الـGainNode بس، مفيش تجاوز
+  const p=a.play();if(p&&p.catch)p.catch(function(){});
+ }catch(e){
+  // بديل أخير لو WebAudio فشل خالص: صوت العنصر نفسه بمستوى منخفض
+  // (بيشتغل على أندرويد؛ آيفون بيتجاهل volume فده مش المسار الأساسي)
+  try{a.muted=false;a.volume=Math.max(0,Math.min(1,target))}catch(err){}}}
 window.__privacyGain=function(){ // للاختبار: قيمة الـgain الحالية
  return spkGainList.length?spkGainList[spkGainList.length-1].gain.value:null};
+window.__remoteMuted=function(){const ra=$('remoteAudio');return ra?ra.muted:null};
+function syncVolumeUi(){
+ const v=speakerOn?speakerVolume:privacyVolume();
+ [['volSlider','volVal'],['gVolSlider','gVolVal']].forEach(([sl,lb])=>{
+  const sEl=$(sl),lEl=$(lb);if(sEl)sEl.value=v;if(lEl)lEl.textContent=v+'%'})}
+function setCallVolume(val){ // سلايدر مستوى الصوت في المكالمة
+ let v=Math.max(0,Math.min(100,parseInt(val,10)||0));
+ if(!speakerOn){ // في الخصوصية: احفظ النسبة على الجهاز (لحد 35% عشان تفضل واطية)
+  v=Math.min(35,v);
+  try{localStorage.setItem('ac_call_volume',String(v))}catch(e){}}
+ else speakerVolume=v; // على مكبر الصوت: السلايدر يتحكم في علوّه مباشرة
+ syncVolumeUi();
+ allRemoteAudios().forEach(a=>applyGain(a,speakerOn))}
 async function routeAudioEl(a,on){
- if(!a)return;a.muted=false;applyGain(a,on);
+ if(!a)return;a.muted=true;applyGain(a,on);
  try{
   if(a.setSinkId&&navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices){
    const devs=await navigator.mediaDevices.enumerateDevices();
@@ -978,8 +1032,10 @@ function updateSpeakerUi(){
   o.setAttribute('aria-pressed',String(speakerOn))});
  const mode=speakerOn?'🔊 مكبر الصوت شغال — الصوت عالي على السماعة الخارجية'
   :'📞 وضع الخصوصية — سماعة الأذن (الصوت واطي)';
- ['speakerMode','gSpeakerMode'].forEach(id=>{const m=$(id);if(m)m.textContent=mode})}
+ ['speakerMode','gSpeakerMode'].forEach(id=>{const m=$(id);if(m)m.textContent=mode});
+ syncVolumeUi()}
 async function setSpeaker(on,quiet){
+ if(on)speakerVolume=100; // زرار مكبر الصوت = صوت كامل
  speakerOn=!!on;gSpeaker=speakerOn;updateSpeakerUi();
  if(ringbackOn&&ringbackGain){try{ringbackGain.gain.value=ringbackVolume()}catch(e){}}
  for(const a of allRemoteAudios())await routeAudioEl(a,speakerOn);
@@ -988,7 +1044,7 @@ async function setSpeaker(on,quiet){
    :'🔇 السماعة الخارجية مقفولة — خصوصية 📞 سماعة الأذن';
   if(gCall)gStatus(t);else status(t)}}
 function resetSpeakerForCall(){ // بداية كل مكالمة: الافتراضي خصوصية
- speakerOn=speakerDefaultOn();gSpeaker=speakerOn;updateSpeakerUi();
+ speakerVolume=100;speakerOn=speakerDefaultOn();gSpeaker=speakerOn;updateSpeakerUi();
  allRemoteAudios().forEach(a=>routeAudioEl(a,speakerOn))}
 // ---- 👨‍👩‍👧 الجروبات + 📞 المكالمة الجماعية (mesh لحد 6 مشاركين) ----
 window.__groups=[];let currentGroupId=null,gStream=null,gCall=null,incomingGroup=null;
@@ -1426,7 +1482,7 @@ function playRemote(){
  const rv=$('remoteVideo'),ra=$('remoteAudio');
  rv.muted=true; // video element muted so autoplay is allowed; sound comes via remoteAudio
  const p1=rv.play();if(p1&&p1.catch)p1.catch(function(){});
- routeAudioEl(ra,speakerOn);
+ ra.muted=true;routeAudioEl(ra,speakerOn);
  const p2=ra.play();
  if(p2&&p2.then)p2.then(function(){$('soundBox').classList.add('hidden')})
   .catch(function(){$('soundBox').classList.remove('hidden')});
@@ -1869,7 +1925,7 @@ setInterval(()=>{if(!document.hidden)fetch('/health?t='+Date.now(),{cache:'no-st
 
 
 // ---- 🟢 النشاط (presence): نشط الآن / غير نشط + آخر ظهور، محفوظ على الجهاز ----
-const APP_VERSION=34;
+const APP_VERSION=36;
 window.__presence={};
 try{window.__presence=JSON.parse(localStorage.getItem('ac_presence_cache')||'{}')}catch(e){}
 function savePresenceCache(){try{localStorage.setItem('ac_presence_cache',JSON.stringify(window.__presence))}catch(e){}}
@@ -4318,8 +4374,8 @@ app.get('/privacy',(req,res)=>{res.set('Cache-Control','public,max-age=3600');re
 app.get('/al-aila-alsaida.apk',(req,res)=>{const buf=Buffer.from(APK_B64,'base64');res.set('Cache-Control','no-store');res.set('Content-Type','application/vnd.android.package-archive');res.set('Content-Disposition','attachment; filename="al-aila-alsaida.apk"');res.set('Content-Length',buf.length);res.send(buf)});
 app.get('/.well-known/assetlinks.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/json').send(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.ahmedcalls.alsaida", "sha256_cert_fingerprints": ["47:84:30:86:6E:35:BF:04:81:8F:EC:6B:FC:45:83:B8:78:FB:61:1A:58:3B:FC:FF:AE:6E:62:0E:43:16:4A:DD"]}}]))});
 app.get('/manifest.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/manifest+json').send(JSON.stringify({name:'العائلة السعيدة',short_name:'العائلة السعيدة',id:'/',start_url:'/',scope:'/',display:'standalone',orientation:'portrait',lang:'ar',dir:'rtl',background_color:'#081426',theme_color:'#081426',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))});
-const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v34').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v34').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v36').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v36').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();
  const d=e.notification.data||{};let url=d.url||'/';
  const action=e.action||'';
@@ -4336,7 +4392,7 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(er
    vibrate:isCall?[600,200,600,200,800,200,600,200,800]:[300,120,300],
    actions:isCall?[{action:'answer',title:'✅ رد'},{action:'reject',title:'❌ رفض'}]:[],
    data:{url:d.url||'/',kind:d.kind||'',from:d.from||''}}))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v34').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v36').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
 `;
 app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-store');res.set('Service-Worker-Allowed','/');res.type('application/javascript').send(SW_JS)});
 function norm(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00966'))d=d.slice(5);else if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d}
@@ -4424,9 +4480,9 @@ const cleanPost=p=>({id:p.id,phone:p.phone,name:p.name,text:p.text,photo:p.photo
  authorPhoto:(profileExtra.get(p.phone)||{}).photo||'',
  likes:p.likes.slice(),comments:p.comments.map(c=>({id:c.id,phone:c.phone,name:c.name,text:c.text,ts:c.ts,edited:!!c.edited,reactions:c.reactions||{}}))});
 app.get('/health',(req,res)=>{res.set('Cache-Control','no-store');
- res.json({ok:true,app:'al-aila-alsaida',version:34,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
+ res.json({ok:true,app:'al-aila-alsaida',version:36,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
   uptime:Math.round(process.uptime()),db:dbReady?'postgres':'memory',
-  auth:{accounts:authAccounts.size,sms:smsConfigured(),email:emailConfigured()}})});
+  auth:{accounts:authAccounts.size,sms:smsConfigured(),whatsapp:whatsappConfigured(),email:emailConfigured(),channels:{sms:smsConfigured(),whatsapp:whatsappConfigured(),email:emailConfigured()}}});});
 
 // ---- الأصدقاء: طلب/قبول/رفض، محفوظة في ذاكرة الخادم زي المنشورات ----
 // الطلب بيتحفظ حتى لو الطرف التاني مش فاتح، وبيوصله أول ما يسجل دخوله،
@@ -4707,15 +4763,23 @@ function authRateOk(key){authFails.delete(key)}
 const smsConfigured=()=>!!((process.env.TWILIO_ACCOUNT_SID&&process.env.TWILIO_AUTH_TOKEN&&process.env.TWILIO_FROM)
  ||(process.env.SMS_API_URL&&process.env.SMS_API_KEY));
 const emailConfigured=()=>!!(process.env.SMTP_HOST&&process.env.SMTP_USER&&process.env.SMTP_PASS);
-function otpChannel(id,email){
- if(!/^e[0-9a-f]{20}$/.test(id)&&smsConfigured())return 'sms';
- if((email||'').includes('@')&&emailConfigured())return 'email';
- if(smsConfigured()&&!/^e[0-9a-f]{20}$/.test(id))return 'sms';
+const whatsappConfigured=()=>!!((process.env.TWILIO_ACCOUNT_SID&&process.env.TWILIO_AUTH_TOKEN&&process.env.TWILIO_WHATSAPP_FROM)
+ ||(process.env.WHATSAPP_TOKEN&&process.env.WHATSAPP_PHONE_ID));
+const authChannels=()=>({sms:smsConfigured(),whatsapp:whatsappConfigured(),email:emailConfigured()});
+const OTP_CH_AR={sms:'📱 رسالة نصية على الجوال',whatsapp:'💬 واتساب',email:'📧 الإيميل'};
+function otpChannel(id,email,choice){
+ const isPhone=!/^e[0-9a-f]{20}$/.test(id);
+ const avail={sms:isPhone&&smsConfigured(),whatsapp:isPhone&&whatsappConfigured(),
+  email:(email||'').includes('@')&&emailConfigured()};
+ if(['sms','whatsapp','email'].includes(choice))return avail[choice]?choice:'';
+ if(avail.sms)return 'sms';
+ if(avail.whatsapp)return 'whatsapp';
+ if(avail.email)return 'email';
  return ''}
-async function deliverOtp(id,email,code){
- const ch=otpChannel(id,email);
+async function deliverOtp(id,email,code,choice){
+ const ch=otpChannel(id,email,choice);
  const text='رمز مطابقة العائلة السعيدة: '+code+' — انسخه والصقه في البرنامج. ما تبعتوش لأي حد.';
- if(process.env.OTP_TEST_DELIVERY==='1')return {ok:true,channel:'test'};
+ if(process.env.OTP_TEST_DELIVERY==='1')return {ok:true,channel:ch||choice||'test'};
  if(ch==='sms'){
   try{
    if(process.env.TWILIO_ACCOUNT_SID){
@@ -4732,6 +4796,28 @@ async function deliverOtp(id,email,code){
     body:JSON.stringify({to:id,text})});
    return {ok:r.ok,channel:'sms'}}
   catch(e){return {ok:false,channel:'sms'}}}
+ if(ch==='whatsapp'){
+  try{const to=id.startsWith('+')?id:('+966'+id);
+   if(process.env.TWILIO_WHATSAPP_FROM){
+    let from=String(process.env.TWILIO_WHATSAPP_FROM);
+    if(!from.startsWith('whatsapp:'))from='whatsapp:'+(from.startsWith('+')?from:'+'+from.replace(/\D/g,''));
+    const body=new URLSearchParams({To:'whatsapp:'+to,From:from,Body:text});
+    const r=await fetch('https://api.twilio.com/2010-04-01/Accounts/'
+     +process.env.TWILIO_ACCOUNT_SID+'/Messages.json',{method:'POST',
+     headers:{Authorization:'Basic '+Buffer.from(process.env.TWILIO_ACCOUNT_SID
+      +':'+process.env.TWILIO_AUTH_TOKEN).toString('base64'),
+      'Content-Type':'application/x-www-form-urlencoded'},body});
+    return {ok:r.ok,channel:'whatsapp'}}
+   const r=await fetch('https://graph.facebook.com/v21.0/'
+    +process.env.WHATSAPP_PHONE_ID+'/messages',{method:'POST',
+    headers:{Authorization:'Bearer '+process.env.WHATSAPP_TOKEN,'Content-Type':'application/json'},
+    body:JSON.stringify({messaging_product:'whatsapp',to:to.replace('+',''),type:'template',
+     template:{name:process.env.WHATSAPP_TEMPLATE||'otp_code',
+      language:{code:process.env.WHATSAPP_TEMPLATE_LANG||'ar'},
+      components:[{type:'body',parameters:[{type:'text',text:code}]},
+       {type:'button',sub_type:'url',index:'0',parameters:[{type:'text',text:code}]}]}})});
+   return {ok:r.ok,channel:'whatsapp'}}
+  catch(e){return {ok:false,channel:'whatsapp'}}}
  if(ch==='email'){
   try{const nodemailer=require('nodemailer');
    const tr=nodemailer.createTransport({host:process.env.SMTP_HOST,
@@ -4743,25 +4829,28 @@ async function deliverOtp(id,email,code){
    return {ok:true,channel:'email'}}
   catch(e){return {ok:false,channel:'email'}}}
  return {ok:false,channel:''}}
-async function sendOtp(id,email,purpose){
+async function sendOtp(id,email,purpose,choice){
  const key=id+'|'+purpose,now=Date.now();
  const prev=otpStore.get(key);
  if(prev&&now-prev.sentAt<60000)
   return {ok:false,error:'استنى دقيقة قبل ما تطلب رمز جديد'};
- const ch=otpChannel(id,email);
+ const ch=otpChannel(id,email,choice);
  if(!ch&&process.env.OTP_TEST_DELIVERY!=='1')
-  return {ok:false,unavailable:true,
-   error:'خدمة الرسايل لسه ما اتوصلتش، فمش هنقدر نبعت رمز مطابقة دلوقتي'};
+  return {ok:false,unavailable:true,channels:authChannels(),
+   error:(OTP_CH_AR[choice]?('طريقة '+OTP_CH_AR[choice]+' لسه ما اتوصلتش')
+    :'خدمة الرسايل لسه ما اتوصلتش')+'، فمش هنقدر نبعت رمز مطابقة بيها دلوقتي. اختار طريقة مفعلة ✅'};
  const code=process.env.OTP_FIXED_CODE&&process.env.OTP_TEST_DELIVERY==='1'
   ?String(process.env.OTP_FIXED_CODE).slice(0,6)
   :String(authCrypto.randomInt(100000,1000000));
- const sent=await deliverOtp(id,email,code);
+ const sent=await deliverOtp(id,email,code,choice);
  if(!sent.ok)return {ok:false,error:'ما قدرناش نبعت رمز المطابقة، جرّب تاني'};
  otpStore.set(key,{hash:sha256(id+purpose+code),exp:now+OTP_MS,attempts:0,sentAt:now});
- return {ok:true,channel:sent.channel,
+ return {ok:true,channel:sent.channel,channels:authChannels(),
   message:sent.channel==='email'
    ?'بعتنا رمز من 6 أرقام على إيميلك. افتح الرسالة، انسخ الرمز، والصقه هنا عشان تأكد الدخول.'
-   :'بعتنا رمز من 6 أرقام برسالة على رقم جوالك. افتح الرسالة، انسخ الرمز، والصقه هنا عشان تأكد الدخول.'}}
+   :sent.channel==='whatsapp'
+   ?'بعتنا رمز من 6 أرقام على واتساب رقم جوالك. افتح واتساب، انسخ الرمز، والصقه هنا عشان تأكد الدخول.'
+   :'بعتنا رمز من 6 أرقام برسالة نصية على رقم جوالك. افتح الرسالة، انسخ الرمز، والصقه هنا عشان تأكد الدخول.'}}
 function checkOtp(id,purpose,code){
  const key=id+'|'+purpose;const o=otpStore.get(key);
  if(!o)return {ok:false,error:'اطلب رمز مطابقة جديد الأول'};
@@ -4804,17 +4893,17 @@ io.on('connection',socket=>{
      error:password?'كلمة السر مش صح، حاول تاني':'🔒 اكتب كلمة سر حسابك عشان تدخل'})}
    authRateOk(rateKey);
    if(acct.otpOnLogin&&!hasToken){
-    const sent=await sendOtp(phone,email||(profiles.get(phone)||{}).email,'login');
-    if(sent.ok)return cb&&cb({ok:false,needOtp:true,purpose:'login',message:sent.message});
+    const sent=await sendOtp(phone,email||(profiles.get(phone)||{}).email,'login',d&&d.otpChannel);
+    if(sent.ok)return cb&&cb({ok:false,needOtp:true,purpose:'login',message:sent.message,channel:sent.channel,channels:sent.channels});
     otpWarning=OTP_UNAVAILABLE_MSG}}
   else if(password){
    if(password.length<6)return cb&&cb({ok:false,needPassword:true,
     error:'كلمة السر لازم تكون 6 حروف أو أكتر'});
    // تسجيل جديد أو حساب قديم بيعمل كلمة سر: رمز مطابقة لو الخدمة متوصلّة
-   const sent=await sendOtp(phone,email,'register');
+   const sent=await sendOtp(phone,email,'register',d&&d.otpChannel);
    if(sent.ok){
     socket.data.pendingAuth={id:phone,name,email,searchable,passHash:hashPassword(password)};
-    return cb&&cb({ok:false,needOtp:true,purpose:'register',message:sent.message})}
+    return cb&&cb({ok:false,needOtp:true,purpose:'register',message:sent.message,channel:sent.channel,channels:sent.channels})}
    authAccounts.set(phone,{passHash:hashPassword(password),otpOnLogin:false,
     verified:false,ts:Date.now()});
    otpWarning=OTP_UNAVAILABLE_MSG}
@@ -4872,15 +4961,15 @@ io.on('connection',socket=>{
  socket.on('auth-request-otp',async (d,cb)=>{
   const ident=String((d&&d.identifier)||'').trim();
   const phone=ident.includes('@')?emailId(normEmail(ident)):norm(ident);
-  const email=ident.includes('@')?normEmail(ident):((profiles.get(phone)||{}).email||'');
+  const email=ident.includes('@')?normEmail(ident):(normEmail(d&&d.email)||((profiles.get(phone)||{}).email||''));
   const purpose=['login','register','reset'].includes(d&&d.purpose)?d.purpose:'login';
-  const sent=await sendOtp(phone,email,purpose);
+  const sent=await sendOtp(phone,email,purpose,d&&d.channel);
   cb&&cb(sent.ok?{ok:true,purpose,message:sent.message}:sent)});
  socket.on('auth-forgot',async (d,cb)=>{
   const ident=String((d&&d.identifier)||'').trim();
   const phone=ident.includes('@')?emailId(normEmail(ident)):norm(ident);
-  const email=ident.includes('@')?normEmail(ident):((profiles.get(phone)||{}).email||'');
-  const sent=await sendOtp(phone,email,'reset');
+  const email=ident.includes('@')?normEmail(ident):(normEmail(d&&d.email)||((profiles.get(phone)||{}).email||''));
+  const sent=await sendOtp(phone,email,'reset',d&&d.channel);
   cb&&cb(sent.ok?{ok:true,message:sent.message}:sent)});
  socket.on('auth-reset',(d,cb)=>{
   const ident=String((d&&d.identifier)||'').trim();
@@ -5571,4 +5660,4 @@ async function initDb(){
  }catch(e){console.error('DATABASE_URL failed, memory mode:',e.message);dbReady=false}}
 initDb();
 
-server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v34 ready'));
+server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v35 ready'));

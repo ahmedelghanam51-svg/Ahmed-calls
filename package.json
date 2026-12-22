@@ -1,6 +1,6 @@
 {
   "name": "al-aila-alsaida",
-  "version": "34.0.0",
+  "version": "36.0.0",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
