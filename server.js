@@ -29,7 +29,8 @@ h1{font-size:30px;margin:10px;color:#fff}.card{background:#10233fd9;border:1px s
 .topbar{max-width:520px;margin:0 auto}
 #search{background:#0d1f3c;border-color:#ffffff2e;color:#fff}
 .conv{display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto;background:#10233fd9;border:1px solid #ffffff1a;border-radius:16px;padding:12px 14px;cursor:pointer;text-align:right}
-.avatar{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:#16345f;border:2px solid #2b5ea7;color:#fff;font-size:23px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.avatar{position:relative;flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:#16345f;border:2px solid #2b5ea7;color:#fff;font-size:23px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pDot{position:absolute;bottom:-1px;inset-inline-end:-1px;width:15px;height:15px;border-radius:50%;border:3px solid #0a1830;background:#94a3b8;z-index:2}.pDot.on{background:#22c55e;box-shadow:0 0 8px #22c55e}
 .conv .mid{flex:1;min-width:0}.conv .nm{font-size:19px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .conv .pv{font-size:15px;color:#a9bedd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
 .conv .tm{font-size:13px;color:#7e97bd;flex:0 0 auto}
@@ -149,7 +150,7 @@ textarea{display:block;width:92%;margin:10px auto;padding:14px;font-size:18px;bo
 <div id="updateBanner" class="hidden" style="position:fixed;top:0;left:0;right:0;z-index:70;background:#178a5b;color:#fff;font-size:17px;font-weight:700;padding:12px 10px;text-align:center;cursor:pointer" onclick="applyUpdate()">في نسخة جديدة من البرنامج ✨ اضغط للتحديث</div>
 <div id="bootBox" class="card hidden"><h1>📞 العائلة السعيدة</h1>
 <div style="font-size:20px;margin:14px">جاري الدخول بحسابك المحفوظ...</div>
-<div style="color:#a9bedd">النسخة 25</div></div>
+<div style="color:#a9bedd">النسخة 27</div></div>
 <div id="registerBox" class="card"><h1>📞 العائلة السعيدة</h1>
 <input id="name" placeholder="اسمك">
 <input id="phone" placeholder="الإيميل أو رقم الجوال" autocomplete="username">
@@ -265,9 +266,10 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <div class="card"><div id="me" style="font-size:20px"></div>
 <div class="setLbl">✉️ إيميلي وظهوري في البحث</div>
 <input id="setEmail" inputmode="email" placeholder="إيميلك (اختياري)">
+<input id="setPhone" inputmode="tel" placeholder="رقم جوالك (اختياري — لو سجلت بالإيميل، عشان أصحابك يوصلوا لك برقمك)">
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setSearchable" checked style="width:22px;height:22px;margin:0"> ظهوري في بحث الأصدقاء بالاسم أو بالإيميل</label>
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setShowPresence" checked style="width:22px;height:22px;margin:0" onchange="saveShowPresence()"> إظهار نشاطي لأصدقائي (نشط الآن / آخر ظهور)</label>
-<button class="green" onclick="saveProfile()">حفظ الإيميل والظهور</button>
+<button class="green" onclick="saveProfile()">حفظ الإيميل والجوال والظهور</button>
 <div class="setLbl">🔔 إشعارات الاتصال</div>
 <div style="color:#a9bedd;margin:6px">فعّلها عشان توصلك رنة وإشعار بالمكالمة أو الرسالة لو البرنامج في الخلفية. لو البرنامج مقفول خالص أو الجوال مقفل، الرنة الحقيقية محتاجة نسخة متجر بإشعارات دفع لاحقاً.</div>
 <button class="green" onclick="enableCallNotifications()">🔔 تفعيل إشعارات الاتصال</button>
@@ -283,7 +285,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 <label style="display:flex;gap:8px;align-items:center;margin:10px 4px;color:#dbe7fa;font-size:17px"><input type="checkbox" id="setOtpLogin" style="width:22px;height:22px;margin:0" onchange="saveOtpLogin()"> 📱 رمز مطابقة عند تسجيل الدخول من جهاز جديد</label>
 <div style="color:#a9bedd;margin:6px">الرمز بيتبعت برسالة على رقم جوالك (أو إيميلك) وتنسخه وتلصقه هنا. لو خدمة الرسايل لسه ما اتوصلتش، الدخول بيكمل بكلمة السر بس مع تنبيه.</div>
 <div class="setLbl">🎨 سمة الدردشة</div><div class="themes" id="themeRow"></div>
-<div style="margin:12px;color:#a9bedd">النسخة 25</div>
+<div style="margin:12px;color:#a9bedd">النسخة 27</div>
 <button class="gray" onclick="logout()">تسجيل بحساب تاني</button></div>
 </div>
 
@@ -362,7 +364,7 @@ document.getElementById('bootBox').classList.remove('hidden')}}catch(e){}})();</
 </div></div>
 
 <div id="status">سجّل اسمك والإيميل أو رقم جوالك</div>
-<div id="ver">النسخة 25</div>
+<div id="ver">النسخة 27</div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 <script src="__SIO_SRC__"></script><script>
 const ICE_SERVERS=__ICE_SERVERS__;
@@ -416,12 +418,13 @@ function normId(v){v=(''+(v||'')).trim();if(/^e[0-9a-f]{20}$/.test(v))return v;
  if(v.includes('@'))return v.toLowerCase();return norm(v)}
 function validId(v){v=(''+(v||'')).trim();return isEmail(v)||norm(v).length>=9}
 function idLabel(ph){return /^e[0-9a-f]{20}$/.test(''+ph)?'':ph}
-let myEmail='',mySearchable=true;
+let myEmail='',mySearchable=true,myAltPhone='';
+try{myAltPhone=localStorage.getItem('ac_alt_phone')||''}catch(e){}
 try{myEmail=localStorage.getItem('ac_email')||'';
  mySearchable=localStorage.getItem('ac_searchable')!=='0'}catch(e){}
 function persistProfile(){try{localStorage.setItem('ac_email',myEmail);
  localStorage.setItem('ac_searchable',mySearchable?'1':'0')}catch(e){}
- const se=$('setEmail'),ss=$('setSearchable'),re=$('email'),rs=$('searchable');
+ const se=$('setEmail'),ss=$('setSearchable'),re=$('email'),rs=$('searchable'),sp2=$('setPhone');if(sp2)sp2.value=myAltPhone;
  const sp=$('setShowPresence');if(sp)try{sp.checked=localStorage.getItem('ac_show_presence')!=='0'}catch(e){}
  if(se)se.value=myEmail;if(ss)ss.checked=mySearchable;
  if(re&&!re.value)re.value=myEmail;if(rs)rs.checked=mySearchable}
@@ -456,7 +459,7 @@ function doLogin(name,phone,auto,password){persistId(name,phone);myPhone=phone;
  if(loginBusy||loggedIn)return;
  if(!s.connected){scheduleLoginRetry();return}
  loginBusy=true;
- s.timeout(15000).emit('login',{name,identifier:phone,phone,email:myEmail,searchable:mySearchable,password:password||'',token:sessionToken(),auto:!!auto},(err,r)=>{loginBusy=false;
+ s.timeout(15000).emit('login',{name,identifier:phone,phone,email:myEmail,altPhone:myAltPhone,searchable:mySearchable,password:password||'',token:sessionToken(),auto:!!auto},(err,r)=>{loginBusy=false;
   const cur=savedId();
   if(cur&&cur.phone!==phone){loggedIn=false;doLogin(cur.name,cur.phone,true);return}
   if(!err&&r&&r.ok){loggedIn=true;myPhone=r.id||r.phone;
@@ -492,12 +495,13 @@ function login(){const name=$('name').value.trim(),phone=normId($('phone').value
  myEmail=isEmail(phone)?phone:em;mySearchable=$('searchable').checked;persistProfile();
  pendingPassword=pw;loggedIn=false;window.__needPassword=false;doLogin(name,phone,false,pw)}
 async function saveProfile(){const em=$('setEmail').value.trim().toLowerCase();
+ myAltPhone=norm($('setPhone')?$('setPhone').value:'');try{localStorage.setItem('ac_alt_phone',myAltPhone)}catch(e){}
  if(em&&!isEmail(em)){status('اكتب الإيميل صح أو سيبه فاضي');return}
  myEmail=em;mySearchable=$('setSearchable').checked;persistProfile();
  const id=savedId();if(id)persistId(id.name,id.phone);
  status('جارٍ حفظ الإيميل والظهور...');
  if(!await ensureReady(60000)){status('اتحفظ على جهازك، وهيتحدث على الخادم أول ما الاتصال يرجع');return}
- s.timeout(15000).emit('profile-update',{email:myEmail,searchable:mySearchable},(err,r)=>{
+ s.timeout(15000).emit('profile-update',{email:myEmail,altPhone:myAltPhone,searchable:mySearchable},(err,r)=>{
   if(!err&&r&&r.ok){myEmail=r.profile.email;mySearchable=r.profile.searchable!==false;
    persistProfile();status('اتحفظ ✅ أصحابك يقدروا يلاقوك بالاسم أو بالإيميل')}
   else status((r&&r.error)||'ما اتحفظش، جرّب تاني')})}
@@ -599,6 +603,9 @@ function fmtTime(ts){if(!ts)return'';const d=new Date(ts),n=new Date();
 function rowEl(name,phone,preview,ts,del){
  const d=document.createElement('div');d.className='conv';
  const av=document.createElement('div');av.className='avatar';av.textContent=(name||phone||'؟').trim().charAt(0)||'؟';
+ if(phone){const pr=(window.__presence||{})[phone]||{};
+  const dot=document.createElement('span');dot.className='pDot'+(pr.online?' on':'');
+  dot.title=pr.online?'🟢 نشط الآن':'⚪ غير نشط';av.appendChild(dot)}
  const mid=document.createElement('div');mid.className='mid';
  const nm=document.createElement('div');nm.className='nm';nm.textContent=name||phone;
  const pv=document.createElement('div');pv.className='pv';pv.textContent=preview||phone;
@@ -615,9 +622,13 @@ function renderConvs(){
  const map=new Map();
  contacts().forEach(c=>map.set(c.phone,{name:c.name,phone:c.phone,preview:'',ts:0}));
  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
-  if(k&&k.startsWith('ac_chat_')){const ph=k.slice(8),h=chatHist(ph),last=h[h.length-1];
+  if(k&&k.startsWith('ac_chat_')){const ph=k.slice(8);
+   const dm=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ac_deleted_me')||'[]'))}catch(e){return new Set()}})();
+   const h=chatHist(ph).filter(m=>!(m.id&&dm.has(m.id))),last=h[h.length-1];
    const cur=map.get(ph)||{name:contactName(ph),phone:ph,preview:'',ts:0};
-   if(last){cur.preview=(last.me?'أنت: ':'')+previewText(last.text);cur.ts=last.ts||0}
+   if(last){const mx=(()=>{try{return JSON.parse(localStorage.getItem('ac_msgx')||'{}')}catch(e){return{}}})();
+    cur.preview=(last.id&&mx[last.id]&&mx[last.id].deleted)?'🚫 تم حذف هذه الرسالة'
+     :(last.me?'أنت: ':'')+previewText(last.text);cur.ts=last.ts||0}
    map.set(ph,cur)}}
  missedList().forEach(m=>{if(!m.from)return;
   const cur=map.get(m.from)||{name:contactName(m.from)||m.name||'',phone:m.from,preview:'',ts:0};
@@ -637,27 +648,45 @@ function friendRow(name,phone,sub,btns){
    btn.textContent=b.label;btn.onclick=()=>b.fn();bar.appendChild(btn)});
   wrap.appendChild(bar)}
  return wrap}
+function allMyPeople(){
+ // v27 👥 كل الأصدقاء: أصدقاء + محفوظين على الجهاز + أصحاب الدردشات + مكالمات فائتة
+ const map=new Map();
+ const add=(id,name,online,lastSeen)=>{id=normId(id);if(!id||id===myPhone)return;
+  if(!isEmail(id)&&!/^e[0-9a-f]{20}$/.test(id)&&norm(id).length<9)return;
+  const cur=map.get(id)||{phone:id,name:'',online:undefined,lastSeen:undefined};
+  if(name&&!cur.name)cur.name=name;
+  if(online!==undefined)cur.online=online;
+  if(lastSeen!==undefined)cur.lastSeen=lastSeen;
+  map.set(id,cur)};
+ (window.__friends||[]).forEach(f=>add(f.phone,f.name,f.online,f.lastSeen));
+ contacts().forEach(c=>add(c.phone,c.name));
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+  if(k&&k.startsWith('ac_chat_'))add(k.slice(8),contactName(k.slice(8)))}}catch(e){}
+ try{missedList().forEach(m=>add(m.from,m.name))}catch(e){}
+ const pending=new Set([...(window.__incomingReqs||[]),...(window.__sentReqs||[])].map(r=>r.phone));
+ return [...map.values()].filter(c=>!pending.has(c.phone)).map(c=>{
+  const pr=(window.__presence||{})[c.phone]||{};
+  return {...c,name:c.name||c.phone,
+   online:c.online!==undefined?c.online:!!pr.online,
+   lastSeen:c.lastSeen!==undefined?c.lastSeen:(pr.lastSeen||0)}})
+  .sort((a,b)=>(b.online-a.online)||((b.lastSeen||0)-(a.lastSeen||0))||a.name.localeCompare(b.name,'ar'))}
 function renderContacts(){
  const q=($('search').value||'').trim();
- const fr=(window.__friends||[]).filter(c=>!q||(c.name+' '+c.phone).includes(q));
+ const all=allMyPeople().filter(c=>!q||(c.name+' '+c.phone).includes(q));
  const box=$('contactsList');box.innerHTML='';
- const friendPhones=new Set((window.__friends||[]).map(f=>f.phone));
- const saved=contacts().filter(c=>!friendPhones.has(c.phone)&&(!q||(c.name+' '+c.phone).includes(q)));
- if(!fr.length&&!saved.length){const e=document.createElement('div');e.className='empty';
+ if(!all.length){const e=document.createElement('div');e.className='empty';
   e.textContent='لسه مفيش أصدقاء: دوّر على صديقك بالاسم أو بالإيميل فوق 👆';box.appendChild(e)}
- fr.forEach(c=>box.appendChild(friendRow(c.name,c.phone,presenceText(c.phone,c.online,c.lastSeen)+' — صديق ✅ '+idLabel(c.phone),[
+ // النشطين الأول 🟢 وبعدهم غير النشطين ⚪ — المحفوظ على الجهاز صديق، من غير طلب صداقة
+ all.forEach(c=>box.appendChild(friendRow(c.name,c.phone,presenceText(c.phone,c.online,c.lastSeen)+' — صديق ✅ '+idLabel(c.phone),[
   {label:'💬 دردشة',cls:'green',fn:()=>openChat(c.phone)},
   {label:'📞 صوت',cls:'blue',fn:()=>callFriend(c.phone,false)},
   {label:'🎥 فيديو',cls:'blue',fn:()=>callFriend(c.phone,true)}])));
- saved.forEach(c=>box.appendChild(friendRow(c.name,c.phone,'محفوظ على جهازك — ابعت له طلب صداقة',[
-  {label:'➕ طلب صداقة',cls:'green',fn:()=>sendFriendRequestTo({to:c.phone,name:c.name})},
-  {label:'💬 دردشة',cls:'gray',fn:()=>openChat(c.phone)}])));
  // طلبات واردة: قبول / رفض
  const rb=$('friendRequests');rb.innerHTML='';
  const inc=window.__incomingReqs||[];
  if(!inc.length){const e=document.createElement('div');e.className='empty';
   e.textContent='مفيش طلبات واردة دلوقتي';rb.appendChild(e)}
- inc.forEach(r=>rb.appendChild(friendRow(r.name,r.phone,'عايز يضيفك صديق 🤝 '+idLabel(r.phone),[
+ inc.forEach(r=>rb.appendChild(friendRow(r.name,r.phone,presenceText(r.phone)+' — عايز يضيفك صديق 🤝 '+idLabel(r.phone),[
   {label:'✅ قبول',cls:'green',fn:()=>respondFriend(r.phone,true)},
   {label:'❌ رفض',cls:'red',fn:()=>respondFriend(r.phone,false)}])));
  // طلبات مرسلة: بانتظار القبول + إلغاء
@@ -665,7 +694,7 @@ function renderContacts(){
  const sent=window.__sentReqs||[];
  if(!sent.length){const e=document.createElement('div');e.className='empty';
   e.textContent='مفيش طلبات مستنية القبول';sb.appendChild(e)}
- sent.forEach(r=>sb.appendChild(friendRow(r.name,r.phone,'⏳ بانتظار القبول '+idLabel(r.phone),[
+ sent.forEach(r=>sb.appendChild(friendRow(r.name,r.phone,presenceText(r.phone)+' — ⏳ بانتظار القبول '+idLabel(r.phone),[
   {label:'إلغاء الطلب',cls:'gray',fn:()=>cancelFriend(r.phone)}])));
  const badge=$('friendBadge');
  if(badge){badge.textContent=inc.length?String(inc.length):'';
@@ -909,7 +938,11 @@ function openGroup(id){currentGroupId=id;const g=curGroup();if(!g){loadGroups();
  renderGroup();status('')}
 function closeGroup(){$('groupEmojiPanel').classList.add('hidden');$('groupStickerPanel').classList.add('hidden');switchTab('Chats')}
 function groupBubble(m){const me=m.from===myPhone;
+ if(m.id&&window.__deletedMe&&window.__deletedMe.has(m.id))return;
  const d=document.createElement('div');d.className='msg '+(me?'me':'them');
+ if(m.deleted||(m.id&&window.__msgX&&window.__msgX[m.id]&&window.__msgX[m.id].deleted)){
+  d.textContent='🚫 تم حذف هذه الرسالة';if(m.id)d.dataset.mid=m.id;
+  $('groupChat').appendChild(d);$('groupChat').scrollTop=1e9;return}
  const sn=document.createElement('span');sn.className='sender';
  sn.textContent=me?'أنت':(m.name||'عضو');d.appendChild(sn);
  const st=stickerOf(m.text);
@@ -922,6 +955,10 @@ function groupBubble(m){const me=m.from===myPhone;
  if(me){const rc=document.createElement('span');rc.className='receipt';
   rc.textContent=groupReceiptText(m);
   if(groupAllSeen(m))rc.classList.add('read');d.appendChild(rc)}
+ d.onclick=()=>{if(window.msgMenu)msgMenu(m.id,me,m.text,currentGroupId)};
+ d.oncontextmenu=e=>{e.preventDefault();if(window.msgMenu)msgMenu(m.id,me,m.text,currentGroupId)};
+ let lpT=null;d.addEventListener('touchstart',()=>{lpT=setTimeout(()=>{if(window.msgMenu)msgMenu(m.id,me,m.text,currentGroupId)},600)},{passive:true});
+ d.addEventListener('touchend',()=>clearTimeout(lpT));d.addEventListener('touchmove',()=>clearTimeout(lpT));
  $('groupChat').appendChild(d);$('groupChat').scrollTop=1e9}
 function groupAllSeen(m){const g=curGroup();if(!g)return false;
  const others=g.members.filter(x=>x.id!==myPhone);
@@ -1586,7 +1623,7 @@ setInterval(()=>{if(!document.hidden)fetch('/health?t='+Date.now(),{cache:'no-st
 
 
 // ---- 🟢 النشاط (presence): نشط الآن / غير نشط + آخر ظهور، محفوظ على الجهاز ----
-const APP_VERSION=25;
+const APP_VERSION=27;
 window.__presence={};
 try{window.__presence=JSON.parse(localStorage.getItem('ac_presence_cache')||'{}')}catch(e){}
 function savePresenceCache(){try{localStorage.setItem('ac_presence_cache',JSON.stringify(window.__presence))}catch(e){}}
@@ -1630,11 +1667,24 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkForUp
 // ---- 🔁 استرجاع الأصدقاء والجروبات من الجهاز بعد أي تحديث/إعادة تشغيل للخادم ----
 // الخادم ذاكرته بتتمسح مع كل نسخة جديدة، فالجهاز هو اللي بيحفظ: أول ما تدخل
 // بنبعت الأصدقاء والطلبات والجروبات المحفوظة، والخادم يرجع يربطهم لوحده —
-// من غير ما تضيف صديقك تاني ولا يقولك «لسه ما سجلش».
+// من غير ما تضيف صديقك تاني ولا أي رسالة حظر.
 function cachedGroupsMeta(){try{return JSON.parse(localStorage.getItem('ac_groups_cache')||'[]')}catch(e){return[]}}
+function deviceKnownPeople(){
+ // كل اللي الجهاز يعرفهم: أصدقاء + جهات اتصال + أصحاب الدردشات + مكالمات فائتة
+ const map=new Map();
+ const add=(id,name)=>{id=normId(id);if(!id||id===myPhone)return;
+  if(!isEmail(id)&&!/^e[0-9a-f]{20}$/.test(id)&&norm(id).length<9)return;
+  const cur=map.get(id);if(!cur||(!cur.name&&name))map.set(id,{phone:id,name:name||(cur&&cur.name)||''})};
+ (window.__friends||[]).forEach(f=>add(f.phone,f.name));
+ contacts().forEach(c=>add(c.phone,c.name));
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+  if(k&&k.startsWith('ac_chat_'))add(k.slice(8),contactName(k.slice(8)))}}catch(e){}
+ try{missedList().forEach(m=>add(m.from,m.name))}catch(e){}
+ return [...map.values()].slice(0,500)}
 function syncRestore(){
  if(!s.connected||!loggedIn)return;
  const payload={friends:(window.__friends||[]).map(f=>({phone:f.phone,name:f.name})),
+  known:deviceKnownPeople(),
   sent:(window.__sentReqs||[]).map(r=>({phone:r.phone,name:r.name})),
   incoming:(window.__incomingReqs||[]).map(r=>({phone:r.phone,name:r.name})),
   groups:cachedGroupsMeta(),showPresence:myShowPresence};
@@ -1875,6 +1925,10 @@ document.head.appendChild(css);
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 window.__msgX=lsGet('ac_msgx',{}); // id -> {photo,voice,voiceDur,replyTo,reactions,edited,deleted,ts}
+// v27 🗑️ حذف لدي: قائمة محلية على الجهاز بس، الطرف التاني ما يتأثرش
+window.__deletedMe=new Set(lsGet('ac_deleted_me',[]));
+function saveDeletedMe(){lsSet('ac_deleted_me',[...window.__deletedMe].slice(-2000))}
+function isDeletedMe(id){return !!(id&&window.__deletedMe.has(id))}
 function saveMsgX(){const ks=Object.keys(window.__msgX);if(ks.length>400)ks.slice(0,ks.length-400).forEach(k=>delete window.__msgX[k]);lsSet('ac_msgx',window.__msgX)}
 window.__pinned=new Set(lsGet('ac_pinned',[]));window.__muted=new Set(lsGet('ac_muted',[]));window.__archived=new Set(lsGet('ac_archived',[]));
 window.__photoMap=lsGet('ac_photomap',{});
@@ -1888,7 +1942,8 @@ const _bubble=bubble;
 bubble=function(text,me,id,receipt){_bubble(text,me,id,receipt);
  const chat=$('chat');const d=chat.lastElementChild;if(!d)return;
  const x=(id&&window.__msgX[id])||{};
- if(x.deleted){d.innerHTML='🚫 اتحذفت الرسالة';return}
+ if(isDeletedMe(id)){d.remove();return}
+ if(x.deleted){d.innerHTML='🚫 تم حذف هذه الرسالة';return}
  if(x.replyTo){const q=document.createElement('div');q.className='quoteBox';
   q.textContent='↩️ '+(x.replyTo.name||'')+': '+String(x.replyTo.text||'').slice(0,80);d.prepend(q)}
  if(x.photo){const im=document.createElement('img');im.className='chatPhoto';im.src=x.photo;d.appendChild(im)}
@@ -1900,7 +1955,10 @@ bubble=function(text,me,id,receipt){_bubble(text,me,id,receipt);
  d.appendChild(tm);
  if(x.reactions&&Object.keys(x.reactions).length){const r=document.createElement('div');r.className='reacts';
   r.textContent=Object.values(x.reactions).join('');d.appendChild(r)}
- d.onclick=e=>{if(e.target.tagName==='AUDIO')return;showReactBar(d,id,me,text)}};
+ d.onclick=e=>{if(e.target.tagName==='AUDIO')return;showReactBar(d,id,me,text)};
+ d.oncontextmenu=e=>{e.preventDefault();msgMenu(id,me,text)};
+ let lpT=null;d.addEventListener('touchstart',()=>{lpT=setTimeout(()=>msgMenu(id,me,text),600)},{passive:true});
+ d.addEventListener('touchend',()=>clearTimeout(lpT));d.addEventListener('touchmove',()=>clearTimeout(lpT))};
 function showReactBar(d,id,me,text){
  document.querySelectorAll('.reactBar').forEach(x=>x.remove());
  const bar=document.createElement('div');bar.className='reactBar';
@@ -1921,9 +1979,11 @@ s.on('msg-edited',d=>{window.__msgX[d.id]=Object.assign({},window.__msgX[d.id],{
  const a=chatHist(peerPhone);a.forEach(m=>{if(m.id===d.id)m.text=d.text});
  localStorage.setItem('ac_chat_'+peerPhone,JSON.stringify(a));if(!$('chatView').classList.contains('hidden'))loadChat()});
 s.on('msg-deleted',d=>{window.__msgX[d.id]=Object.assign({},window.__msgX[d.id],{deleted:true});saveMsgX();
- document.querySelectorAll('[data-mid="'+CSS.escape(d.id)+'"]').forEach(el=>{el.innerHTML='🚫 اتحذفت الرسالة'})});
+ (window.__groups||[]).forEach(g=>(g.messages||[]).forEach(m=>{if(m.id===d.id){m.deleted=true;m.text='🚫 تم حذف هذه الرسالة'}}));
+ document.querySelectorAll('[data-mid="'+CSS.escape(d.id)+'"]').forEach(el=>{el.innerHTML='🚫 تم حذف هذه الرسالة'});
+ renderConvs()});
 let replyTo=null;
-function msgMenu(id,me,text){
+window.msgMenu=function(id,me,text,groupId){
  const b=modal24('<h3 style="margin:4px">الرسالة</h3>');
  const mk=(label,fn,cls)=>{const btn=document.createElement('button');btn.textContent=label;
   btn.style.background=cls||'#1c355c';btn.style.color='#fff';btn.onclick=()=>{closeModal24();fn()};b.appendChild(btn)};
@@ -1935,10 +1995,32 @@ function msgMenu(id,me,text){
     a.forEach(m=>{if(m.id===id)m.text=nt});localStorage.setItem('ac_chat_'+peerPhone,JSON.stringify(a));
     window.__msgX[id]=Object.assign({},window.__msgX[id],{edited:true});saveMsgX();loadChat()}
     else status((r&&r.error)||'ما اتعدلتش')})});
-  mk('🗑️ حذف للكل',()=>{if(!confirm('تحذف الرسالة عند الكل؟'))return;
-   s.emit('msg-delete',{id},r=>{if(r&&r.ok){window.__msgX[id]=Object.assign({},window.__msgX[id],{deleted:true});
-    saveMsgX();document.querySelectorAll('[data-mid="'+CSS.escape(id)+'"]').forEach(el=>{el.innerHTML='🚫 اتحذفت الرسالة'})}
-    else status((r&&r.error)||'ما اتحذفتش')})},'#b91c1c')}
+  }
+ mk('🗑️ حذف الرسالة',()=>deleteMsgDialog(id,me,text,groupId),'#b91c1c');
+ mk('إلغاء',()=>{},'#334155')};
+// v27 🗑️ حذف لدي / حذف لدى الجميع — تأكيد واضح بالخيارين
+function deleteForMe(id){
+ if(!id)return;window.__deletedMe.add(id);saveDeletedMe();
+ document.querySelectorAll('[data-mid="'+CSS.escape(id)+'"]').forEach(el=>el.remove());
+ renderConvs();status('اتحذفت من عندك بس 🗑️ حذف لدي')}
+function deleteForEveryone(id,groupId){
+ s.emit('msg-delete',{id,groupId:groupId||null,to:groupId?null:peerPhone},r=>{
+  if(r&&r.ok){window.__msgX[id]=Object.assign({},window.__msgX[id],{deleted:true});saveMsgX();
+   (window.__groups||[]).forEach(g=>(g.messages||[]).forEach(m=>{if(m.id===id){m.deleted=true;m.text='🚫 تم حذف هذه الرسالة'}}));
+   document.querySelectorAll('[data-mid="'+CSS.escape(id)+'"]').forEach(el=>{el.innerHTML='🚫 تم حذف هذه الرسالة'});
+   renderConvs();status('اتحذفت عند الكل 🗑️ حذف لدى الجميع')}
+  else status((r&&r.error)||'ما اتحذفتش')})}
+function deleteMsgDialog(id,me,text,groupId){
+ const b=modal24('<h3 style="margin:4px">🗑️ حذف الرسالة</h3>'+
+  '<p style="color:#cbd5e1;line-height:1.7">اختار نوع الحذف:<br>'+
+  '🗑️ <b>حذف لدي</b>: تختفي من جهازك إنت بس، وتفضل عند الطرف التاني.<br>'+
+  (me?'🗑️ <b>حذف لدى الجميع</b>: تتحذف عندك وعنده (وفي الجروب عند الكل) ويظهر مكانها «تم حذف هذه الرسالة».'
+     :'حذف لدى الجميع لرسايلك إنت بس.')+'</p>');
+ const mk=(label,fn,cls)=>{const btn=document.createElement('button');btn.textContent=label;
+  btn.style.background=cls;btn.style.color='#fff';
+  btn.onclick=()=>{closeModal24();fn()};b.appendChild(btn)};
+ mk('🗑️ حذف لدي',()=>deleteForMe(id),'#7c2d12');
+ if(me)mk('🗑️ حذف لدى الجميع',()=>deleteForEveryone(id,groupId),'#b91c1c');
  mk('إلغاء',()=>{},'#334155')}
 function forwardMsg(text,id){
  const b=modal24('<h3 style="margin:4px">حوّل إلى</h3>');
@@ -2018,7 +2100,7 @@ s.on('typing',d=>{if(d.from===peerPhone&&!$('chatView').classList.contains('hidd
 // ---- فواصل التاريخ في الدردشة ----
 const _loadChat=loadChat;
 loadChat=function(){_loadChat();
- const chat=$('chat');const hist=chatHist(peerPhone);const msgs=chat.querySelectorAll('.msg');
+ const chat=$('chat');const hist=chatHist(peerPhone).filter(m=>!isDeletedMe(m.id));const msgs=chat.querySelectorAll('.msg');
  let lastDay='';
  msgs.forEach((el,i)=>{const m=hist[i];if(!m||!m.ts)return;
   const day=new Date(m.ts).toDateString();
@@ -3904,8 +3986,8 @@ app.get('/privacy',(req,res)=>{res.set('Cache-Control','public,max-age=3600');re
 app.get('/al-aila-alsaida.apk',(req,res)=>{const buf=Buffer.from(APK_B64,'base64');res.set('Cache-Control','no-store');res.set('Content-Type','application/vnd.android.package-archive');res.set('Content-Disposition','attachment; filename="al-aila-alsaida.apk"');res.set('Content-Length',buf.length);res.send(buf)});
 app.get('/.well-known/assetlinks.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/json').send(JSON.stringify([{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.ahmedcalls.alsaida", "sha256_cert_fingerprints": ["47:84:30:86:6E:35:BF:04:81:8F:EC:6B:FC:45:83:B8:78:FB:61:1A:58:3B:FC:FF:AE:6E:62:0E:43:16:4A:DD"]}}]))});
 app.get('/manifest.json',(req,res)=>{res.set('Cache-Control','public,max-age=3600');res.type('application/manifest+json').send(JSON.stringify({name:'العائلة السعيدة',short_name:'العائلة السعيدة',id:'/',start_url:'/',scope:'/',display:'standalone',orientation:'portrait',lang:'ar',dir:'rtl',background_color:'#081426',theme_color:'#081426',icons:[{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}))});
-const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v25').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v25').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const SW_JS=`self.addEventListener('install',e=>{e.waitUntil(caches.open('al-aila-v27').then(c=>c.addAll(['/icon-192.png','/icon-512.png','/icon-maskable-512.png','/manifest.json'])).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='al-aila-v27').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('notificationclick',e=>{e.notification.close();
  const url=(e.notification.data&&e.notification.data.url)||'/';
  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
@@ -3918,7 +4000,7 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(er
    tag:d.tag||'al-aila-push',renotify:true,requireInteraction:isCall,
    vibrate:isCall?[500,200,500,200,700,200,500]:[300,120,300],
    data:{url:d.url||'/',kind:d.kind||'',from:d.from||''}}))});
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v25').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.pathname.startsWith('/socket.io/'))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/\\.(png|json)$/.test(u.pathname)){const cp=r.clone();caches.open('al-aila-v27').then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request)))});
 `;
 app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-store');res.set('Service-Worker-Allowed','/');res.type('application/javascript').send(SW_JS)});
 function norm(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00966'))d=d.slice(5);else if(d.startsWith('966'))d=d.slice(3);if(d.startsWith('0'))d=d.slice(1);return d}
@@ -3934,6 +4016,24 @@ function resolveId(v){v=String(v||'').trim();
  return norm(v)}
 const profiles=new Map(); // accountId -> {uid,name,email,searchable,ts}
 const uidIndex=new Map(); // uid -> accountId
+// 🔗 v26 خريطة الأسماء المستعارة: نفس الشخص ممكن يتوصل له برقم جواله
+// (بأي صيغة +966/05) أو إيميله أو معرفه الداخلي — كلهم بيوصلوا لحسابه.
+const aliasIndex=new Map(); // aliasId -> accountId
+function registerAlias(alias,account){
+ if(!alias||!account)return;
+ const a=resolveId(alias);if(a)aliasIndex.set(a,account);
+ aliasIndex.set(account,account)}
+function canonicalId(v){
+ if(v&&uidIndex.has(String(v).trim()))return uidIndex.get(String(v).trim());
+ const id=resolveId(v);if(!id)return '';
+ return aliasIndex.get(id)||id}
+function aliasesOf(account){
+ const out=new Set([account]);
+ for(const [a,acc] of aliasIndex)if(acc===account)out.add(a);
+ const prof=profiles.get(account);
+ if(prof){if(prof.uid)out.add(prof.uid);
+  if(prof.email)out.add(emailId(prof.email))}
+ return [...out]}
 function normSearch(v){return String(v||'').toLowerCase()
  .replace(/[\u064B-\u0652\u0640]/g,'')
  .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
@@ -3946,7 +4046,8 @@ function upsertProfile(id,name,email,searchable,showPresence){
   searchable:searchable!==undefined?!!searchable:(old?old.searchable:true),
   showPresence:showPresence!==undefined?!!showPresence:(old?old.showPresence!==false:true),
   ts:Date.now()};
- profiles.set(id,prof);uidIndex.set(uid,id);return prof}
+ profiles.set(id,prof);uidIndex.set(uid,id);registerAlias(id,id);
+ if(prof.email)registerAlias(emailId(prof.email),id);return prof}
 
 // ---- المنشورات: محفوظة في ذاكرة الخادم (Render المجاني ملفاته مؤقتة) ----
 // يعني المنشورات بتفضل طول ما الخادم شغال، ولو الخادم نام وصحي أو اتنشرت نسخة
@@ -3987,7 +4088,7 @@ const cleanPost=p=>({id:p.id,phone:p.phone,name:p.name,text:p.text,photo:p.photo
  authorPhoto:(profileExtra.get(p.phone)||{}).photo||'',
  likes:p.likes.slice(),comments:p.comments.map(c=>({id:c.id,phone:c.phone,name:c.name,text:c.text,ts:c.ts,edited:!!c.edited,reactions:c.reactions||{}}))});
 app.get('/health',(req,res)=>{res.set('Cache-Control','no-store');
- res.json({ok:true,app:'al-aila-alsaida',version:25,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
+ res.json({ok:true,app:'al-aila-alsaida',version:27,users:users.size,profiles:profiles.size,friendRequests:friendReqs.size,posts:posts.length,groups:groups.size,pushSubs:[...pushSubs.values()].reduce((a,m)=>a+m.size,0),vapid:vapidFromEnv?'env':'generated',queued:[...offlineQueue.values()].reduce((a,q)=>a+q.length,0),missedCalls:[...missedCalls.values()].reduce((a,q)=>a+q.length,0),
   uptime:Math.round(process.uptime()),db:dbReady?'postgres':'memory',
   auth:{accounts:authAccounts.size,sms:smsConfigured(),email:emailConfigured()}})});
 
@@ -4006,9 +4107,15 @@ const restoredKnown=new Set(); // أصدقاء رجعوا من أجهزة أصح
 function presenceOf(id){const prof=profiles.get(id);
  const hidden=prof&&prof.showPresence===false;
  return {id,online:!hidden&&users.has(id),lastSeen:hidden?0:(lastSeen.get(id)||0),hidden:!!hidden}}
-function broadcastPresence(id){const fr=friendMap.get(id);if(!fr)return;
- const p=presenceOf(id);
- for(const f of fr.keys()){const u=users.get(f);
+const presenceWatchers=new Map(); // v27 id -> Set(watcherId) اللي يعرفوه من جهازهم
+function watchPresence(watcher,id){if(!watcher||!id||watcher===id)return;
+ if(!presenceWatchers.has(id))presenceWatchers.set(id,new Set());
+ presenceWatchers.get(id).add(watcher)}
+function broadcastPresence(id){
+ const p=presenceOf(id);const targets=new Set();
+ const fr=friendMap.get(id);if(fr)for(const f of fr.keys())targets.add(f);
+ const w=presenceWatchers.get(id);if(w)for(const f of w)targets.add(f);
+ for(const f of targets){const u=users.get(f);
   if(u)io.to(u.id).emit('presence',p)}}
 function friendState(phone){
  const fr=friendMap.get(phone)||new Map();
@@ -4082,6 +4189,9 @@ const OFFLINE_TTL=7*24*60*60*1000,OFFLINE_MAX=500,MISSED_MAX=50;
 const offlineQueue=new Map();   // to -> [{from,name,text,id,ts}]
 const missedCalls=new Map();    // to -> [{id,from,name,video,groupId,groupName,ts}]
 const pendingReceipts=new Map();// to -> [{type:'delivered'|'read',from,name,ids,ts}]
+const pendingDeletes=new Map(); // v27 to -> [{id,from,groupId,ts}] حذف لدى الجميع لغير المتصل
+function queueDelete(to,payload){const a=(pendingDeletes.get(to)||[]).filter(x=>x.id!==payload.id);
+ a.push(payload);pendingDeletes.set(to,a.slice(-200))}
 let missedSeq=0;
 function isKnown(id){return !!(id&&(profiles.has(id)||knownNames.has(id)||restoredKnown.has(id)
  ||(friendMap.get(id)&&friendMap.get(id).size)))}
@@ -4107,25 +4217,41 @@ function sendReceipt(to,type,from,name,ids){
  if(u)io.to(u.id).emit(type==='read'?'chat-read':'chat-delivered',{from,name,ids});
  else queueReceipt(to,{type,from,name,ids,ts:Date.now()})}
 function deliverOffline(socket,phone,name){
- const q=pruneQueue(phone);offlineQueue.delete(phone);
+ // 📬 بنفرّغ الطابور الموجه لأي اسم مستعار للحساب: الرقم، الإيميل، المعرف
+ const aliases=aliasesOf(phone);
+ const seenMsg=new Set();const q=[];
+ for(const a of aliases){for(const m of pruneQueue(a)){
+  const k=m.from+'|'+m.id;if(seenMsg.has(k))continue;seenMsg.add(k);q.push(m)}
+  offlineQueue.delete(a)}
+ q.sort((x,y)=>x.ts-y.ts);
  const bySender=new Map();
  for(const m of q){socket.emit('chat-msg',{from:m.from,name:m.name,text:m.text,id:m.id,ts:m.ts,queued:true,photo:m.photo||'',voice:m.voice||'',voiceDur:m.voiceDur||0,replyTo:m.replyTo||null,forwarded:!!m.forwarded});
   if(!bySender.has(m.from))bySender.set(m.from,[]);
   bySender.get(m.from).push(m.id)}
  for(const [from,ids] of bySender)sendReceipt(from,'delivered',phone,name,ids);
- const receipts=pendingReceipts.get(phone)||[];pendingReceipts.delete(phone);
+ // v27: حذف لدى الجميع اللي حصل وهو مش متصل يتطبق أول ما يفتح
+ const dels=[];const seenDel=new Set();
+ for(const a of aliases){for(const d of (pendingDeletes.get(a)||[])){
+  if(seenDel.has(d.id))continue;seenDel.add(d.id);dels.push(d)}
+  pendingDeletes.delete(a)}
+ for(const d of dels)socket.emit('msg-deleted',{id:d.id,from:d.from,groupId:d.groupId||null});
+ const receipts=[];
+ for(const a of aliases){receipts.push(...(pendingReceipts.get(a)||[]));pendingReceipts.delete(a)}
  for(const r of receipts)socket.emit(r.type==='read'?'chat-read':'chat-delivered',
   {from:r.from,name:r.name,ids:r.ids});
  const cut=Date.now()-OFFLINE_TTL;
- const missed=(missedCalls.get(phone)||[]).filter(m=>m.ts>cut);
- missedCalls.delete(phone);
+ const missed=[];const seenMissed=new Set();
+ for(const a of aliases){for(const m of (missedCalls.get(a)||[])){
+  if(m.ts<=cut||seenMissed.has(m.id))continue;seenMissed.add(m.id);missed.push(m)}
+  missedCalls.delete(a)}
  for(const m of missed)socket.emit('missed-call',m);
  let pendingCall=false;
- const pc0=pendingCalls.get(phone);
- if(pc0){clearTimeout(pc0.timer);pendingCalls.delete(phone);pendingCall=true;
-  socket.emit('incoming',{from:pc0.from,name:pc0.name,video:pc0.video,
-   offer:pc0.offer,pending:true});
-  for(const cand of pc0.ice)socket.emit('ice',{from:pc0.from,candidate:cand})}
+ for(const a of aliases){const pc0=pendingCalls.get(a);
+  if(pc0){clearTimeout(pc0.timer);pendingCalls.delete(a);pendingCall=true;
+   socket.emit('incoming',{from:pc0.from,name:pc0.name,video:pc0.video,
+    offer:pc0.offer,pending:true});
+   for(const cand of pc0.ice)socket.emit('ice',{from:pc0.from,candidate:cand});
+   break}}
  return {queuedCount:q.length,missedCalls:missed,pendingCall}}
 
 // ---- 🔔 Web Push (VAPID): الرنة والبرنامج مقفول ----
@@ -4338,10 +4464,14 @@ io.on('connection',socket=>{
   else needsPasswordSetup=true;
   socket.data.phone=phone;socket.data.name=name;users.set(phone,{id:socket.id,name});
   knownNames.set(phone,name);
+  registerAlias(phone,phone);
+  if(email)registerAlias(emailId(email),phone);
+  const altPhone=norm(d&&d.altPhone);
+  if(altPhone&&altPhone.length>=9)registerAlias(altPhone,phone);
   const prof=upsertProfile(phone,name,email||undefined,searchable,(d&&d.showPresence!==undefined)?!!d.showPresence:undefined);
   lastSeen.set(phone,Date.now());
   const cut=Date.now()-OFFLINE_TTL;
-  const missedPreview=(missedCalls.get(phone)||[]).filter(m=>m.ts>cut);
+  const missedPreview=aliasesOf(phone).flatMap(a=>missedCalls.get(a)||[]).filter(m=>m.ts>cut);
   clearCallGrace(phone);
   const ac=findActiveCall(phone);
   let callResume=null;
@@ -4364,7 +4494,7 @@ io.on('connection',socket=>{
    hasPassword:!!(acctNow&&acctNow.passHash),needsPasswordSetup,
    otpOnLogin:!!(acctNow&&acctNow.otpOnLogin),otpWarning,
    friends:friendState(phone),groups:myGroups(phone),
-   queuedCount:pruneQueue(phone).length,missedCalls:missedPreview,
+   queuedCount:aliasesOf(phone).reduce((a,x)=>a+pruneQueue(x).length,0),missedCalls:missedPreview,
    callResume,groupCallResume,
    profile:{name:prof.name,email:prof.email,searchable:prof.searchable,showPresence:prof.showPresence}});
   broadcastPresence(phone);
@@ -4428,6 +4558,9 @@ io.on('connection',socket=>{
    return cb&&cb({ok:false,error:'اكتب الإيميل صح أو سيبه فاضي'});
   const prof=upsertProfile(me(),socket.data.name,email,
    (d&&d.searchable!==undefined)?!!d.searchable:undefined);
+  const altP=norm(d&&d.altPhone);
+  if(altP&&altP.length>=9)registerAlias(altP,me());
+  deliverOffline(socket,me(),socket.data.name);
   cb&&cb({ok:true,profile:{name:prof.name,email:prof.email,searchable:prof.searchable}})});
  socket.on('friend-search',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
   const q=String((d&&d.q)||'').trim();
@@ -4449,7 +4582,7 @@ io.on('connection',socket=>{
   cb&&cb({ok:true,results})});
  const me=()=>socket.data.phone;
  socket.on('chat',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
-  const to=resolveId(d&&d.to),text=String((d&&d.text)||'').trim().slice(0,2000),u=users.get(to);
+  const to=canonicalId(d&&d.to),text=String((d&&d.text)||'').trim().slice(0,2000),u=users.get(to);
   const mid=String((d&&d.id)||'').slice(0,60)||('m'+Date.now().toString(36));
   let photo=String((d&&d.photo)||''),voice=String((d&&d.voice)||'');
   if(photo&&!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photo))photo='';
@@ -4468,25 +4601,24 @@ io.on('connection',socket=>{
   notify(to,'message',me(),socket.data.name,'💬 رسالة من '+socket.data.name+': '+(photo?'🖼️ صورة':voice?'🎙️ رسالة صوتية':text.slice(0,60)),mid);
   if(u){io.to(u.id).emit('chat-msg',{from:me(),name:socket.data.name,text,id:mid,ts:Date.now(),photo,voice,voiceDur,replyTo,forwarded});
    return cb&&cb({ok:true,id:mid,delivered:true})}
-  if(!isKnown(to))return cb&&cb({ok:false,id:mid,
-   error:'الرقم ده لسه ما سجلش في البرنامج، ابعت له رابط البرنامج يسجل الأول'});
+  // v26: مفيش حظر على غير المعروف — الرسالة دايماً تتخزن وتوصل أول ما يسجل/يفتح
   queueOffline(to,{from:me(),name:socket.data.name,text,id:mid,ts:Date.now(),photo,voice,voiceDur,replyTo,forwarded});
   sendPush(to,{kind:'chat',from:me(),title:'💬 رسالة من '+socket.data.name,
    body:photo?'🖼️ صورة':voice?'🎙️ رسالة صوتية':text.startsWith('[[sticker:')?'صورة متحركة 🎞️':text.slice(0,120),
    tag:'chat-'+me(),url:'/'},{TTL:7*24*3600,urgency:'normal'});
   cb&&cb({ok:true,id:mid,stored:true,delivered:false,
-   message:'✓ اتبعتت، هتوصل لما يفتح البرنامج'})});
+   message:'✓ اتبعتت، هتوصل لما يفتح البرنامج',
+   hint:isKnown(to)?'':'لو لسه ما عندوش البرنامج، ابعت له رابط البرنامج'})});
  socket.on('chat-read',(d)=>{if(!me())return;
-  const to=resolveId(d&&d.to);
+  const to=canonicalId(d&&d.to);
   const ids=(Array.isArray(d&&d.ids)?d.ids:[]).map(x=>String(x).slice(0,60)).slice(0,200);
   if(to&&ids.length)sendReceipt(to,'read',me(),socket.data.name,ids)});
  socket.on('call',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
-  const to=resolveId(d&&d.to),u=users.get(to);
+  const to=canonicalId(d&&d.to),u=users.get(to);
   if(to===me())return cb&&cb({ok:false,error:'ده رقمك إنت'});
   if(isBlocked(to,me())||isBlocked(me(),to))return cb&&cb({ok:false,error:'الاتصال مش متاح'});
   if(!u){
-   if(!isKnown(to))return cb&&cb({ok:false,offline:true,missed:false,
-    error:'الرقم ده لسه ما سجلش في البرنامج، ابعت له رابط البرنامج يسجل الأول'});
+   // v26: الاتصال لغير المعروف/غير النشط يرن كاتصال معلّق + مكالمة فائتة، عمره ما يفشل
    cancelPendingCall(to,false);
    const entry={from:me(),name:socket.data.name,video:!!d.video,offer:d.offer,
     ice:[],ts:Date.now(),timer:null};
@@ -4499,12 +4631,13 @@ io.on('connection',socket=>{
     body:(d.video?'مكالمة فيديو':'مكالمة صوت')+' — اضغط للرد',
     tag:'call-'+me(),url:'/?incoming=1'},{TTL:45,urgency:'high'});
    return cb&&cb({ok:true,ringingOffline:true,offline:true,
-    message:'📞 بيرن عند صديقك حتى لو البرنامج مقفول، استنى يرد...'})}
+    message:'📞 بيرن عند صديقك حتى لو البرنامج مقفول، استنى يرد...',
+    hint:isKnown(to)?'':'لو لسه ما عندوش البرنامج، ابعت له رابط البرنامج'})}
   socket.data.peer=to;
   activeCalls.set(pairKey(me(),to),{a:me(),b:to,state:'ringing',ts:Date.now()});
   io.to(u.id).emit('incoming',{from:me(),name:socket.data.name,video:!!d.video,offer:d.offer});
   cb&&cb({ok:true,name:u.name,state:'ringing'})});
- const relay=(ev)=>socket.on(ev,d=>{const to=resolveId(d&&d.to),u=users.get(to);
+ const relay=(ev)=>socket.on(ev,d=>{const to=canonicalId(d&&d.to),u=users.get(to);
   if(ev==='ice'&&!u){const pc0=pendingCalls.get(to);
    if(pc0&&pc0.from===me()&&pc0.ice.length<50)pc0.ice.push(d.candidate);return}
   if(ev==='answer'){cancelPendingCall(me(),false);
@@ -4519,9 +4652,9 @@ io.on('connection',socket=>{
   if(u)io.to(u.id).emit(ev==='answer'?'answered':ev==='reject'?'rejected':ev==='hangup'?'ended':'ice',
    ev==='answer'?{from:me(),name:socket.data.name,answer:d.answer}:ev==='ice'?{from:me(),candidate:d.candidate}:{from:me()})});
  relay('answer');relay('reject');relay('hangup');relay('ice');
- socket.on('reoffer',d=>{const to=resolveId(d&&d.to),u=users.get(to);
+ socket.on('reoffer',d=>{const to=canonicalId(d&&d.to),u=users.get(to);
   if(u)io.to(u.id).emit('reoffer',{from:me(),offer:d.offer,restart:true})});
- socket.on('ice-restart-request',d=>{const to=resolveId(d&&d.to),u=users.get(to);
+ socket.on('ice-restart-request',d=>{const to=canonicalId(d&&d.to),u=users.get(to);
   if(u)io.to(u.id).emit('ice-restart-request',{from:me()})});
  socket.on('call-state',(d,cb)=>{const ac=me()?findActiveCall(me()):null;
   cb&&cb({ok:true,active:!!ac,state:ac?ac.state:null,
@@ -4581,11 +4714,19 @@ io.on('connection',socket=>{
  socket.on('sync-restore',(d,cb)=>{if(!me())return cb&&cb({ok:false,error:'سجّل الأول'});
   // 🔁 الجهاز بيسترجع أصدقاءه وطلباته وجروباته بعد مسح ذاكرة الخادم (نسخة جديدة/إعادة تشغيل)
   const valid=x=>x&&x!==me()&&(/^e[0-9a-f]{20}$/.test(x)||x.length>=9);
-  let rf=0,rr=0,rg=0;
+  let rf=0,rr=0,rg=0,rk=0;
   if(d&&d.showPresence!==undefined)
    upsertProfile(me(),socket.data.name,undefined,undefined,!!d.showPresence);
+  for(const kp of (Array.isArray(d&&d.known)?d.known:[]).slice(0,500)){
+   const raw=kp&&(kp.phone||kp.id);
+   const id=canonicalId(raw);if(!valid(id))continue;
+   const nm=String((kp&&kp.name)||'').trim().slice(0,60);
+   if(nm&&!knownNames.has(id))knownNames.set(id,nm);
+   if(!restoredKnown.has(id))rk++;
+   restoredKnown.add(id);watchPresence(me(),id);
+   if(raw&&resolveId(raw)!==id)registerAlias(raw,id)}
   for(const f of (Array.isArray(d&&d.friends)?d.friends:[]).slice(0,500)){
-   const id=resolveId(f&&(f.phone||f.id));if(!valid(id))continue;
+   const id=canonicalId(f&&(f.phone||f.id));if(!valid(id))continue;
    const nm=String((f&&f.name)||'').trim().slice(0,60);
    if(nm&&!knownNames.has(id))knownNames.set(id,nm);
    restoredKnown.add(id);
@@ -4594,7 +4735,7 @@ io.on('connection',socket=>{
    friendReqs.delete(reqKey(me(),id));friendReqs.delete(reqKey(id,me()));
    if(!already){rf++;pushFriendState(id)}}
   for(const r of (Array.isArray(d&&d.sent)?d.sent:[]).slice(0,200)){
-   const id=resolveId(r&&(r.phone||r.id));if(!valid(id))continue;
+   const id=canonicalId(r&&(r.phone||r.id));if(!valid(id))continue;
    if(friendMap.get(me())&&friendMap.get(me()).has(id))continue;
    if(friendReqs.has(reqKey(me(),id))||friendReqs.has(reqKey(id,me())))continue;
    const nm=String((r&&r.name)||'').trim().slice(0,60);
@@ -4606,7 +4747,7 @@ io.on('connection',socket=>{
    if(u){io.to(u.id).emit('friend-request',{from:me(),name:socket.data.name,ts:Date.now()});
     pushFriendState(id)}}
   for(const r of (Array.isArray(d&&d.incoming)?d.incoming:[]).slice(0,200)){
-   const id=resolveId(r&&(r.phone||r.id));if(!valid(id))continue;
+   const id=canonicalId(r&&(r.phone||r.id));if(!valid(id))continue;
    if(friendMap.get(me())&&friendMap.get(me()).has(id))continue;
    if(friendReqs.has(reqKey(me(),id))||friendReqs.has(reqKey(id,me())))continue;
    const nm=String((r&&r.name)||'').trim().slice(0,60);
@@ -4628,10 +4769,12 @@ io.on('connection',socket=>{
    const creator=resolveId(gm.creator);
    groups.set(gid,{id:gid,name:gname,creator:members.has(creator)?creator:me(),
     members,messages:[],ts:Date.now(),call:null});rg++}
-  const presence=[...(friendMap.get(me())||new Map()).keys()].map(presenceOf);
+  const presenceIds=new Set([...(friendMap.get(me())||new Map()).keys()]);
+  for(const [id,w] of presenceWatchers)if(w.has(me()))presenceIds.add(id);
+  const presence=[...presenceIds].map(presenceOf);
   broadcastPresence(me());
   cb&&cb({ok:true,state:friendState(me()),groups:myGroups(me()),presence,
-   restored:{friends:rf,requests:rr,groups:rg}})});
+   restored:{friends:rf,requests:rr,groups:rg,known:rk}})});
  socket.on('presence-visibility',(d,cb)=>{if(!me())return cb&&cb({ok:false});
   upsertProfile(me(),socket.data.name,undefined,undefined,!!(d&&d.show));
   broadcastPresence(me());cb&&cb({ok:true,show:!!(d&&d.show)})});
@@ -4830,16 +4973,30 @@ io.on('connection',socket=>{
   else{[rec.from,rec.to].forEach(x=>{const u=users.get(x);if(u)io.to(u.id).emit('msg-edited',payload)})}
   cb&&cb({ok:true})});
  socket.on('msg-delete',(d,cb)=>{if(!me())return cb&&cb({ok:false});
-  const id=String((d&&d.id)||'').slice(0,60);const rec=msgStore.get(id);
-  if(!rec||rec.from!==me())return cb&&cb({ok:false,error:'ما ينفعش تحذف الرسالة دي'});
-  if(Date.now()-rec.ts>60*60*1000)return cb&&cb({ok:false,error:'عدى وقت الحذف للكل (ساعة)'});
+  // v27 🗑️ حذف لدى الجميع (حذف لدي محلي على الجهاز ومش بيعدي على الخادم)
+  const id=String((d&&d.id)||'').slice(0,60);if(!id)return cb&&cb({ok:false});
+  let rec=msgStore.get(id);
+  if(!rec){ // الخادم نسي الرسالة (إعادة تشغيل): نقبل من صاحبها مع وجهتها
+   rec={id,from:me(),to:resolveId(d&&d.to),groupId:(d&&d.groupId)||null,
+    ts:Number(d&&d.ts)||Date.now(),reactions:{}};msgStore.set(id,rec)}
+  if(rec.from!==me())return cb&&cb({ok:false,error:'حذف لدى الجميع لرسايلك إنت بس'});
+  if(rec.ts&&Date.now()-rec.ts>60*60*1000)
+   return cb&&cb({ok:false,error:'عدى وقت حذف لدى الجميع (ساعة) — تقدر تعمل حذف لدي'});
   rec.deleted=true;rec.text='';rec.photo='';rec.voice='';
-  const payload={id,from:me(),groupId:rec.groupId};
+  const payload={id,from:me(),groupId:rec.groupId||null};
+  // شيل أي نسخة مستنية في الطابور الأوفلاين عشان المحتوى ما يوصلش أصلاً
+  for(const [to,q] of offlineQueue){const kept=q.filter(m=>m.id!==id);
+   if(kept.length!==q.length){if(kept.length)offlineQueue.set(to,kept);else offlineQueue.delete(to)}}
   if(rec.groupId){const g=groups.get(rec.groupId);
-   if(g){const gm=g.messages.find(m=>m.id===id);if(gm){gm.text='🚫 اتحذفت الرسالة';gm.deleted=true}
-    for(const m of g.members){const u=users.get(m);if(u)io.to(u.id).emit('msg-deleted',payload)}}}
-  else{[rec.from,rec.to].forEach(x=>{const u=users.get(x);if(u)io.to(u.id).emit('msg-deleted',payload)})}
-  cb&&cb({ok:true})});
+   if(g){const gm=g.messages.find(m=>m.id===id);
+    if(gm){gm.text='🚫 تم حذف هذه الرسالة';gm.deleted=true}
+    for(const m of g.members){const u=users.get(m);
+     if(u)io.to(u.id).emit('msg-deleted',payload);
+     else if(m!==me())queueDelete(m,{...payload,ts:Date.now()})}}}
+  else{[rec.from,rec.to].forEach(x=>{if(!x)return;const u=users.get(x);
+   if(u)io.to(u.id).emit('msg-deleted',payload);
+   else if(x!==me())queueDelete(x,{...payload,ts:Date.now()})})}
+  cb&&cb({ok:true,deletedForEveryone:true})});
  socket.on('block-user',(d,cb)=>{if(!me())return cb&&cb({ok:false});
   const to=resolveId(d&&d.to);if(!to||to===me())return cb&&cb({ok:false});
   if(!blocks.has(me()))blocks.set(me(),new Set());
@@ -5012,7 +5169,7 @@ function snapshotState(){return {
  profiles:[...profiles.entries()],knownNames:[...knownNames.entries()],
  friendMap:[...friendMap.entries()].map(([k,v])=>[k,[...v.entries()]]),
  friendReqs:[...friendReqs.entries()],lastSeen:[...lastSeen.entries()],
- restoredKnown:[...restoredKnown],
+ restoredKnown:[...restoredKnown],aliasIndex:[...aliasIndex.entries()],
  authAccounts:[...authAccounts.entries()],
  groups:[...groups.values()].map(g=>({id:g.id,name:g.name,creator:g.creator,
   members:[...g.members],messages:g.messages.slice(-100),ts:g.ts}))}}
@@ -5023,6 +5180,7 @@ function restoreState(st){if(!st)return;
  for(const [k,v] of st.friendReqs||[])friendReqs.set(k,v);
  for(const [k,v] of st.lastSeen||[])lastSeen.set(k,v);
  for(const id of st.restoredKnown||[])restoredKnown.add(id);
+ for(const [k,v] of st.aliasIndex||[])aliasIndex.set(k,v);
  for(const [k,v] of st.authAccounts||[])authAccounts.set(k,v);
  for(const g of st.groups||[])groups.set(g.id,{...g,members:new Set(g.members),call:null})}
 async function initDb(){
@@ -5042,4 +5200,4 @@ async function initDb(){
  }catch(e){console.error('DATABASE_URL failed, memory mode:',e.message);dbReady=false}}
 initDb();
 
-server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v25 ready'));
+server.listen(process.env.PORT||3000,()=>console.log('Al-Aila v27 ready'));
